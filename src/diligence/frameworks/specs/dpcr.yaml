@@ -1,0 +1,402 @@
+# Spec library: Digital PCR and qPCR. Research pass 2026-12-03; see library.yaml for the rules.
+key: dpcr
+name: Digital PCR and qPCR
+status: approved
+scope: Digital PCR systems (droplet and partition based), with two real-time qPCR instruments as the reference a dPCR claim
+  is usually set against.
+fields:
+- key: lod
+  label: Limit of detection
+  note: 'As the vendor states it: copies per reaction or per µL, or fractional abundance, with the assay it was shown on.'
+- key: dynamic_range
+  label: Dynamic range
+  note: Linear dynamic range as stated.
+- key: multiplex
+  label: Multiplex
+  note: Detection channels and targets per well.
+- key: sample_volume
+  label: Reaction volume
+  note: Reaction volume and sample input, as stated.
+- key: time_to_result
+  label: Time to result
+  note: Run or sample-to-answer time, with conditions.
+- key: throughput
+  label: Throughput
+  note: Samples per run, plate, or day.
+- key: price
+  label: Instrument price
+  note: Price of the instrument a lab has to buy, with the band it falls in. Federal purchase and S10 amounts are whole awards.
+- key: cost_per_test
+  label: Consumable price
+  note: Price of the consumable plate, cartridge, or chip; master mix and assays extra, as the source states it, pack size
+    included. Not divided per test here.
+related:
+- name: 'Life Science Tools Tracker: qPCR and digital PCR'
+  url: https://yottachem.github.io/lifesci-tools-tracker/qpcr_dpcr.html
+  text: 'Adoption of the method: papers, NIH grants, patents, and vendor revenue, by platform.'
+- name: 'Therapeutics Pipeline Tracker: AAV gene therapy'
+  url: https://yottachem.github.io/therapeutics-pipeline-tracker/aav.html
+  text: 'Release tests regulators expect qPCR or digital PCR for, such as vector genome titer and residual DNA.'
+caveats:
+- A limit of detection depends on the assay; a vendor figure is shown on the vendor's own assay.
+- Several Bio-Rad and Stilla documents could not be read by the research pass (the sites refused automated access); those
+  fields read Not yet researched rather than Not stated.
+platforms:
+- name: QX600
+  vendor: Bio-Rad
+  principle: Water-in-oil droplet digital PCR
+  values:
+    lod:
+      value: Absolute quantification with 0.1% or better sensitivity
+      source: product_page
+      title: QX600 Droplet Digital PCR (ddPCR) System benefits page (Bio-Rad)
+      url: https://info.bio-rad.com/qx600-ddpcr-system-benefits.html
+      as_of: 2026-12
+      note: Vendor states sensitivity as a fractional abundance; no analyte, sample type or copies-per-reaction LoD given
+        on the page.
+    dynamic_range:
+      open: Bio-Rad Bulletin 3557 and QX600 product/sku pages returned HTTP 403 to the fetch tool, so the spec table could
+        not be read. Not confirmed absent.
+    multiplex:
+      value: Six detection colors (FAM, HEX, Cy5, Cy5.5, ROX, ATTO 590); up to 12 targets per well
+      source: product_page
+      title: QX600 Droplet Digital PCR (ddPCR) System benefits page (Bio-Rad)
+      url: https://info.bio-rad.com/qx600-ddpcr-system-benefits.html
+      as_of: 2026-12
+    sample_volume:
+      open: Seen only in a search excerpt, not read at the source (Starting sample size 20 µl; about 20,000 droplets per 20
+        µl sample); re-verify
+    time_to_result:
+      value: About 2.5 hours (16 samples), under 3.5 hours (32 samples), about 5.5 hours (96 samples), total time from workflow
+        table
+      source: product_page
+      title: QX600 Droplet Digital PCR (ddPCR) System benefits page (Bio-Rad)
+      url: https://info.bio-rad.com/qx600-ddpcr-system-benefits.html
+      as_of: 2026-12
+      note: Workflow table on the page does not say whether the manual or AutoDG droplet generator is assumed. Hands-on under
+        5 / under 6 / under 8 minutes for 16 / 32 / 96 samples.
+    throughput:
+      value: 16, 32, or 96 samples per run
+      source: product_page
+      title: QX600 Droplet Digital PCR (ddPCR) System benefits page (Bio-Rad)
+      url: https://info.bio-rad.com/qx600-ddpcr-system-benefits.html
+      as_of: 2026-12
+    price:
+      value: $137,200.00 per unit (Government Scientific Source listing, part 17007769, 2026-12)
+      usd: 137200
+      source: gsa
+      title: QX600 DROPLET DIGITAL PCR SYSTEM, Government Scientific Source
+      url: https://www.govsci.com/product-detail/Bio-Rad/17007769/EA
+      as_of: 2026-12
+      note: Manual droplet generator configuration. Thermal cycler (C1000 Touch with 96-Deep Well module) and PX1 sealer are
+        listed as additional instruments. QX600 AutoDG (17008371) is listed at $208,350.00 at https://www.govsci.com/product-detail/Bio-Rad/17008371/EA/
+    cost_per_test:
+      open: 'Seen only in a search excerpt, not read at the source (Pack of 24 DG8 cartridges (QX100/QX200, part 1864008):
+        $388.60); re-verify'
+- name: QX ONE
+  vendor: Bio-Rad
+  principle: Automated droplet digital PCR (generation, cycling, reading in one instrument)
+  values:
+    lod:
+      open: Bio-Rad QX ONE product page and Bulletin 7278 returned HTTP 403; not read.
+    dynamic_range:
+      open: Bio-Rad documents blocked (403); not read.
+    multiplex:
+      open: Bio-Rad documents blocked (403); only third-party search excerpts seen, which are not allowed sources.
+    sample_volume:
+      open: Bio-Rad documents blocked (403); not read.
+    time_to_result:
+      open: Bio-Rad documents blocked (403); not read.
+    throughput:
+      open: Bio-Rad documents blocked (403); GovSci distributor page says 5-plate capacity, but that is not a vendor document.
+    price:
+      value: $347,250.00 per unit (Government Scientific Source listing, part 12006536, 2026-12)
+      usd: 347250
+      source: gsa
+      title: QX ONE Droplet Digital PCR System, Government Scientific Source
+      url: https://www.govsci.com/product-detail/Bio-Rad/12006536/EA/
+      as_of: 2026-12
+      note: A search excerpt of the same listing showed $338,750.00; the fetched page showed $347,250.00. Fetched value used.
+        Listing does not say what is bundled.
+    cost_per_test:
+      open: QX ONE consumables (cartridges/plates) price not found; QX200 DG8 cartridge pack price does not apply to QX ONE.
+- name: QIAcuity Eight
+  vendor: QIAGEN
+  principle: Nanoplate-based digital PCR
+  values:
+    lod:
+      not_stated: true
+      checked:
+      - https://www.qiagen.com/us/products/instruments-and-automation/instruments/qiacuity-digital-pcr-system
+      - https://www.qiagen.com/en-us/resources/download/brochureandguide/prom-23319-001-qpro-8416-fly-qiacuity-family-1124-ww
+      - https://www.qiagen.com/us/products/instruments-and-automation/accessories/qiacuity-nanoplates-and-accessories
+    dynamic_range:
+      not_stated: true
+      checked:
+      - https://www.qiagen.com/us/products/instruments-and-automation/instruments/qiacuity-digital-pcr-system
+      - https://www.qiagen.com/en-us/resources/download/brochureandguide/prom-23319-001-qpro-8416-fly-qiacuity-family-1124-ww
+    multiplex:
+      value: 8 detection channels (6 standard + 2 hybrid for Long Stokes Shift dyes); multiplexing capability 12-plex (QIAcuity
+        High Multiplex Probe PCR Kit required above 5-plex)
+      source: datasheet
+      title: 'The magic is inside: Nanoplate-based digital PCR system, QIAGEN brochure PROM-23319-003, 03/2025'
+      url: https://www.qiagen.com/en-us/resources/download/brochureandguide/prom-23319-001-qpro-8416-fly-qiacuity-family-1124-ww
+      as_of: 2026-12
+      note: 'Values for the Eight. QIAcuity One lists 2 or 8 channels and 4 or 12-plex; Four lists 8 channels and 12-plex.
+        Brochure footnote: 12 targets via amplitude multiplexing in the six standard channels.'
+    sample_volume:
+      value: 'Input volume per well: 40 µL (Nanoplate 26K, about 26,000 partitions/well); 12 µL (Nanoplate 8.5K, about 8,500
+        partitions/well)'
+      source: datasheet
+      title: 'The magic is inside: Nanoplate-based digital PCR system, QIAGEN brochure PROM-23319-003, 03/2025'
+      url: https://www.qiagen.com/en-us/resources/download/brochureandguide/prom-23319-001-qpro-8416-fly-qiacuity-family-1124-ww
+      as_of: 2026-12
+      note: Brochure column is labeled Input volume; nanoplate formats are plate-dependent, not instrument-dependent, so same
+        for One/Four/Eight.
+    time_to_result:
+      value: First plate approx. 2 h; every ~40 min a following plate
+      source: datasheet
+      title: 'The magic is inside: Nanoplate-based digital PCR system, QIAGEN brochure PROM-23319-003, 03/2025'
+      url: https://www.qiagen.com/en-us/resources/download/brochureandguide/prom-23319-001-qpro-8416-fly-qiacuity-family-1124-ww
+      as_of: 2026-12
+      note: 'Eight value. Two thermocyclers, 8 plates processed. QIAcuity One: approx. 2 h; Four: following plate every ~80
+        min.'
+    throughput:
+      value: Up to 1536 samples (96-well) or up to 384 samples (24-well) in an 8-hour shift, including overnight run
+      source: datasheet
+      title: 'The magic is inside: Nanoplate-based digital PCR system, QIAGEN brochure PROM-23319-003, 03/2025'
+      url: https://www.qiagen.com/en-us/resources/download/brochureandguide/prom-23319-001-qpro-8416-fly-qiacuity-family-1124-ww
+      as_of: 2026-12
+      note: 'Eight value. One: up to 480 / 120; Four: up to 768 / 192.'
+    price:
+      not_found: Federal records (USAspending, 2019-2026) show QIAcuity kits, nanoplates, and service agreements, but no instrument
+        purchase
+    cost_per_test:
+      value: 'Pack of 10 nanoplates (with 11 seals): 26K 8-well $312.00; 8.5K 24-well $419.00; 26K 24-well $699.00; 8.5K 96-well
+        $1,676.00'
+      source: list
+      title: QIAcuity instrument page, nanoplate price table (QIAGEN US store list prices)
+      url: https://www.qiagen.com/us/products/instruments-and-automation/instruments/qiacuity-digital-pcr-system
+      as_of: 2026-12
+      note: Plate only; master mix, assays and nanoplate seals/trays priced separately. A nanoplate holds 8, 24 or 96 samples
+        depending on type. The nanoplate accessory page read separately showed only the 26K 8-well price ($312.00), consistent.
+- name: QuantStudio Absolute Q
+  vendor: Thermo Fisher Scientific (Applied Biosystems)
+  principle: Microchamber array plate (MAP16) digital PCR, 20,480 microchambers per reaction
+  values:
+    lod:
+      value: 'Sensitivity: 1-100,000 copies'
+      source: datasheet
+      title: 'Specification Sheet: QuantStudio Absolute Q Digital PCR System (COL25472 0921)'
+      url: https://www.htds.fr/wp-content/uploads/2022/04/AbsoluteQ-SpecSheet.pdf
+      as_of: 2026-12
+      note: Vendor spec sheet (2021, hosted by a reseller as a copy of the Thermo document) lists this as Sensitivity; no
+        analyte/sample conditions stated. Precision +/-10%. Sheet states Research Use Only.
+    dynamic_range:
+      value: 5 orders of magnitude
+      source: datasheet
+      title: 'Specification Sheet: QuantStudio Absolute Q Digital PCR System (COL25472 0921)'
+      url: https://www.htds.fr/wp-content/uploads/2022/04/AbsoluteQ-SpecSheet.pdf
+      as_of: 2026-12
+      note: 2026 Thermo brochure also states 5 logs dynamic range and +/-10% precision (https://documents.thermofisher.com/TFS-Assets/GSD/brochures/quantsudio-absolute-q-brochure-2026.pdf).
+    multiplex:
+      value: 4 targets (5 optical channels, ROX dye used for reference); channels blue/FAM, green/HEX-VIC, yellow/ABY, red/ROX,
+        deep red/JUN-Cy5
+      source: datasheet
+      title: 'Specification Sheet: QuantStudio Absolute Q Digital PCR System (COL25472 0921)'
+      url: https://www.htds.fr/wp-content/uploads/2022/04/AbsoluteQ-SpecSheet.pdf
+      as_of: 2026-12
+      note: 2026 brochure says multiplex up to five optical channels.
+    sample_volume:
+      not_stated: true
+      checked:
+      - https://www.htds.fr/wp-content/uploads/2022/04/AbsoluteQ-SpecSheet.pdf
+      - https://documents.thermofisher.com/TFS-Assets/GSD/brochures/quantsudio-absolute-q-brochure-2026.pdf
+    time_to_result:
+      value: Results in as little as 90 minutes; single hands-on step of 5 minutes
+      source: datasheet
+      title: 'Specification Sheet: QuantStudio Absolute Q Digital PCR System (COL25472 0921)'
+      url: https://www.htds.fr/wp-content/uploads/2022/04/AbsoluteQ-SpecSheet.pdf
+      as_of: 2026-12
+    throughput:
+      value: Up to 16 samples per run; arrays run in multiples of 4 (4, 8, 12, or 16) on a single QuantStudio MAP16 plate
+      source: datasheet
+      title: 'Specification Sheet: QuantStudio Absolute Q Digital PCR System (COL25472 0921)'
+      url: https://www.htds.fr/wp-content/uploads/2022/04/AbsoluteQ-SpecSheet.pdf
+      as_of: 2026-12
+    price:
+      value: $52,762 (federal purchase, 2026-03)
+      source: paid
+      title: USAspending award 1232SA26F0128 (QuantStudio Absolute Q Digital PCR System)
+      url: https://www.usaspending.gov/award/CONT_AWD_1232SA26F0128_12H2_GS07F161BA_4732
+      as_of: 2026-03
+      usd: 52762
+    cost_per_test:
+      open: MAP16 plate/reagent kit list price not retrieved.
+- name: nio+
+  vendor: Stilla Technologies (Bio-Rad)
+  principle: Crystal digital PCR (naica chip, 2D droplet array)
+  values:
+    lod:
+      open: Nio user manual MKT-00171 RevG (technical specifications section) returned HTTP 403; stillatechnologies.com redirects
+        to bio-rad.com. Only third-party excerpts seen.
+    dynamic_range:
+      open: 'Same: vendor documents blocked (403).'
+    multiplex:
+      open: 'Same: vendor documents blocked (403). Third-party listings say 7 colors; not an allowed source.'
+    sample_volume:
+      open: 'Same: vendor documents blocked (403).'
+    time_to_result:
+      open: 'Same: vendor documents blocked (403).'
+    throughput:
+      open: 'Same: vendor documents blocked (403). Third-party sources disagree (384 samples per run vs 768 per 8-hour day).'
+    price:
+      open: No GSA/GSS/USAspending/S10 price found; not researched past budget.
+    cost_per_test:
+      open: Not researched past budget.
+- name: Digital LightCycler
+  vendor: Roche
+  principle: Nanowell plate digital PCR (20,000 / 28,000 / 100,000 partitions)
+  values:
+    lod:
+      value: 'Rare mutation assay: LoD of 0.1% MAF on universal plate (28,000 partitions). Indel assay: LoD of 0.2% MAF on
+        high sensitivity plate (20,000 partitions)'
+      source: datasheet
+      title: Roche Digital LightCycler System technological guide, MC-IE-01780 (October 2022)
+      url: https://diagnostics.roche.com/content/dam/diagnostics/gb/sequencing/digital-lightcycler/MC-IE-01780_Digital_Lightycler_Brochure_technical_v5.pdf
+      as_of: 2026-12
+      note: Roche cites data on file. One value per field asked; both vendor-stated LoDs given. UK/Ireland edition.
+    dynamic_range:
+      value: At least 4-log of linear range with deviation from linear fit <0.2 on a log scale
+      source: datasheet
+      title: Roche Digital LightCycler System technological guide, MC-IE-01780 (October 2022)
+      url: https://diagnostics.roche.com/content/dam/diagnostics/gb/sequencing/digital-lightcycler/MC-IE-01780_Digital_Lightycler_Brochure_technical_v5.pdf
+      as_of: 2026-12
+      note: Quantification precision <=5% (optimal input), <=10% (low input); accuracy +/-10% / +/-20%.
+    multiplex:
+      value: Six optical channels (Ch1 Coumarin/Cyan500/Atto425; Ch2 FAM; Ch3 HEX/VIC; Ch4 LC610/TexRed/CFR610; Ch5 CY5/JA270/LC640;
+        Ch6 CY5.5)
+      source: datasheet
+      title: Roche Digital LightCycler System technological guide, MC-IE-01780 (October 2022)
+      url: https://diagnostics.roche.com/content/dam/diagnostics/gb/sequencing/digital-lightcycler/MC-IE-01780_Digital_Lightycler_Brochure_technical_v5.pdf
+      as_of: 2026-12
+      note: Targets per well not stated in this brochure.
+    sample_volume:
+      value: '20,000-partition plate: total 45 µL reaction, max nucleic acid 27 µL; 28,000-partition plate: 30 µL, 18 µL;
+        100,000-partition plate: 15 µL, 9 µL'
+      source: datasheet
+      title: Roche Digital LightCycler System technological guide, MC-IE-01780 (October 2022)
+      url: https://diagnostics.roche.com/content/dam/diagnostics/gb/sequencing/digital-lightcycler/MC-IE-01780_Digital_Lightycler_Brochure_technical_v5.pdf
+      as_of: 2026-12
+      note: Brochure footnote assumes primer/probe at 5x and master mix at 5x.
+    time_to_result:
+      value: Total run time 1 hr 30 mins (1 plate, 6 channels, 8 samples); 2 hrs 43 mins (6 plates, 48 samples); 4 hrs 08
+        mins (12 plates, 96 samples)
+      source: datasheet
+      title: Roche Digital LightCycler System technological guide, MC-IE-01780 (October 2022)
+      url: https://diagnostics.roche.com/content/dam/diagnostics/gb/sequencing/digital-lightcycler/MC-IE-01780_Digital_Lightycler_Brochure_technical_v5.pdf
+      as_of: 2026-12
+      note: 'Chart also gives time per sample: 11.25, 3.4 and 2.5 mins respectively.'
+    throughput:
+      value: Flexible batch size, increments of eight up to 96 samples per run; 12-plate capacity; eight sample lanes per
+        plate
+      source: datasheet
+      title: Roche Digital LightCycler System technological guide, MC-IE-01780 (October 2022)
+      url: https://diagnostics.roche.com/content/dam/diagnostics/gb/sequencing/digital-lightcycler/MC-IE-01780_Digital_Lightycler_Brochure_technical_v5.pdf
+      as_of: 2026-12
+    price:
+      value: $186,050 for a Digital LightCycler and a LightCycler 480 II together (federal purchase, 2026-08)
+      source: paid
+      title: USAspending award 123A9426P0024 (Digital LightCycler with LightCycler 480 II)
+      url: https://www.usaspending.gov/award/CONT_AWD_123A9426P0024_12G2_-NONE-_-NONE-
+      as_of: 2026-08
+      note: One award covers two instruments, so no band is given
+    cost_per_test:
+      open: Roche nanowell plate list price not found.
+- name: QuantStudio 7 Pro (qPCR)
+  vendor: Thermo Fisher Scientific (Applied Biosystems)
+  principle: Real-time (qPCR) thermal cycler with interchangeable blocks
+  values:
+    lod:
+      value: Consistently detects a single copy of KAZ plasmid (43 of 48 wells positive)
+      source: product_page
+      title: QuantStudio 6 and 7 Pro Real-Time PCR Systems (Thermo Fisher product page)
+      url: https://www.thermofisher.com/us/en/home/life-science/pcr/real-time-pcr/real-time-pcr-instruments/quantstudio-6-7-pro-real-time-pcr-systems.html
+      as_of: 2026-12
+      note: Sample data on the page, not a formal specification.
+    dynamic_range:
+      value: Reproducible separation across a 10-log range of input template in 10-fold dilutions (96-well block)
+      source: product_page
+      title: QuantStudio 6 and 7 Pro Real-Time PCR Systems (Thermo Fisher product page)
+      url: https://www.thermofisher.com/us/en/home/life-science/pcr/real-time-pcr/real-time-pcr-instruments/quantstudio-6-7-pro-real-time-pcr-systems.html
+      as_of: 2026-12
+      note: Sample data on the page, not a formal specification.
+    multiplex:
+      value: 5 or 6 optical channels (21 filter combinations for QuantStudio 7 Pro system)
+      source: product_page
+      title: QuantStudio 6 and 7 Pro Real-Time PCR Systems (Thermo Fisher product page)
+      url: https://www.thermofisher.com/us/en/home/life-science/pcr/real-time-pcr/real-time-pcr-instruments/quantstudio-6-7-pro-real-time-pcr-systems.html
+      as_of: 2026-12
+      note: Page lists these for both the 6 and 7 Pro; the 21 filter combinations are stated for the 7 Pro. Targets per well
+        not stated.
+    sample_volume:
+      open: RUO spec sheet not retrieved (Dx spec sheet PDF unreadable); Dx sheet seen only via search excerpt, not used.
+    time_to_result:
+      open: RUO spec sheet not retrieved.
+    throughput:
+      open: Product page lists 96-well (0.1 and 0.2 mL), 384-well and TaqMan Array Card blocks but no per-run figure beyond
+        that; not recorded as a value.
+    price:
+      value: $83,259 (federal purchase, 2026-09)
+      source: paid
+      title: USAspending award 12639526F0839 (Applied Biosystems QuantStudio 7 Pro Real-Time PCR System)
+      url: https://www.usaspending.gov/award/CONT_AWD_12639526F0839_12K3_GS07F161BA_4732
+      as_of: 2026-09
+      usd: 83259
+      note: Other 2025-26 awards for the same system ran $49,999 to $123,839 with accessories
+    cost_per_test:
+      open: Not researched past budget.
+- name: CFX Opus 96 (qPCR)
+  vendor: Bio-Rad
+  principle: Real-time (qPCR) thermal cycler, fixed 96-well Peltier block
+  values:
+    lod:
+      open: Bio-Rad Bulletin 7299 and product pages returned HTTP 403; not read.
+    dynamic_range:
+      open: Bio-Rad documents blocked (403); not read.
+    multiplex:
+      open: Seen only in a search excerpt, not read at the source (5 multiplex channels plus FRET); re-verify
+    sample_volume:
+      open: Bio-Rad documents blocked (403); not read.
+    time_to_result:
+      open: Bio-Rad documents blocked (403); not read.
+    throughput:
+      open: Bio-Rad documents blocked (403); 96 wells per block seen only in a search excerpt.
+    price:
+      value: $23,435 with CFX Maestro software (federal purchase, 2026-09)
+      source: paid
+      title: USAspending award 1232SA26F0569 (Bio-Rad CFX Opus 96 Real-Time PCR System)
+      url: https://www.usaspending.gov/award/CONT_AWD_1232SA26F0569_12H2_47QSMS25D00A9_4732
+      as_of: 2026-09
+      usd: 23435
+    cost_per_test:
+      open: Not researched past budget.
+research_gaps:
+- bio-rad.com, commerce.bio-rad.com and stillatechnologies.com (redirects to bio-rad.com) returned HTTP 403 to the fetch tool;
+  Bio-Rad Bulletins 3557 (QX600), 7278 (QX ONE), 7299 (CFX Opus) and the Nio+ user manual could not be read. This is why most
+  QX ONE, Stilla nio+ and CFX Opus fields are open, not not_stated.
+- QX600 dynamic_range open for the same reason; QX600 sample_volume came from a search excerpt of the Bio-Rad sku page, not
+  a direct read.
+- 'QX ONE: price $347,250 vs $338,750 seen in a search excerpt of the same GovSci listing; fetched page value used.'
+- GovSci (govsci.com) used as the Government Scientific Source price page; QX600 price is for the manual-droplet-generator
+  configuration and excludes the required thermal cycler and sealer.
+- QIAcuity LoD, dynamic range and instrument price not stated in the brochure or product page (product page final ~19,000
+  characters were not read).
+- QuantStudio Absolute Q spec sheet is a 2021 edition (copy hosted by a reseller); sample volume not stated in it or in the
+  2026 brochure.
+- Roche brochure is the UK/Ireland October 2022 edition; LoD figures are Roche data on file and assay specific.
+- QuantStudio 7 Pro lod and dynamic_range are sample data on the product page, not formal specifications; RUO spec sheet not
+  retrieved.
+- No instrument prices found for Absolute Q, Stilla nio+, Roche Digital LightCycler, QuantStudio 7 Pro, CFX Opus 96, QIAcuity
+  Eight; Fisher Scientific pages timed out.
+- Cost per test is only available for QX600 (DG8 cartridges) and QIAcuity (nanoplates); both exclude master mix/assays.

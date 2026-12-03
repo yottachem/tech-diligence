@@ -1,0 +1,390 @@
+# Spec library: Process analytical spectroscopy for bioprocess. Research pass 2026-12-03; see library.yaml for the rules.
+key: pat
+name: Process analytical spectroscopy for bioprocess
+status: approved
+scope: In-line Raman and near-infrared (NIR) analyzers used to monitor cell culture and fermentation. Prediction errors come
+  from peer-reviewed bioprocess studies that used the instrument, not from vendors.
+fields:
+- key: lod
+  label: Glucose prediction error
+  note: RMSEP or similar for glucose from a peer-reviewed bioprocess study with this instrument, naming culture and scale.
+- key: dynamic_range
+  label: Spectral range
+  note: As the vendor states it.
+- key: multiplex
+  label: Channels and analytes
+  note: Probe channels per analyzer, and analytes shown in the cited study.
+- key: sample_volume
+  label: Sampling mode
+  note: In-line probe, flow cell, or at-line, as stated.
+- key: time_to_result
+  label: Acquisition time
+  note: Per spectrum as stated.
+- key: throughput
+  label: Measurement rate
+  note: Channels multiplexed or measurements per hour, only if stated.
+- key: price
+  label: Instrument price
+  note: Price of the instrument a lab has to buy, with the band it falls in. Federal purchase and S10 amounts are whole awards.
+- key: cost_per_test
+  label: Consumable price
+  note: Price of the consumable per measurement, as the source states it, pack size included. Not divided per test here.
+caveats:
+- A prediction error belongs to the chemometric model, the culture, and the study, not to the instrument alone; a new company's
+  claim should be compared on a matched process.
+- Products of the reviewer's past employers are not listed in this category.
+platforms:
+- name: Raman Rxn2
+  vendor: Endress+Hauser (Kaiser Raman technology)
+  principle: Dispersive Raman spectroscopy with fiber-coupled in situ probes (HoloPlex); with Rxn-10 bioprocessing probes
+  values:
+    lod:
+      open: 'Rxn2 glucose RMSEP study (MDPI Sensors 2022 generic CHO Raman models, Rxn2 at sites 1 and 2) not read: page returned
+        HTTP 403; PubMed needs cookies'
+    dynamic_range:
+      value: 'Starter: 300 to 3300 cm-1 (785 nm). Base model: 150 to 4350 cm-1 (532 nm), 150 to 3425 cm-1 (785 nm), 200 to
+        2400 cm-1 (993 nm). Hybrid: 175 to 1890 cm-1 (785 nm)'
+      source: datasheet
+      title: Technical Information Raman Rxn2 (TI01608C/66/EN/03.23), Analyzers table p.10
+      url: https://bdih-download.endress.com/file/005056A5E3831EDE98ACA00A902F652A/TI01608CEN_0323.pdf
+      as_of: 2026-12
+    multiplex:
+      value: 'Single-channel configuration: 1 probe LED; hybrid: 2; four-channel: 4 (front panel probe connection indicators);
+        starter: channel count not given in the TI'
+      source: datasheet
+      title: Technical Information Raman Rxn2 (TI01608C/66/EN/03.23), Front panel p.4
+      url: https://bdih-download.endress.com/file/005056A5E3831EDE98ACA00A902F652A/TI01608CEN_0323.pdf
+      as_of: 2026-12
+      note: Analytes demonstrated in a Rxn2 study not available (paper unreadable)
+    sample_volume:
+      value: In situ, fiber-coupled probes, without sample purging and without specialty sampling devices; compatible with
+        Rxn-10 probe (immersion or non-contact optics), Endress+Hauser liquid phase and bioprocessing Raman probes
+      source: datasheet
+      title: Technical Information Raman Rxn2 (TI01608C/66/EN/03.23), pp.3 and 11
+      url: https://bdih-download.endress.com/file/005056A5E3831EDE98ACA00A902F652A/TI01608CEN_0323.pdf
+      as_of: 2026-12
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://bdih-download.endress.com/file/005056A5E3831EDE98ACA00A902F652A/TI01608CEN_0323.pdf
+      note: 'bdih-download.endress.com: pp.1-6 and spec tables pp.10-11 read; only qualitative ''analysis is fast because
+        the entire spectrum is measured simultaneously''; pp.7-9, 12-13 are ports, installation, dimensions, certificates
+        per TOC'
+    throughput:
+      not_stated: true
+      checked:
+      - https://bdih-download.endress.com/file/005056A5E3831EDE98ACA00A902F652A/TI01608CEN_0323.pdf
+    price:
+      value: $217,665 (federal purchase, 2022-09)
+      source: paid
+      title: USAspending award 75F40122P00452 (Kaiser Raman Rxn2 Analyzer)
+      url: https://www.usaspending.gov/award/CONT_AWD_75F40122P00452_7524_-NONE-_-NONE-
+      as_of: 2022-09
+      usd: 217665
+      note: Probe and configuration not stated in the award
+    cost_per_test:
+      not_stated: true
+      checked:
+      - https://bdih-download.endress.com/file/005056A5E3831EDE98ACA00A902F652A/TI01608CEN_0323.pdf
+      note: 'bdih-download.endress.com: says in situ, no sample purging; does not state probe reusable or sample not consumed'
+- name: Raman Rxn4
+  vendor: Endress+Hauser (Kaiser Raman technology)
+  principle: Dispersive Raman spectroscopy, rack-mount or enclosure, fiber-coupled in situ probes (HoloPlex)
+  values:
+    lod:
+      not_stated: true
+      checked:
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC9081366
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC9099804
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC12030344
+      note: 'pmc.ncbi.nlm.nih.gov: Tornado; pmc.ncbi.nlm.nih.gov: Tornado; pmc.ncbi.nlm.nih.gov: Indatech; search results
+        for Rxn4/Rxn2 glucose RMSEP: no peer-reviewed bioprocess study naming Rxn4 found'
+    dynamic_range:
+      value: 'Base model and Enclosure: 150 to 4350 cm-1 (532 nm), 150 to 3425 cm-1 (785 nm), 200 to 2400 cm-1 (993 nm). Hybrid:
+        175 to 1890 cm-1 (785 nm)'
+      source: datasheet
+      title: Technical Information Raman Rxn4 (TI01645C/66/EN/03.23), Analyzers table p.10
+      url: https://bdih-download.endress.com/file/005056A5E3831EDE98ACF8BC8395E7BB/TI01645CEN_0323.pdf
+      as_of: 2026-12
+    multiplex:
+      value: 'Single-channel: 1; hybrid: 2; four-channel: 4 (probe connection status indicators)'
+      source: datasheet
+      title: Technical Information Raman Rxn4 (TI01645C/66/EN/03.23), Front panel p.4
+      url: https://bdih-download.endress.com/file/005056A5E3831EDE98ACF8BC8395E7BB/TI01645CEN_0323.pdf
+      as_of: 2026-12
+      note: No analyte study cited (no Rxn4 study found)
+    sample_volume:
+      value: In situ, fiber-coupled probes, without sample purging and without specialty sampling devices; compatible with
+        Rxn-10 probe (immersion or non-contact optics), Endress+Hauser liquid phase and bioprocessing Raman probes
+      source: datasheet
+      title: Technical Information Raman Rxn4 (TI01645C/66/EN/03.23), pp.3 and 11
+      url: https://bdih-download.endress.com/file/005056A5E3831EDE98ACF8BC8395E7BB/TI01645CEN_0323.pdf
+      as_of: 2026-12
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://bdih-download.endress.com/file/005056A5E3831EDE98ACF8BC8395E7BB/TI01645CEN_0323.pdf
+      note: 'bdih-download.endress.com: pp.1-6, 10-11 read; qualitative only'
+    throughput:
+      not_stated: true
+      checked:
+      - https://bdih-download.endress.com/file/005056A5E3831EDE98ACF8BC8395E7BB/TI01645CEN_0323.pdf
+    price:
+      not_found: No federal purchase naming Rxn4 found (USAspending, 2019-2026)
+    cost_per_test:
+      not_stated: true
+      checked:
+      - https://bdih-download.endress.com/file/005056A5E3831EDE98ACF8BC8395E7BB/TI01645CEN_0323.pdf
+- name: MarqMetrix All-In-One
+  vendor: Thermo Fisher Scientific
+  principle: 785 nm dispersive Raman with interchangeable FiberHead (BallProbe, flow cell, single-use bioreactor probe)
+  values:
+    lod:
+      value: Average RMSEP for glucose about 0.5 g/L (lactate about 0.2 g/L); glucose core model RMSECV 0.49 g/L over 0 to
+        12 g/L; in-line, CHO and HEK fed-batch and perfusion, 3 L, 5 L glass and 500 L single-use bioreactors, five cell lines
+        and media
+      source: datasheet
+      title: Reliable and Transferable Raman Core Models for Monitoring Bioreactor Using the MarqMetrix All-In-One Process
+        Raman Analyzer (Thermo Fisher technical note MCS-TN1150-EN, 7/24)
+      url: https://documents.thermofisher.com/TFS-Assets/CAD/Technical-Notes/marqmetrix-aio-glucose-and-lactate-tn1150-en.pdf
+      as_of: 2026-12
+      note: Vendor technical note, not peer reviewed; no peer-reviewed MarqMetrix AIO glucose RMSEP study was read
+    dynamic_range:
+      value: 100 to 3,250 cm-1 (785 nm excitation)
+      source: datasheet
+      title: MarqMetrix All-In-One Process Raman Analyzer datasheet (MCS-DS1302-EN 2/25)
+      url: https://documents.thermofisher.com/TFS-Assets/CAD/Datasheets/marqmetrix-all-in-one-ds.pdf
+      as_of: 2026-12
+    multiplex:
+      value: 'Analytes demonstrated: glucose and lactate (core models, TN1150); probe channel count not stated in the datasheet
+        (one FC/PC excitation and collection fiber connection listed)'
+      source: datasheet
+      title: TN1150 and datasheet MCS-DS1302-EN
+      url: https://documents.thermofisher.com/TFS-Assets/CAD/Technical-Notes/marqmetrix-aio-glucose-and-lactate-tn1150-en.pdf
+      as_of: 2026-12
+    sample_volume:
+      value: In-line mode with immersible probe (TN1150); ordering list offers BallProbe, FlowCell and single-use bioreactor
+        FiberHeads; analysis without sample preparation
+      source: datasheet
+      title: TN1150 and datasheet MCS-DS1302-EN
+      url: https://documents.thermofisher.com/TFS-Assets/CAD/Datasheets/marqmetrix-all-in-one-ds.pdf
+      as_of: 2026-12
+    time_to_result:
+      value: 'Study acquisition: exposure 3000 ms, 20 averages, one spectrum recorded every 2 minutes (450 mW)'
+      source: datasheet
+      title: TN1150 Experimental details
+      url: https://documents.thermofisher.com/TFS-Assets/CAD/Technical-Notes/marqmetrix-aio-glucose-and-lactate-tn1150-en.pdf
+      as_of: 2026-12
+      note: Datasheet lists RMS dark noise at 10 sec integration; no general per-spectrum time stated
+    throughput:
+      not_stated: true
+      checked:
+      - https://documents.thermofisher.com/TFS-Assets/CAD/Datasheets/marqmetrix-all-in-one-ds.pdf
+      - https://documents.thermofisher.com/TFS-Assets/CAD/Technical-Notes/marqmetrix-aio-glucose-and-lactate-tn1150-en.pdf
+    price:
+      value: $65,610 (federal purchase, 2020-09)
+      source: paid
+      title: USAspending award 1305M320PNFFS0598 (MarqMetrix AIO Raman)
+      url: https://www.usaspending.gov/award/CONT_AWD_1305M320PNFFS0598_1330_-NONE-_-NONE-
+      as_of: 2020-09
+      usd: 65610
+    cost_per_test:
+      not_stated: true
+      checked:
+      - https://documents.thermofisher.com/TFS-Assets/CAD/Datasheets/marqmetrix-all-in-one-ds.pdf
+- name: HyperFlux PRO Plus
+  vendor: Tornado Spectral Systems
+  principle: Dispersive Raman with High Throughput Virtual Slit (HTVS), 785 nm
+  values:
+    lod:
+      value: Glucose RMSEP 0.23 g/L (validation run; about 0.2 g/L in abstract), in-line, CHO DG44 IgG1 perfusion, 2 L and
+        20 L bags (1 to 10 L working volume)
+      source: paper
+      title: A Novel Approach for Non-Invasive Continuous In-Line Control of Perfusion Cell Cultivations by Raman Spectroscopy
+        (Front Bioeng Biotechnol 2022)
+      url: https://doi.org/10.3389/fbioe.2022.719614
+      as_of: 2026-12
+      note: Instrument in study is HyperFluxPRO (Tornado, 785 nm) with a prototype probe head, not named PRO Plus
+    dynamic_range:
+      value: 200 cm-1 to 3300 cm-1 (Raman shift from 785 nm excitation)
+      source: datasheet
+      title: HyperFlux PRO Plus Raman Spectroscopy System product specifications (Tornado, hosted by HTDS)
+      url: https://www.htds.fr/wp-content/uploads/2021/06/HyperFluxProPlus.pdf
+      as_of: 2026-12
+    multiplex:
+      value: Channel count not stated in datasheet; study used one in-line flow-through chamber with one probe head; analytes
+        glucose and lactate (only glucose model valid, lactate R2 0.267)
+      source: paper
+      title: A Novel Approach for Non-Invasive Continuous In-Line Control of Perfusion Cell Cultivations by Raman Spectroscopy
+      url: https://doi.org/10.3389/fbioe.2022.719614
+      as_of: 2026-12
+    sample_volume:
+      value: Immersion and non-contact probes (datasheet); study used in-line flow-through measurement chamber
+      source: datasheet
+      title: HyperFlux PRO Plus Raman Spectroscopy System product specifications
+      url: https://www.htds.fr/wp-content/uploads/2021/06/HyperFluxProPlus.pdf
+      as_of: 2026-12
+    time_to_result:
+      value: 'Not stated by vendor; HyperFlux PRO study: each spectrum 1 minute (e.g. 0.2 s exposure x 300 averages), 5 min
+        per sample from five spectra'
+      source: paper
+      title: Automated Data Generation for Raman Spectroscopy Calibrations in Multi-Parallel Mini Bioreactors (Sensors 2022)
+      url: https://doi.org/10.3390/s22093397
+      as_of: 2026-12
+      note: Instrument HyperFlux PRO, 250 mL Ambr mini bioreactors, at-line flow cell; vendor datasheet gives no acquisition
+        time
+    throughput:
+      not_stated: true
+      checked:
+      - https://www.htds.fr/wp-content/uploads/2021/06/HyperFluxProPlus.pdf
+    price:
+      value: $163,791 including delivery, installation, and training (federal purchase, 2025-09)
+      source: paid
+      title: USAspending award 1333ND25PNB640547 (Bruker HyperFlux Raman spectrometer)
+      url: https://www.usaspending.gov/award/CONT_AWD_1333ND25PNB640547_1341_-NONE-_-NONE-
+      as_of: 2025-09
+      usd: 163791
+      note: Award names a HyperFlux Raman spectrometer sold by Bruker; the model (PRO Plus or other) is not stated
+    cost_per_test:
+      not_stated: true
+      checked:
+      - https://www.htds.fr/wp-content/uploads/2021/06/HyperFluxProPlus.pdf
+- name: NIRS XDS Process Analyzer
+  vendor: Metrohm
+  principle: Dispersive (monochromator) NIR, fiber-coupled process probes
+  values:
+    lod:
+      not_stated: true
+      checked:
+      - https://link.springer.com/article/10.1007/s00449-019-02091-z
+      note: 'web search results for XDS bioprocess glucose NIR (no study naming XDS); link.springer.com: Bruker, not XDS'
+    dynamic_range:
+      open: Process Analyzer (SingleFiber/MicroBundle) spec sheet not read; fetched brochures covered other XDS models (OptiProbe,
+        RapidContent) and the DirectLight sheet had no specs. Third-party listings (800 to 2,200 nm MicroBundle) not usable
+    multiplex:
+      open: Process Analyzer spec sheet not read
+    sample_volume:
+      open: Process Analyzer spec sheet not read
+    time_to_result:
+      open: Process Analyzer spec sheet not read
+    throughput:
+      open: Process Analyzer spec sheet not read
+    price:
+      value: $154,277 for an NIRS XDS and an NIRS DS2500 together (federal purchase, 2023-07)
+      source: paid
+      title: USAspending award 12805B23F0240 (NIRS XDS and NIRS DS2500)
+      url: https://www.usaspending.gov/award/CONT_AWD_12805B23F0240_12H2_GS07F5934R_4730
+      as_of: 2023-07
+      note: Two instruments in one award, and the XDS model is not stated, so no band is given
+    cost_per_test:
+      open: Process Analyzer spec sheet not read
+- name: MATRIX-F II
+  vendor: Bruker
+  principle: FT-NIR with fiber optic multiplexer and probes or flow cells
+  values:
+    lod:
+      value: Glucose RMSEP 14.95 mM (shake flask), 5.31 mM (20 L), 7.74 mM (100 L), 5.79 mM (1000 L), 4.18 mM (20+100 L model),
+        4.32 mM (20+100+1000 L model); on-line, CHO fed-batch IgG1, 1 L to 5000 L
+      source: paper
+      title: On-line glucose monitoring by near infrared spectroscopy during the scale up steps of mammalian cell cultivation
+        process development (Bioprocess Biosyst Eng 2019)
+      url: https://doi.org/10.1007/s00449-019-02091-z
+      as_of: 2026-12
+      note: Study used a Bruker Matrix-F FT-NIR system with TE InGaAs detector and INGOLD IN271P immersion transflection probe;
+        the II generation is not named
+    dynamic_range:
+      open: Spectral range not on Bruker product page; MATRIX-F II datasheet not readable (HTTP 403 on directindustry copy)
+    multiplex:
+      value: 'Up to six heads per MATRIX-F II emission or duplex spectrometer (6 port fiber optic multiplexer); analyte in
+        cited study: glucose only'
+      source: product_page
+      title: FT-NIR Process Spectrometer MATRIX-F (Bruker)
+      url: https://www.bruker.com/en/products-and-solutions/infrared-and-raman/ft-nir-spectrometers/matrix-f-ft-nir-spectrometer.html
+      as_of: 2026-12
+    sample_volume:
+      value: In-line fiber optic probes (diffuse reflectance, transflectance or transmission, various path lengths), process
+        flow cells, pilot plant assemblies, contactless heads
+      source: product_page
+      title: FT-NIR Process Spectrometer MATRIX-F (Bruker)
+      url: https://www.bruker.com/en/products-and-solutions/infrared-and-raman/ft-nir-spectrometers/matrix-f-ft-nir-spectrometer.html
+      as_of: 2026-12
+    time_to_result:
+      value: Accurate in-line results in seconds (no figure given)
+      source: product_page
+      title: FT-NIR Process Spectrometer MATRIX-F (Bruker)
+      url: https://www.bruker.com/en/products-and-solutions/infrared-and-raman/ft-nir-spectrometers/matrix-f-ft-nir-spectrometer.html
+      as_of: 2026-12
+    throughput:
+      not_stated: true
+      checked:
+      - https://www.bruker.com/en/products-and-solutions/infrared-and-raman/ft-nir-spectrometers/matrix-f-ft-nir-spectrometer.html
+      note: 'www.bruker.com: only up to six heads'
+    price:
+      not_found: Federal records (USAspending, 2019-2026) show a MATRIX-F maintenance agreement only; no instrument purchase
+    cost_per_test:
+      not_stated: true
+      checked:
+      - https://www.bruker.com/en/products-and-solutions/infrared-and-raman/ft-nir-spectrometers/matrix-f-ft-nir-spectrometer.html
+- name: Antaris II FT-NIR Analyzer
+  vendor: Thermo Fisher Scientific
+  principle: FT-NIR (Michelson interferometer, InGaAs detector); fiber optic SabIR probe option
+  values:
+    lod:
+      not_stated: true
+      checked:
+      - https://pmc.ncbi.nlm.nih.gov/articles/PMC6527534
+      note: 'web search results for FT-NIR glucose bioprocess (no study naming Antaris II); pmc.ncbi.nlm.nih.gov: Bruker'
+    dynamic_range:
+      value: 12,000 to 3800 cm-1 (833 to 2630 nm)
+      source: product_page
+      title: Antaris II FT-NIR Analyzer (Thermo Fisher catalog IQLAADGABCFADUMAAV)
+      url: https://www.thermofisher.com/order/catalog/product/IQLAADGABCFADUMAAV
+      as_of: 2026-12
+    multiplex:
+      not_stated: true
+      checked:
+      - https://www.thermofisher.com/order/catalog/product/IQLAADGABCFADUMAAV
+      - https://documents.thermofisher.com/TFS-Assets/CAD/brochures/D10949.pdf
+      note: 'documents.thermofisher.com: BR51059_E 12/11M; one SabIR fiber probe shown, no channel count'
+    sample_volume:
+      value: Configurable with reflection, transmission, fiber optics, or tablet transmission
+      source: product_page
+      title: Antaris II FT-NIR Analyzer (Thermo Fisher catalog)
+      url: https://www.thermofisher.com/order/catalog/product/IQLAADGABCFADUMAAV
+      as_of: 2026-12
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://www.thermofisher.com/order/catalog/product/IQLAADGABCFADUMAAV
+      - https://documents.thermofisher.com/TFS-Assets/CAD/brochures/D10949.pdf
+    throughput:
+      value: Automation options allow up to 120 samples per hour
+      source: datasheet
+      title: Thermo Scientific Antaris II Near-IR Analyzers brochure (BR51059_E 12/11M)
+      url: https://documents.thermofisher.com/TFS-Assets/CAD/brochures/D10949.pdf
+      as_of: 2026-12
+      note: Refers to autosamplers for solids and tablets, not in-line bioprocess monitoring
+    price:
+      value: $63,420 with accessories (federal purchase, 2020-09)
+      source: paid
+      title: USAspending award 12305B20F0179 (Antaris II FT-NIR Spectrophotometer System with accessories)
+      url: https://www.usaspending.gov/award/CONT_AWD_12305B20F0179_12H2_GS24F0026L_4730
+      as_of: 2020-09
+      usd: 63420
+    cost_per_test:
+      not_stated: true
+      checked:
+      - https://documents.thermofisher.com/TFS-Assets/CAD/brochures/D10949.pdf
+research_gaps:
+- 'Prices: not researched for any platform (15-search budget spent on specs; 13 used before pause, none spent on GSA, USAspending,
+  S10). Vendor pages and TIs read show no price'
+- 'Rxn2 glucose RMSEP: the MDPI Sensors 2022 generic-model paper naming Rxn2 sites was unreadable (HTTP 403)'
+- 'Rxn4: no bioprocess glucose study found naming the instrument'
+- 'Metrohm NIRS XDS Process Analyzer: SingleFiber/MicroBundle spec sheet not read; only OptiProbe, RapidContent (other models)
+  and a no-spec DirectLight sheet were readable. Those other models list 400 to 2,500 nm, 2 scans/s and were NOT used'
+- 'Bruker MATRIX-F II: spectral range and datasheet not retrieved; paper used ''Matrix-F'', II generation not named'
+- 'Tornado PRO Plus: studies used HyperFlux PRO, not PRO Plus; acquisition time comes from a paper, vendor states none'
+- MarqMetrix glucose error is from a vendor technical note (not peer reviewed); channel count not stated
+- 'Antaris II: no glucose study, no channel count, no scan time found'
+- Rxn2 and Rxn4 acquisition time not stated in TIs (pages 7-9 and 12-13 not viewed; TOC shows ports, installation, dimensions,
+  certificates)

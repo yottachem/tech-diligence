@@ -1,0 +1,54 @@
+# FICTIONAL worked example. Veridane Analytics is invented and describes no real company.
+id: veridane
+fictional: true
+name: Veridane Analytics
+product: An in-line Raman analyzer (785 nm laser, immersion probe, chemometric software) that monitors glucose, lactate, and titer in cell-culture bioreactors, sold to biopharma process development labs
+lens: acquirer
+stage: acquisition
+verdict: conditions
+summary: >-
+  The product ships and the field data hold up, so every gate is met. What remains is what an acquirer prices: one
+  developer wrote and maintains the firmware, a GPL-licensed library is linked into it, and the IEC 61010-1 report
+  lapsed after a power-supply change. Proceed with conditions: retention, a license fix before close, and an
+  escrow against the safety retest.
+shows:
+  - "Acquirer lens: transfer risks from the key person, the OEM laser module, and the partner-made probe."
+  - "Regulatory as a condition: a lapsed safety report reads with conditions, not walk, under the default role."
+  - "User risks for what the rubric does not score: GPL exposure and a single-source laser."
+  - "Spec audit with a benchmark: glucose prediction error against a published in-line Raman study."
+state:
+  company: Veridane Analytics (fictional)
+  lens: acquirer
+  stage: acquisition
+  funding: {domains: [], state: ""}
+  elements:
+    - {id: 1, name: 785 nm laser module, trl: 9, trl_ev: field, mrl: 9, mrl_ev: field, architecture: off_the_shelf, sourcing: buy, oem: true}
+    - {id: 2, name: Spectrograph and detector, trl: 9, trl_ev: field, mrl: 8, mrl_ev: internal, architecture: adapted, sourcing: make, oem: false}
+    - {id: 3, name: Immersion probe, trl: 8, trl_ev: field, mrl: 8, mrl_ev: internal, architecture: novel, sourcing: partner, oem: false}
+    - {id: 4, name: Chemometric models, trl: 8, trl_ev: field, mrl: 8, mrl_ev: internal, architecture: novel, sourcing: make, oem: false}
+    - {id: 5, name: Instrument firmware and control software, trl: 8, trl_ev: field, mrl: 8, mrl_ev: internal, architecture: novel, sourcing: make, oem: false}
+  team:
+    - {id: 6, name: "Optical, mechanical, or electrical design", coverage: covered, evidence: internal, key_person: false}
+    - {id: 7, name: Firmware and embedded software, coverage: covered, evidence: internal, key_person: true}
+    - {id: 8, name: Data analysis and algorithms, coverage: covered, evidence: internal, key_person: false}
+    - {id: 9, name: Quality and test, coverage: covered, evidence: internal, key_person: false}
+    - {id: 10, name: Field application and service, coverage: covered, evidence: field, key_person: false}
+  rubrics:
+    ip: {level: 4, evidence: independent}
+    customer: {level: 5, evidence: field}
+    software: {level: 4, evidence: internal}
+  regulatory:
+    iec-61010-1: {applies: true, status: pretested, evidence: internal}
+    iec-60825-1: {applies: true, status: certified, evidence: independent}
+    iec-61326-1: {applies: true, status: certified, evidence: independent}
+  risk_scores:
+    "team|#7|key_person": {p: 3, i: 5}
+    "regulatory|iec-61010-1|shortfall": {p: 3, i: 4}
+  user_risks:
+    - {id: 11, title: GPL-licensed library linked into the firmware, dimension: software, p: 4, i: 4, mitigation: "Open-source license inventory, then replace or isolate the library before close"}
+    - {id: 12, title: Laser module from a single OEM, dimension: manufacturing, p: 2, i: 4, mitigation: Confirm the supply agreement assigns to the acquirer; agree last-time-buy terms}
+  spec_category: pat
+  specs:
+    - {id: 13, spec: Glucose prediction error, claimed: RMSEP 0.3 g/L, demonstrated: "RMSEP 0.45 g/L across two customer fed-batch runs", evidence: field, bench: "pat|HyperFlux PRO Plus|lod"}
+    - {id: 14, spec: Spectral range, claimed: "200 to 3,200 cm-1", demonstrated: "200 to 3,200 cm-1 in factory test reports", evidence: internal, bench: "pat|Raman Rxn2|dynamic_range"}
+  next_id: 15

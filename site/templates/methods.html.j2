@@ -1,0 +1,80 @@
+{% extends "base.html.j2" %}
+{% block title %}Methods{% endblock %}
+{% set L = fw.ladder %}
+{% set stages = L.stages.keys()|list %}
+{% block style %}
+table.lad td.n { white-space: nowrap; } table.why td:first-child { width: 11em; white-space: nowrap; }
+{% endblock %}
+{% block body %}
+<h1>Methods</h1>
+<p class="lede">How the scorecard turns evidence into a verdict, why each stage asks for what it does, and where the scales come from.</p>
+<nav class="toc noprint" aria-label="Sections"><a href="#verdict">How the verdict works</a><a href="#ladder">Stage minimums</a><a href="#why">Why each minimum</a><a href="#lenses">Lenses</a><a href="#scope">Scope and privacy</a><a href="#sources">Sources</a></nav>
+
+<section id="verdict">
+<h2>How the verdict works</h2>
+<ul>{% for a in L.assumptions %}<li>{{ a }}</li>{% endfor %}</ul>
+<p>Each dimension is a <b>gate</b> or a <b>condition</b>. A gate below its minimum reads "does not meet"; a condition below its minimum reads "with conditions". The verdict is the worst result across dimensions. If any dimension is unscored and nothing falls short, the verdict reads "not enough evidence yet".</p>
+<div class="tw"><table><thead><tr><th>Dimension</th><th>If short</th></tr></thead><tbody>
+{% for d in order %}<tr><td>{{ fw.dimensions[d].name }}</td><td>{{ "Does not meet" if L.roles[d] == "gate" else "With conditions" }}{% if d in (L.editable_roles or []) %}<small>Default. The reader can make it a gate in the scorer's stage minimums.</small>{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+
+<section id="ladder">
+<h2>Stage minimums{% if L.status != "approved" %} <span class="chip draft">Draft</span>{% endif %}</h2>
+<p class="sub">The level each dimension must reach for each stage. Change any of them in the scorer; the memo names every change.</p>
+<div class="tw"><table class="lad"><thead><tr><th>Dimension</th>{% for s in stages %}<th>{{ L.stages[s].name }}</th>{% endfor %}</tr></thead><tbody>
+{% for d in order %}<tr><td>{{ fw.dimensions[d].name }}</td>{% for s in stages %}<td class="n">{{ level_text(d, L.stages[s].minimums[d]) }}</td>{% endfor %}</tr>{% endfor %}
+</tbody></table></div>
+{% for s, note in (L.stage_notes or {}).items() %}<div class="notes"><span class="h">{{ L.stages[s].name }}</span><ul><li>{{ note }}</li></ul></div>{% endfor %}
+</section>
+
+<section id="why">
+<h2>Why each minimum</h2>
+{% for d in order %}
+<h3>{{ fw.dimensions[d].name }}</h3>
+<div class="tw"><table class="why"><thead><tr><th>Stage</th><th>Minimum and why</th></tr></thead><tbody>
+{% for s in stages %}<tr><td><b>{{ L.stages[s].name }}</b><small>{{ level_text(d, L.stages[s].minimums[d]) }}</small></td><td>{{ L.rationale[d][s] if L.rationale and L.rationale[d] and L.rationale[d][s] else "" }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% endfor %}
+</section>
+
+<section id="lenses">
+<h2>Lenses</h2>
+<p class="sub">The same evidence read for three readers. A lens changes the stages offered, the verdict wording, and the memo focus; it never changes a score.</p>
+<div class="tw"><table><thead><tr><th>Lens</th><th>Stages</th><th>Meets</th><th>With conditions</th><th>Does not meet</th><th>Memo focus</th></tr></thead><tbody>
+{% for k, l in L.lenses.items() %}<tr><td><b>{{ l.name }}</b></td><td>{% for s in stages if k in L.stages[s].lenses %}{{ L.stages[s].name }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+<td>{{ l.verdicts.met }}</td><td>{{ l.verdicts.conditions }}</td><td>{{ l.verdicts.not_met }}</td><td>{{ l.memo_focus }}</td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+
+<section id="scope">
+<h2>Scope and privacy</h2>
+<ul>
+<li>Technical diligence only. Market size, financials, and valuation are out of scope.</li>
+<li>Everything entered stays in the browser tab. Nothing is sent or stored; an assessment is kept only by saving it as a file on your own machine.</li>
+<li>The one exception is the <a href="ip.html">IP quick check</a>: it sends the patent numbers you enter, and nothing else, to a lookup service that queries the USPTO Open Data Portal. The service keeps no logs; answers are cached for a day by patent number.</li>
+<li>The Funding Map link (investor and founder lenses) carries the technology readiness level of the weakest element, the domains, and the state you tick, and nothing else: no company name and no other score.</li>
+<li>The worked examples are fictional: invented companies, figures, and findings, labeled wherever they appear, including the memo. Quillfield Diagnostics is the same invented company used in the author's other examples.</li>
+<li>The request list link from the scorer carries the lens, stage, changed minimums, and applicable standards, never the company name or any score.</li>
+<li>A planning aid, not legal, investment, or regulatory advice. Confirm IP positions with patent counsel and regulatory applicability with a qualified compliance professional.</li>
+</ul>
+</section>
+
+<section id="sources">
+<h2>Sources</h2>
+<ul>
+<li>Technology readiness: {{ fw.dimensions.technology.reference }}{% if fw.dimensions.technology.reference_url %} <a href="{{ fw.dimensions.technology.reference_url }}">Read</a>{% endif %} Wording adapted for instruments, diagnostics, and materials.</li>
+<li>Manufacturing readiness: {{ fw.dimensions.manufacturing.reference }} Wording adapted.</li>
+<li>Standards and regulations: as named on the <a href="reference.html#regulatory">reference page</a>; applicability notes are a starting point, not a determination.</li>
+<li>Spec library: vendor datasheets, user guides, and product pages, peer-reviewed papers, federal purchase records (USAspending), NIH S10 awards, and the GSA schedule, each linked from its value on the <a href="specs.html">spec library</a>. Additive manufacturing bands come from the AM Process Atlas.</li>
+<li>IP, team, customer, and software rubrics, the stage minimums, the interview guide, the red-flag library, and the request list: the author's own judgment.</li>
+</ul>
+<p>Rubric and guide by Joshua Ritchey.</p>
+</section>
+
+<section id="related">
+<h2>Related trackers</h2>
+<p class="sub">Public trackers by the same author that answer questions a diligence often raises next.</p>
+<ul>{% for r in fw.related %}<li><a href="{{ r.url }}">{{ r.name }}</a>: {{ r.text }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}

@@ -1,0 +1,127 @@
+# Dimension 2: Manufacturing readiness. DoD Manufacturing Readiness Levels.
+# Scored per critical element, like technology; the dimension level is the weakest element.
+key: manufacturing
+name: Manufacturing readiness
+status: approved
+review: {batch: 2, status: approved}  # approved as drafted by Josh 2026-12-02
+scale_name: Manufacturing Readiness Level (MRL)
+reference: "Manufacturing Readiness Level (MRL) Deskbook, Version 2025 (1 May 2025, criteria matrix updated 8 July 2025). OSD Manufacturing Technology Program with the Joint Service/Industry MRL Working Group. dodmrl.com."
+# Levels checked against Deskbook 2025 section 2.2 on 2026-12-03 (Josh approved). No PDF link:
+# dodmrl.com answers 404 to scripts, which would fail the linkcheck.
+scale:
+  min: 1
+  max: 10
+scored_per: element
+# Caveats and assumptions shown to the reader beside this dimension (Josh, 2026-12-03).
+caveats:
+  - MRL wording is the one-line form of the levels in the DoD MRL Deskbook (2025).
+  - The minimums sit below the TRL minimums at Seed and Series A on purpose; early companies prove the technology before the manufacturing. The DoD Deskbook treats MRL and TRL as related but not one-to-one.
+  - The level examples for instruments, diagnostics, and materials are guidance for placing a score, not part of the scale.
+  - Acquisition-ready minimums assume a product acquisition. For a technology tuck-in, lower the minimum.
+levels:
+  1: Basic manufacturing implications identified
+  2: Manufacturing concepts identified
+  3: Manufacturing proof of concept developed
+  4: Capability to produce prototype components in a laboratory environment
+  5: Capability to produce prototype components in a production-relevant environment
+  6: Capability to produce a prototype system or subsystem in a production-relevant environment
+  7: Capability to produce systems, subsystems, or components in a production-representative environment
+  8: Pilot line capability demonstrated; ready to begin low rate initial production
+  9: Low rate production demonstrated; capability in place to begin full rate production
+  10: Full rate production demonstrated and lean manufacturing practices in place
+checks:
+  - Cost-to-make path from current unit cost to target cost, with the assumptions behind it
+  - Single-source and long-lead parts, with second sources identified
+  - Scale-up from current batch or unit volume to the volume the next stage needs
+  - Transfer to a contract manufacturer or new site, with documentation that allows it
+
+# ---------------------------------------------------------------- phase 4, batch 2 (approved 2026-12-02)
+level_examples:
+  1:
+    instrument: Materials and parts the design will need are noted; no process work yet.
+    diagnostic: Reagent and format needs are noted (an antibody, a dried format, a molded consumable).
+    material: Feedstock and synthesis route noted at a high level.
+  2:
+    instrument: Candidate processes named (machined or molded, PCB assembly, optical alignment) with first make-buy ideas.
+    diagnostic: A candidate route named for making the reagents and the consumable.
+    material: Candidate scale-up routes and equipment types identified.
+  3:
+    instrument: Key parts made by prototype methods (3D printing, hand assembly), showing the design can be built.
+    diagnostic: Reagents made at bench scale from a written recipe; consumables built by hand.
+    material: Bench batches made reproducibly from a written procedure.
+  4:
+    instrument: Small runs of the critical parts built in the lab from documented procedures; key suppliers and a first cost estimate.
+    diagnostic: Small reagent lots made in the lab and checked by QC tests; a first cost-of-goods estimate.
+    material: Repeatable lab batches with the process window known; key raw-material suppliers identified.
+  5:
+    instrument: Critical parts made by the intended processes and suppliers (soft tooling, a production PCB vendor).
+    diagnostic: Consumables from pilot tooling; reagents made by a process that can scale; supplier checks in place.
+    material: Made on pilot-scale equipment that represents production (a larger reactor, extruder, or coater).
+  6:
+    instrument: Prototype units built from production-intent parts and build documents, with yields tracked.
+    diagnostic: Complete kits or cartridges assembled on pilot equipment, with lot-to-lot data.
+    material: Prototype parts made on a pilot line under process control; yield and property spread known.
+  7:
+    instrument: Units built on the intended line or at the contract manufacturer with production tooling, work instructions, and inspection plans; cost model updated with real quotes.
+    diagnostic: Lots built at the production site with production tooling; release specifications set.
+    material: Runs on production-representative equipment at the target rate, with specifications and process monitoring in place.
+  8:
+    instrument: Pilot builds meet yield, cost, and quality targets; design and process frozen; supply agreements signed.
+    diagnostic: Pilot lots meet release specifications consistently; the manufacturing process is validated.
+    material: Pilot production meets the customer specification at a known yield; qualification lots complete.
+  9:
+    instrument: Shipping in low volume from the production line; yields and costs tracked; a capacity plan for full rate.
+    diagnostic: Commercial lots in low volume, stable lot to lot.
+    material: Commercial supply in low volume with consistent lots.
+  10:
+    instrument: Full-rate production at target cost, with continuous improvement in place.
+    diagnostic: Full-rate lot production at target cost and yield.
+    material: Full-rate supply at target cost, with process improvement in place.
+
+interview:
+  - q: What does a unit cost to make today, and what will it cost at volume?
+    strong: A cost model built from the bill of materials, labor, and yield, today and at target volume, with the assumptions and supplier quotes behind it.
+    red_flag: A target cost with no quotes behind it, or no view of today's cost.
+  - q: Who builds it today, and who will build it at volume?
+    strong: A named path (in-house, then a contract manufacturer), with conversations or quotes under way and a transfer plan.
+    red_flag: '"We will find a contract manufacturer after the raise," or only the founders have built one.'
+  - q: What yields do you see on the critical steps?
+    strong: Yield tracked per step, with the top causes of loss and what is being done about them.
+    red_flag: No yield data, or "every unit works" from a handful of builds.
+  - q: Which parts or materials are single-source or long-lead?
+    strong: A list with lead times, second sources, and safety stock for each.
+    red_flag: Not known, or a critical part from one supplier with no agreement.
+  - q: What has to change to go from today's volume to the volume the next stage needs?
+    strong: Names the step changes (tooling, automation, larger batches, new equipment) with their cost and time.
+    red_flag: '"We will just build more," with no step changes identified.'
+  - q: Could someone outside the team build it from your documents?
+    strong: Build instructions, process specifications, travelers, and inspection criteria, kept under revision control.
+    red_flag: The process lives in one technician's head.
+  - q: How do you know each unit or lot is good before it ships?
+    strong: Incoming inspection, in-process checks, and a final release test against written specifications.
+    red_flag: The engineer who built it tests it, with no written release criteria.
+  - q: How do properties or performance change with scale and from lot to lot?
+    strong: Lot-to-lot data at increasing scale, with raw-material variation characterized.
+    red_flag: One good batch, and scale-up assumed to preserve the properties.
+
+red_flags:
+  - pattern: A target cost from a model with no supplier quotes.
+    why: Quotes routinely come in above models, especially for low-volume tooling and parts.
+  - pattern: Cost-down that depends on volumes far beyond the plan.
+    why: The company can run out of money before it reaches the volume that makes the unit cost work.
+  - pattern: Units built only by the founders or one technician.
+    why: Nothing yet shows the product can be built by others, which is what scale requires.
+  - pattern: No yield data on the critical steps.
+    why: Without yields, cost and capacity figures are guesses.
+  - pattern: A single-source critical part with no agreement or second source.
+    why: One supplier's decision can stop production.
+  - pattern: Scale-up assumed to be "the same process, bigger."
+    why: Heat, mixing, tolerances, and handling change with scale; properties often do too.
+  - pattern: Prototypes made by methods that do not scale, with no design-for-manufacture review.
+    why: Moving to molding, machining, or automated assembly can force a redesign and reset readiness.
+  - pattern: Contract-manufacturer engagement deferred until after the round.
+    why: Transfer takes months and usually surfaces design changes; late engagement delays launch.
+  - pattern: Material or reagent properties shown from one batch.
+    why: Lot-to-lot variation is often larger than the margin to specification.
+  - pattern: Frequent design changes while claiming pilot-line readiness.
+    why: A pilot line needs a frozen design; changes mean the readiness is earlier than claimed.

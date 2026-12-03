@@ -1,0 +1,54 @@
+# FICTIONAL worked example. Fennwick Materials is invented and describes no real company.
+id: fennwick
+fictional: true
+name: Fennwick Materials
+product: A fluorine-free conformal coating for printed circuit boards, licensed from a university lab and moving from lab coupons to a pilot spray line
+lens: founder
+stage: seed
+verdict: not_met
+summary: >-
+  The chemistry works on lab coupons, but the company cannot yet show it owns it: the university license is still
+  under negotiation and a former postdoc named as an inventor has not signed an assignment. No one on the team has
+  run a coating line, and the pilot process's readiness rests on a claim. Both gaps need closing before a seed raise.
+shows:
+  - "Chain of title: an unsigned license and a missing inventor assignment hold IP at level 1, whatever the patent filings say."
+  - "Team gap: no process or manufacturing engineer, the largest shortfall and so the weakest link."
+  - "Founder lens: gaps ordered by size, with the TSCA new-chemical question as a condition."
+  - "Spec audit without a benchmark: no spec library category covers coatings, so claims are graded on evidence alone."
+state:
+  company: Fennwick Materials (fictional)
+  lens: founder
+  stage: seed
+  funding: {domains: [materials, hardware], state: OH}
+  elements:
+    - {id: 1, name: Fluorine-free binder polymer, trl: 5, trl_ev: internal, mrl: 4, mrl_ev: internal, architecture: novel, sourcing: make, oem: false}
+    - {id: 2, name: Spray application on the pilot line, trl: 4, trl_ev: internal, mrl: 3, mrl_ev: claimed, architecture: adapted, sourcing: make, oem: false}
+    - {id: 3, name: UV cure system, trl: 9, trl_ev: field, mrl: 9, mrl_ev: field, architecture: off_the_shelf, sourcing: buy, oem: false}
+  team:
+    - {id: 4, name: Core science or technology invention, coverage: covered, evidence: internal, key_person: false}
+    - {id: 5, name: "Assay, chemistry, or materials development", coverage: covered, evidence: internal, key_person: false}
+    - {id: 6, name: Process and manufacturing engineering, coverage: gap, evidence: internal, key_person: false}
+    - {id: 7, name: Quality and test, coverage: thin, evidence: internal, key_person: false}
+    - {id: 8, name: Product management and customer discovery, coverage: thin, evidence: internal, key_person: true}
+  rubrics:
+    ip: {level: 1, evidence: internal}
+    customer: {level: 2, evidence: internal}
+    software: {level: 2, evidence: internal}
+  regulatory:
+    rohs: {applies: true, status: identified, evidence: internal}
+    reach: {applies: true, status: identified, evidence: internal}
+    tsca: {applies: true, status: not_identified, evidence: claimed}
+  risk_scores:
+    "ip|ip|shortfall": {p: 4, i: 5}
+    "team|#6|shortfall": {p: 4, i: 4}
+    "manufacturing|#2|claim_only": {p: 3, i: 4}
+    "team|#8|key_person": {p: 2, i: 3}
+    "regulatory|tsca|shortfall": {p: 2, i: 4}
+  user_risks:
+    - {id: 9, title: Board makers' qualification cycle is long, dimension: customer, p: 3, i: 3, mitigation: Start qualification with two design partners on the first pilot-line panels}
+  spec_category: ""
+  specs:
+    - {id: 10, spec: Water contact angle, claimed: 150 degrees, demonstrated: 142 degrees on lab coupons, evidence: internal}
+    - {id: 11, spec: Conformal coating qualification, claimed: Passes IPC-CC-830, demonstrated: Not yet tested by an outside lab, evidence: claimed}
+    - {id: 12, spec: Thickness uniformity across a panel, claimed: Within 10 percent, demonstrated: Within 25 percent on the first pilot runs, evidence: internal}
+  next_id: 13

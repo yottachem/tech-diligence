@@ -1,0 +1,23 @@
+{% extends "base.html.j2" %}
+{% block title %}Red-flag library{% endblock %}
+{% block style %}
+table.rf td:first-child { width: 38%; font-weight: 500; }
+.case { margin-top: 8px; padding: 6px 10px; background: var(--tint); font-size: 13px; }
+.case .cite { display: block; margin-top: 3px; }
+{% endblock %}
+{% block body %}
+<h1>Red-flag library</h1>
+<p class="lede">Warning patterns in technical diligence, by dimension, and why each one matters.</p>
+<p class="sub">A pattern is a reason to look harder, not a verdict. Public cases come only from court records and regulator filings and say only what those records say. Score what the evidence shows, then record the pattern as a risk in the scorer's register. The questions that surface each pattern are in the <a href="interview.html">interview guide</a>.</p>
+<nav class="toc noprint" aria-label="Dimensions">{% for d in order %}<a href="#{{ d }}">{{ fw.dimensions[d].name }} ({{ (fw.dimensions[d].red_flags or [])|length }})</a>{% endfor %}</nav>
+{% for d in order %}{% set dim = fw.dimensions[d] %}
+<section id="{{ d }}">
+<h2>{{ dim.name }}{% if dim.status != "approved" %} <span class="chip draft">Draft</span>{% endif %}</h2>
+<div class="tw"><table class="rf"><thead><tr><th>Pattern</th><th>Why it matters</th></tr></thead><tbody>
+{% for x in dim.red_flags or [] %}{% set n = loop.index %}<tr><td>{{ x.pattern }}</td><td>{{ x.why }}
+{% for c in (dim.cases or []) if c.pattern == n %}<div class="case"><span class="h">Public case: {{ c.name }}</span>{{ c.summary }}
+<span class="cite">{% for src in c.sources %}<a href="{{ src.url }}">{{ src.label }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</span></div>{% endfor %}</td></tr>
+{% endfor %}</tbody></table></div>
+</section>
+{% endfor %}
+{% endblock %}

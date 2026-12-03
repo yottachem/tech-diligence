@@ -1,0 +1,38 @@
+{% extends "base.html.j2" %}
+{% block title %}IP quick check{% endblock %}
+{% block style %}
+.setup { border: 1px solid var(--fg); background: var(--surface); padding: 14px 16px; margin: 14px 0; display: grid; gap: 12px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); align-items: start; }
+.setup textarea { min-height: 7.5em; font-family: var(--font-data); }
+.adders { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.pat { border: 1px solid var(--line); border-left: 3px solid var(--s1); background: var(--surface); margin: 12px 0; }
+.pat h3 { margin: 0; padding: 9px 12px; border-bottom: 1px dashed var(--line); font-size: 16px; }
+.pat h3 small { font: 12px var(--font-body); color: var(--muted); display: block; margin-top: 2px; }
+.pat table { border: 0; min-width: 0; width: 100%; }
+.pat th[scope=row] { width: 11em; background: transparent; border-bottom: 1px dashed var(--line); }
+.pat ul { margin: 2px 0; padding-left: 16px; } .pat .err { color: var(--bad); padding: 9px 12px; }
+.chip.ok { color: var(--ok); } .chip.cond { color: var(--cond); } .chip.bad { color: var(--bad); }
+{% endblock %}
+{% block body %}
+<h1>IP quick check</h1>
+<p class="lede">Status, owner of record, estimated expiry, maintenance fees, and the US family for each patent, from the USPTO.</p>
+<div class="callout"><b>What leaves this tab:</b> only the patent numbers, sent to a small lookup service that asks the USPTO Open Data Portal and keeps no logs. The company name stays here; the owner match runs in your browser.</div>
+<form class="setup" id="setup" onsubmit="return false">
+  <div><label class="h" for="company">Company (to match against the owner of record)</label><input type="text" id="company" autocomplete="off">
+    <p class="sub">Matching ignores case, punctuation, and suffixes such as Inc. or LLC.</p></div>
+  <div><label class="h" for="numbers">US patent numbers, one per line (or separated by a comma and a space)</label><textarea id="numbers" placeholder="US 12,345,678 B2&#10;9876543"></textarea>
+    <p class="sub">Up to {{ ip_max }} at a time. Applications and non-US patents are not covered; use the Espacenet link for foreign family members.</p></div>
+</form>
+<div class="adders"><button type="button" id="check"{% if not ip_worker %} disabled{% endif %}>Check at the USPTO</button><span class="sub" id="status" role="status">{% if not ip_worker %}The lookup service is not live yet.{% endif %}</span></div>
+<div id="results"></div>
+<div class="notes"><span class="h">Notes and assumptions</span><ul>
+  <li>Expiry is an estimate: 20 years from the earliest US non-provisional filing the patent claims, plus term adjustment. Terminal disclaimers and regulatory-review extensions are not applied; a disclaimer found in the USPTO events is flagged.</li>
+  <li>Maintenance-fee standing comes from payment events in the USPTO file wrapper. When none are found for a fee that has come due, check the USPTO fee record before concluding the patent lapsed.</li>
+  <li>The owner of record is the assignee of the latest recorded transfer of title; security interests are listed separately. An unrecorded assignment does not appear.</li>
+  <li>{{ fw.dimensions.ip.disclaimer }}</li>
+</ul></div>
+{% endblock %}
+{% block script %}
+<script type="application/json" id="ip-config">{{ {"worker": ip_worker, "max": ip_max}|tojson }}</script>
+<script type="module" src="ip-page.js"></script>
+{% endblock %}

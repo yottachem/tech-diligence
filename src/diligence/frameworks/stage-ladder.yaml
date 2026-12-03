@@ -1,0 +1,187 @@
+# Stage ladder: the minimum level per dimension for each stage.
+# Editorial judgment by the author, published with a rationale per level, labeled as
+# judgment, and editable by the reader in the browser (rules.stage_minimums overrides).
+# A null minimum means the dimension is not checked at that stage.
+#
+# Every minimum and rationale below was approved by Josh in the seven phase 4 batches
+# (2026-12-02 to 2026-12-03; EA decision log).
+key: stage-ladder
+name: Stage ladder
+status: approved
+
+# role "gate": a shortfall means "does not meet".
+# role "condition": a shortfall means "meets with conditions" (risk or timeline in the memo,
+# never the headline). Regulatory defaults to "condition"; the reader can make it a gate for a deal
+# (Josh, batch 7, 2026-12-03: "it may read does not meet"). editable_roles lists the dimensions whose
+# role the reader can change in the stage minimums table.
+roles:
+  technology: gate
+  manufacturing: gate
+  ip: gate
+  team: gate
+  customer: gate
+  regulatory: condition
+  software: gate
+editable_roles: [regulatory]
+
+stages:
+  seed:
+    name: Seed
+    lenses: [investor, founder]
+    minimums: {technology: 4, manufacturing: 3, ip: 2, team: 2, customer: 2, regulatory: 1, software: 2}
+  series_a:
+    name: Series A
+    lenses: [investor, founder]
+    minimums: {technology: 6, manufacturing: 4, ip: 3, team: 2, customer: 3, regulatory: 1, software: 3}
+  series_b:
+    name: Series B / scale-up
+    lenses: [investor, founder]
+    minimums: {technology: 7, manufacturing: 6, ip: 4, team: 3, customer: 4, regulatory: 2, software: 4}
+  acquisition:
+    name: Acquisition-ready
+    lenses: [acquirer]
+    minimums: {technology: 8, manufacturing: 8, ip: 4, team: 3, customer: 4, regulatory: 3, software: 4}
+
+# Rationale per dimension per stage, written in the phase 4 batches. Each is the author's
+# judgment, shown beside the minimum. Acquisition minimums assume a product acquisition;
+# a technology tuck-in reads lower and the reader can lower the minimum.
+rationale:
+  technology:  # batch 1, approved 2026-12-02
+    seed: >-
+      TRL 4: the critical elements work together on the bench. Seed money should buy the move to
+      realistic samples and conditions; below TRL 4 the work is still research, better funded by grants.
+    series_a: >-
+      TRL 6: an integrated prototype runs the full workflow on realistic samples. A Series A funds
+      productization; if the core technology is not yet proven as a system, the round pays for research instead.
+    series_b: >-
+      TRL 7: beta units work in customers' hands. A Series B funds scale and commercial build-out,
+      which assumes the product already works outside the company.
+    acquisition: >-
+      TRL 8: a released design, verified against its specifications. A product acquirer buys a product
+      it can build and sell; anything less is a technology deal, priced and protected as one.
+  manufacturing:  # batch 2, approved 2026-12-02
+    seed: >-
+      MRL 3: the team has made the critical parts or materials from a written procedure and knows how
+      they could be made at scale. Seed money buys the first repeatable lab builds.
+    series_a: >-
+      MRL 4: small runs built in the lab from documented procedures, with key suppliers and a first cost
+      estimate. A Series A funds the move to production-intent processes; without this base, the cost
+      and schedule for that move cannot be estimated. MRL sits two below the TRL
+      minimum here on purpose: early companies prove the technology before the manufacturing.
+    series_b: >-
+      MRL 6: units or parts built from production-intent processes and suppliers, with yields tracked.
+      A Series B funds scale; scaling a process that has not left the lab is where cost and schedule overrun.
+    acquisition: >-
+      MRL 8: pilot builds meet yield, cost, and quality targets on a frozen design. A product acquirer
+      needs to know it can build what it buys; anything less leaves the transfer risk with the acquirer.
+  ip:  # batch 3, approved 2026-12-03
+    seed: >-
+      2: ownership is clear, and filings or a license in negotiation reach the critical elements. Seed
+      money funds the first full filings or closes the license; ownership must already be clean, because
+      a title problem only gets harder to fix later.
+    series_a: >-
+      3: recorded ownership or an executed license covering most critical elements, with no known
+      blocker. A Series A investor is paying for a position, and finding a title or license gap after
+      the round is expensive.
+    series_b: >-
+      4: issued or allowed claims on every critical element, filed where the company sells. A Series B
+      prices the company on a defensible market position; a pending-only portfolio rests that price on
+      claims that may not issue.
+    acquisition: >-
+      4: as Series B, with a clean chain of title. An acquirer's counsel will run its own
+      freedom-to-operate review, so the minimum does not require one; title and coverage problems are
+      what stop a deal.
+  team:  # batch 4, approved 2026-12-03
+    seed: >-
+      Thin: every capability the next milestone needs is held by someone, even thinly. A gap at Seed
+      means the round's first job is a hire, and the milestone waits on it.
+    series_a: >-
+      Thin: a Series A funds the hires that turn thin coverage into covered, so thin is acceptable if
+      the hiring plan names them. A gap means the plan depends on a person not yet found.
+    series_b: >-
+      Covered: a Series B funds execution at scale, which fails when one person leaves. Critical
+      capabilities should no longer rest on one person.
+    acquisition: >-
+      Covered: the acquirer needs each capability to survive the transition. Key-person dependence
+      also appears in the memo's transfer risks.
+  customer:  # batch 5, approved 2026-12-03
+    seed: >-
+      2: needs gathered from structured interviews and requirements written down. Seed money should not
+      fund a solution to an assumed problem.
+    series_a: >-
+      3: requirements traced to needs, with target values customers have reviewed. A Series A funds
+      productization; a product built to untraced requirements tends to be built twice.
+    series_b: >-
+      4: pilot or design-partner data supports the key requirements, and a customer has committed to
+      pay. A Series B funds commercial build-out, which assumes customers use the product and will buy it.
+    acquisition: >-
+      4: as Series B. Revenue traction is a commercial question outside this tool; the technical
+      question is whether the product meets verified needs in customers' hands.
+  software:  # batch 6, approved 2026-12-03
+    seed: >-
+      2: code under version control. It costs nothing, and its absence predicts lost work; Seed money
+      should build toward code more than one person can maintain.
+    series_a: >-
+      3: reviewed, tested, documented code that more than one developer can maintain, with reproducible
+      data handling. A Series A funds productization; untested single-developer code gets rewritten as
+      the team grows.
+    series_b: >-
+      4: continuous integration, a release process, traceable data, and any algorithm validated on
+      independent data. Beta units are in customers' hands at this stage, so every result must be
+      traceable and every release controlled.
+    acquisition: >-
+      4: as Series B. The security review, license inventory, and field-update process in 5 are usually
+      checked by the acquirer's own team.
+  regulatory:  # batch 7, approved 2026-12-03
+    seed: >-
+      Identified: the company knows which standards apply. It costs little and shapes the design
+      (enclosure, laser class, materials, claims); a requirement found late is how redesigns happen.
+    series_a: >-
+      Identified, with a plan and budget in the round. Testing comes once the design is stable, so
+      Series A asks for the plan, not the results.
+    series_b: >-
+      Pre-compliance tested: beta units are going to customers, and pre-compliance testing finds
+      failures while a redesign is still affordable.
+    acquisition: >-
+      Certified: a product acquirer needs to sell in the markets the plan assumes. By default a
+      shortfall is a condition (cost and timeline, perhaps an escrow trigger); make regulatory a gate
+      when uncertified product would stop the deal.
+
+# How the verdict works: assumptions shown to the reader in "How the verdict works" (Josh, 2026-12-03).
+assumptions:
+  - Stage minimums are the author's judgment, not a standard. Change any minimum to match your own bar.
+  - Each dimension's level is its weakest item. There is no composite score; strong IP cannot offset a weak manufacturing path.
+  - The weakest link across dimensions is the largest shortfall as a share of that dimension's scale, so one step on the three-level team scale outweighs one TRL step.
+  - A score on claimed evidence alone, or with no evidence grade, can meet a minimum only "with conditions."
+  - Regulatory, safety, and compliance shortfalls read "with conditions" by default and enter the memo as risk or timeline. Where certification would stop the round or deal, make regulatory a gate in the stage minimums table and a shortfall reads "does not meet."
+  - The lens changes the stages offered, the verdict wording, and the memo focus. It never changes a score.
+# Shown with the stage's minimums and in the memo.
+stage_notes:
+  acquisition: Acquisition-ready minimums assume a product acquisition, where the buyer will build and sell the product. For a technology tuck-in, lower the technology, manufacturing, and customer minimums.
+
+# Lenses change the stages offered, the verdict wording, and the memo focus. Never the scores.
+lenses:
+  investor:
+    name: Investor
+    verdicts:
+      met: Invest
+      conditions: Invest with conditions
+      not_met: Pass
+      incomplete: Not enough evidence yet
+    memo_focus: Milestones the round must buy
+  founder:
+    name: Founder
+    verdicts:
+      met: Ready to raise
+      conditions: Close gaps first
+      not_met: Close gaps first
+      incomplete: Not enough evidence yet
+    memo_focus: Gaps ordered by cost and time to close
+  acquirer:
+    name: Acquirer
+    verdicts:
+      met: Proceed
+      conditions: Proceed with conditions
+      not_met: Walk
+      incomplete: Not enough evidence yet
+    memo_focus: Transfer and integration risks; deal protections tied to gates (earn-out milestones, escrow triggers)

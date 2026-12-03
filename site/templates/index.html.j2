@@ -1,0 +1,187 @@
+{% extends "base.html.j2" %}
+{% block title %}Scorer{% endblock %}
+{% block style %}
+.setup { border: 1px solid var(--fg); background: var(--surface); padding: 14px 16px; margin: 14px 0; display: grid; gap: 12px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: start; }
+.setup fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.setup legend { padding: 0; }
+.setup .opt { display: flex; gap: 6px; align-items: baseline; font-size: 14px; margin: 3px 0; }
+.setup .go { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+#mins-box { min-width: 0; width: 100%; }
+.layout { display: grid; gap: 0 32px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1000px) { .layout { grid-template-columns: minmax(0, 1fr) 400px; } .layout aside { grid-column: 2; grid-row: 1; }
+  .layout .entry { grid-column: 1; grid-row: 1; } .layout aside .stick { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow-y: auto; } }
+.excards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); margin: 10px 0; }
+.excard { border: 1px solid var(--line); border-left: 3px solid var(--s4); background: var(--surface); padding: 10px 12px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.excard p { margin: 2px 0; } .excard .pp { color: var(--muted); font-size: 13px; } .excard ul { margin: 4px 0; padding-left: 18px; font-size: 13px; }
+.excard button { align-self: flex-start; margin-top: auto; }
+.fund { border: 1px solid var(--line); background: var(--surface); padding: 10px 12px; margin: 0 0 12px; font-size: 13.5px; }
+.fund .cols { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 4px 0 8px; } .fund .opt { display: flex; gap: 6px; align-items: baseline; }
+.fund select { width: auto; max-width: 100%; }
+aside h2:first-child, .entry h2:first-child { margin-top: 8px; }
+/* Verdict card */
+.verdict { border: 1px solid var(--fg); background: var(--surface); padding: 12px 14px; margin: 8px 0 12px; }
+.verdict .word { font: 500 28px/1.15 var(--font-display); margin: 6px 0 4px; }
+.verdict.st-met { border-left: 5px solid var(--ok); } .verdict.st-conditions { border-left: 5px solid var(--cond); }
+.verdict.st-not_met { border-left: 5px solid var(--bad); } .verdict.st-incomplete { border-left: 5px dashed var(--muted); }
+.verdict ul { margin: 8px 0 4px; padding-left: 18px; font-size: 13.5px; } .verdict li { margin: 3px 0; }
+.verdict .focus { font-size: 12.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 8px; }
+/* Readiness profile: one row per dimension, level as a dot on its own scale, minimum as a tick */
+.profile { border: 1px solid var(--fg); background: var(--surface); padding: 4px 12px 8px; }
+.prow { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 8px 0 6px; border-bottom: 1px dashed var(--line); }
+.prow:last-child { border-bottom: 0; }
+.prow .pname { font-size: 13.5px; font-weight: 500; } .prow .pval { font: 12px var(--font-data); color: var(--muted); text-align: right; }
+.prow .pbar { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
+.track { position: relative; height: 22px; margin: 0 7px; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 2px; background: var(--grid); }
+.track .tk { position: absolute; top: 7px; width: 1px; height: 8px; background: var(--line); }
+.track .gapband { position: absolute; top: 8px; height: 6px; background: color-mix(in srgb, var(--bad) 35%, transparent); border-radius: 0; }
+.st-conditions .track .gapband { background: color-mix(in srgb, var(--cond) 40%, transparent); }
+.track .min { position: absolute; top: 1px; width: 2px; height: 20px; background: var(--fg); margin-left: -1px; }
+.track .dot { position: absolute; top: 4px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: var(--s1); box-shadow: 0 0 0 2px var(--surface); }
+.track .end { position: absolute; top: 15px; font: 10px var(--font-data); color: var(--muted); }
+.st-not_applicable .track::before, .st-not_checked .track .min { opacity: .4; }
+.pkey { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.pkey i { display: inline-block; vertical-align: -2px; margin-right: 4px; }
+.pkey .kd { width: 12px; height: 12px; border-radius: 50%; background: var(--s1); }
+.pkey .km { width: 2px; height: 14px; background: var(--fg); }
+.pkey .kg { width: 14px; height: 6px; background: color-mix(in srgb, var(--bad) 35%, transparent); vertical-align: 1px; }
+/* Entry */
+.dim { margin-bottom: 8px; }
+.dim h2 .chip { margin-left: 8px; vertical-align: 4px; }
+.items { display: grid; gap: 10px; margin: 10px 0; }
+.item { border: 1px solid var(--line); border-left: 3px solid var(--s1); background: var(--surface); padding: 10px 12px; }
+.item .row { display: grid; gap: 8px 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); margin-top: 8px; align-items: start; }
+.item .top { display: flex; gap: 10px; align-items: end; }
+.item .top > div { flex: 1; }
+.def { font-size: 12.5px; color: var(--muted); margin-top: 3px; min-height: 1em; }
+.below { color: var(--bad); font: 500 11.5px var(--font-data); }
+.check { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.rubric { border: 1px solid var(--line); background: var(--surface); margin: 10px 0; }
+.rubric label { display: grid; grid-template-columns: auto 2.2em 1fr; gap: 8px; align-items: baseline; padding: 7px 12px; border-bottom: 1px dashed var(--line); font-size: 14px; cursor: pointer; }
+.rubric label:last-child { border-bottom: 0; }
+.rubric label b { font: 500 14px var(--font-data); }
+.rubric label:has(input:checked) { background: var(--tint); }
+.adders { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.adders select { width: auto; max-width: 100%; }
+.legend { font-size: 13px; margin: 8px 0; display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; max-width: 90ch; }
+.legend dt { font: 500 11px/1.9 var(--font-data); text-transform: uppercase; color: var(--muted); } .legend dd { margin: 0; }
+ul.checks { margin: 6px 0; padding-left: 18px; font-size: 13.5px; max-width: 80ch; }
+.std { display: grid; gap: 6px 14px; grid-template-columns: minmax(0, 1fr); padding: 8px 12px; border-bottom: 1px dashed var(--line); }
+.std:last-child { border-bottom: 0; }
+.std .what { font-size: 12.5px; color: var(--muted); }
+.std .row { display: grid; gap: 8px 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); }
+.stdgroup { border: 1px solid var(--line); background: var(--surface); margin: 10px 0; }
+.stdgroup > .h { padding: 6px 12px; background: var(--tint); border-bottom: 1px solid var(--line); }
+table.mins { min-width: 640px; } table.mins td.why { font-size: 12.5px; color: var(--muted); max-width: 46ch; }
+.how { margin-top: 10px; }
+table.mins select { width: auto; } table.mins td.edited, table.mins select.edited { font-weight: 600; }
+table.risks { min-width: 900px; } table.risks select.pi { width: 4.2em; } table.risks select:not(.pi) { min-width: 11em; } table.risks td input[type=text] { min-width: 16em; }
+/* Save and load */
+.io { font-size: 13px; color: var(--muted); } .io.bad { color: var(--bad); }
+/* Memo: a paper sheet on screen, the only thing printed */
+.sheet { background: #fff; color: #1c1f26; border: 1px solid var(--line); max-width: 8.5in; padding: .5in; margin: 12px 0;
+  font: 12.5px/1.45 var(--font-body); --muted: #5d6370; --line: #cdd0d6; --tint: #e6e8ef; --fg: #1c1f26; --surface: #fff;
+  --ok: #2f7d5b; --cond: #946200; --bad: #b4471a; box-shadow: 0 1px 6px rgb(0 0 0 / .08); }
+.sheet header { display: flex; justify-content: space-between; gap: 16px; border-bottom: 2px solid #1c1f26; padding-bottom: 8px; }
+.sheet .co { font: 600 24px/1.15 var(--font-display); margin-top: 2px; }
+.sheet .meta { font: 11.5px/1.5 var(--font-data); color: var(--muted); text-align: right; white-space: nowrap; }
+.sheet .mv { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 10px 0 8px; padding-left: 10px; border-left: 4px solid var(--muted); }
+/* sv- not st-: an st- class on the sheet would recolor every row's status chip */
+.sheet.sv-met .mv { border-left-color: var(--ok); } .sheet.sv-conditions .mv { border-left-color: var(--cond); } .sheet.sv-not_met .mv { border-left-color: var(--bad); }
+.sheet .word { font: 500 22px/1.1 var(--font-display); }
+.sheet .wl { flex-basis: 100%; font-size: 12.5px; }
+.sheet .mtw { overflow-x: auto; margin: 4px 0; } /* on a phone the table scrolls, not the page */
+.sheet .mtw table.mt { margin: 0; }
+.sheet table.mt { width: 100%; min-width: 0; font-size: 11.5px; border: 1px solid #1c1f26; background: #fff; margin: 4px 0; }
+.sheet table.mt th, .sheet table.mt td { padding: 3px 7px; }
+.sheet table.mt th { background: var(--tint); font-size: 10px; }
+.sheet h4 { font: 600 14px/1.25 var(--font-display); margin: 12px 0 2px; }
+.sheet .intro, .sheet .none { color: var(--muted); font-size: 11.5px; margin: 0 0 4px; }
+.sheet ul { margin: 2px 0; padding-left: 0; list-style: none; }
+.sheet li { margin: 2px 0; padding-left: 7em; text-indent: -7em; }
+.sheet li .tag { display: inline-block; width: 6.5em; white-space: nowrap; text-indent: 0; font: 500 9.5px/1.4 var(--font-data); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.sheet li.more { color: var(--muted); font-style: italic; }
+.sheet footer { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 6px; font-size: 10px; color: var(--muted); }
+.sheet footer p { margin: 1px 0; }
+@media (max-width: 620px) { .sheet { padding: 16px; } .sheet header { flex-direction: column; } .sheet .meta { text-align: left; }
+  .sheet li { padding-left: 0; text-indent: 0; } .sheet li .tag { width: auto; margin-right: 4px; }
+  .sheet table.mt { min-width: 480px; } }
+@media print {
+  @page { size: letter; margin: .45in; }
+  body { background: #fff; }
+  .preview, .nav, .foot, main > :not(#memo-sec), #memo-sec > :not(#memo) { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .sheet { border: 0; box-shadow: none; padding: 0; margin: 0; max-width: none; font-size: 10px; line-height: 1.38; }
+  .sheet h4 { margin-top: 9px; } .sheet li { margin: 1px 0; } .sheet table.mt th, .sheet table.mt td { padding: 2px 6px; }
+  .sheet .chip { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .sheet table.mt th { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+{% endblock %}
+{% block body %}
+<h1>Technical Due Diligence Scorecard</h1>
+<p class="lede">Score a company's technology, manufacturing, IP, team, customer evidence, software, and compliance against the stage you are diligencing for. The weakest dimension sets the verdict; there is no composite score.</p>
+{% if preview %}<p class="callout warn"><b>Draft content.</b> Rubric anchors, stage minimums, and risk anchors are placeholders until each dimension batch is reviewed.</p>{% endif %}
+<noscript><p class="callout warn">The scorer runs in your browser and needs JavaScript.</p></noscript>
+
+<details class="examples" id="examples" open><summary>Worked examples <span class="chip fict">Fictional</span></summary>
+<p class="sub">Three invented companies, one per lens, to show how the scorer reads. Load one, then change anything.</p>
+<div class="excards">{% for e in fw.examples %}<div class="excard">
+  <span class="h">{{ fw.ladder.lenses[e.lens].name }} lens · {{ fw.ladder.stages[e.stage].name }}</span>
+  <b>{{ e.name }}</b> <span class="chip fict">Fictional</span>
+  <p class="pp">{{ e.product }}.</p>
+  <p>{{ e.summary }}</p>
+  <details><summary>What it shows</summary><ul>{% for x in e.shows %}<li>{{ x }}</li>{% endfor %}</ul></details>
+  <button type="button" class="ghost" data-example="{{ e.id }}">Load this example</button>
+</div>{% endfor %}</div>
+</details>
+<div id="example-note"></div>
+
+<form class="setup" id="setup" onsubmit="return false">
+  <div><label class="h" for="company">Company</label><input type="text" id="company" data-k="company" placeholder="Name (stays in this tab)" autocomplete="off"></div>
+  <fieldset><legend class="h">You are</legend><div id="lens"></div></fieldset>
+  <div><label class="h" for="stage">Stage</label><select id="stage" data-k="stage"></select><div class="def" id="stage-note"></div></div>
+  <div class="go">
+    <details id="mins-box"><summary>Stage minimums (editable)</summary><div id="mins"></div></details>
+  </div>
+  <div class="go">
+    <button type="button" class="ghost" id="save">Save assessment</button>
+    <button type="button" class="ghost" id="load">Load a saved assessment</button>
+    <input type="file" id="load-file" accept=".json,application/json" hidden>
+    <button type="button" class="ghost" id="reset">Start over</button>
+    <a class="btn ghost-l" id="req-link" href="requests.html" title="Opens the request list for this lens, stage, and the standards ticked below. The company name and scores stay here.">Data-room request list</a>
+    <span class="io" id="io-status" role="status"></span>
+  </div>
+</form>
+
+<div class="layout">
+<aside><div class="stick">
+  <h2>Verdict</h2>
+  <div id="verdict" aria-live="polite"></div>
+  <div id="funding"></div>
+  <h3>Readiness profile</h3>
+  <p class="sub">Each dimension on its own scale. The dimension's level is its weakest item.</p>
+  <div class="profile" id="profile"></div>
+  <div class="pkey"><span><i class="kd"></i>Level</span><span><i class="km"></i>Stage minimum</span><span><i class="kg"></i>Shortfall</span></div>
+  <details class="how"><summary>How the verdict works</summary><ul class="checks" id="assumptions"></ul>
+    <p class="sub">Hover over a dimension in the profile for its minimum and why it was set there.</p></details>
+</div></aside>
+<div class="entry" id="entry"></div>
+</div>
+
+<h2>Risk register</h2>
+<p class="sub">Proposed from every shortfall and every claim-only score; add your own below. Score each one for probability (P) and impact (I), 1 to 5. RPV = P x I.</p>
+<div id="risks"></div>
+<details><summary>Probability and impact scales</summary><div id="risk-scales"></div></details>
+
+<section id="memo-sec">
+<h2>Memo</h2>
+<p class="sub">One page, built from everything above and focused by the lens. Printing this page prints only the memo; choose Save as PDF in the print dialog for a file. Save the assessment to keep the inputs: nothing is stored in the browser.</p>
+<div class="adders"><button type="button" id="print">Print or save as PDF</button><button type="button" class="ghost" id="save-2">Save assessment</button></div>
+<div id="memo"></div>
+</section>
+{% endblock %}
+{% block script %}
+<script type="application/json" id="dd-data">{{ data_json }}</script>
+<script type="module" src="scorer.js"></script>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html.j2" %}
+{% block title %}Data-room request list{% endblock %}
+{% block style %}
+.setup { border: 1px solid var(--fg); background: var(--surface); padding: 14px 16px; margin: 14px 0; display: grid; gap: 12px 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: start; }
+.setup fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.setup .opt { display: flex; gap: 6px; align-items: baseline; font-size: 14px; margin: 3px 0; }
+.setup .wide { grid-column: 1 / -1; }
+.stds { display: grid; gap: 4px 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.stds .h { margin-top: 6px; }
+ol.req { padding-left: 0; list-style: none; margin: 6px 0 14px; }
+ol.req li { border-bottom: 1px dashed var(--line); padding: 7px 0; display: grid; grid-template-columns: 3.2em 1fr; gap: 0 8px; max-width: 100ch; }
+ol.req li .no { font: 500 12.5px/1.6 var(--font-data); color: var(--muted); }
+ol.req li small { display: block; color: var(--muted); font-size: 12.5px; }
+.summary { font-size: 14px; margin: 6px 0; }
+.adders { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
+.def { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+@media print { .setup, #actions { display: none !important; } ol.req li { padding: 4px 0; } }
+{% endblock %}
+{% block body %}
+<h1>Data-room request list</h1>
+<p class="lede">What to ask the company for before the technical review, built from the lens, the stage, and what applies to the product.</p>
+<p class="sub">Each request is tied to the level the stage minimum asks for, so a seed list is shorter than an acquisition list. Open this page from the scorer and it starts from that assessment's setup.</p>
+<form class="setup" id="setup" onsubmit="return false">
+  <fieldset><legend class="h">Lens</legend><div id="lens"></div></fieldset>
+  <div><label class="h" for="stage">Stage</label><select id="stage"></select><div class="def" id="stage-note"></div></div>
+  <fieldset><legend class="h">The product</legend>
+    <label class="opt"><input type="checkbox" id="software" checked> Has software, firmware, or data analysis</label>
+    <label class="opt"><input type="checkbox" id="oem"> Depends on an OEM module or bought-in critical part</label>
+    <label class="opt"><input type="checkbox" id="next"> Also list what the next stage will ask for</label>
+  </fieldset>
+  <fieldset class="wide"><legend class="h">Standards and regulations that apply</legend><div class="stds" id="stds"></div>
+    <p class="sub">Not sure which apply? See the <a href="reference.html#regulatory">applicability guide</a>.</p></fieldset>
+</form>
+<div id="actions" class="adders"><button type="button" id="copy">Copy as text</button><button type="button" class="ghost" onclick="print()">Print</button><span class="sub" id="copy-status" role="status"></span></div>
+<p class="summary" id="summary"></p>
+<div id="list"></div>
+<div class="notes" id="notes"></div>
+{% endblock %}
+{% block script %}
+<script type="application/json" id="dd-data">{{ data_json }}</script>
+<script type="module" src="requests-page.js"></script>
+{% endblock %}

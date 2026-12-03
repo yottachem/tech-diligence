@@ -1,0 +1,19 @@
+# Cross-cutting evidence grade, recorded on every score.
+# A score with no grade counts as "claimed". A claim-only score that a stage verdict
+# depends on turns "meets" into "meets with conditions" (rules.check_dimension).
+key: evidence
+name: Evidence grade
+status: approved  # approved as is by Josh 2026-12-03 (phase 9)
+grades:
+  - key: claimed
+    name: Claimed
+    definition: Stated by the company in a deck, conversation, or document, with no data shown.
+  - key: internal
+    name: Internal data
+    definition: The company's own test data, reviewed by the assessor.
+  - key: independent
+    name: Independent data
+    definition: Data from a third party with no stake in the result, such as a test lab, certification body, or peer-reviewed study.
+  - key: field
+    name: Customer or field data
+    definition: Results from customers, pilot sites, or design partners using the product in their own setting.

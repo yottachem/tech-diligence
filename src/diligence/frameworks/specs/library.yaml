@@ -1,0 +1,52 @@
+# Spec library (phase 7): sourced benchmark values for the spec audit (trl.yaml spec_audit).
+# One file per category in this folder, listed in `categories` in display order.
+#
+# A value is one of:
+#   {value, source, title, url, as_of, note?}   a stated figure; `source` is a key of source_types
+#   {not_stated: true, checked: [url, ...]}      the documents were read and the figure is not in them
+#   {not_found: reason}                          searched, and no source meeting the bar gives it (the reason says what was searched)
+#   {open: reason}                               not researched, or the source refused automated access; shown as
+#                                                "Not yet researched" with the reason (Josh 2026-12-03: blocked pages stay open)
+# Instrument prices also carry `usd` (a number) when the source states one; the band is set from it at build.
+# No estimates, averages, midpoints, conversions, or derived values. A range is given as the source gives it.
+#
+# Vendor values are vendor claims: the library says what the vendor states, not what the product does.
+# Products of the reviewer's past employers are not listed.
+key: specs
+name: Spec library
+status: approved
+review:
+  status: approved
+  questions:
+    - Are the category field sets right, given that the eight generic fields do not fit spatial imaging, label-free binding, in-line spectroscopy, or additive processes?
+    - 'Decided 2026-12-03: "reported" values stay with their chip; neutral vendor rows are fine (including Formlabs, Thermo Fisher, Bio-Rad); pages that refused automated access stay open; the Biacore row is 8S+.'
+    - Are any platforms missing that a reviewer would compare against first?
+
+categories: [spatial, dpcr, immunoassay, labelfree, pat, am]
+
+source_types:
+  datasheet: {name: Datasheet, text: Vendor datasheet, specification sheet, or brochure}
+  user_guide: {name: User guide, text: Vendor user guide or manual}
+  product_page: {name: Vendor page, text: Product page or design guide on the vendor's own site}
+  paper: {name: Paper, text: Peer-reviewed paper, textbook, or government technical report}
+  service_guide: {name: Service-bureau guide, text: Design guide from a service bureau that runs the process (additive manufacturing only)}
+  gsa: {name: GSA price, text: Federal schedule price (Government Scientific Source or GSA Advantage)}
+  paid: {name: Federal purchase, text: Federal purchase record (USAspending.gov); a whole award, which may bundle accessories or service}
+  s10: {name: NIH S10, text: NIH S10 shared-instrument award naming the product; may bundle accessories}
+  list: {name: List price, text: Vendor's published list price}
+  reported: {name: Reported, text: Trade press, aggregator, or reseller; below the library's bar and shown so the reader can judge it}
+
+# Instrument price bands (USD). Additive manufacturing uses the AM Process Atlas bands instead (am.yaml).
+price_bands:
+  - {max: 50000, label: Under $50K}
+  - {max: 150000, label: $50K to $150K}
+  - {max: 300000, label: $150K to $300K}
+  - {max: 500000, label: $300K to $500K}
+  - {max: null, label: Over $500K}
+
+caveats:
+  - Every value is what its source states, under the source's conditions. Vendor figures are claims made under the vendor's best conditions; a company's demonstrated value on real samples will usually be worse, and that gap is what the spec audit looks for.
+  - Values are not comparable across conditions. A limit of detection depends on the analyte, matrix, and definition; check the conditions in each note before setting a benchmark against a claim.
+  - Prices are dated. Federal purchase and S10 amounts are whole awards and can include accessories, installation, training, or service.
+  - '"Not stated" means the listed documents were read and do not give the figure. "Not found" means a search found no source that meets the bar. Both are findings about public disclosure, not about the product.'
+  - The library lists products to compare against. Listing is not an endorsement, and no product of the reviewer's past employers is listed.

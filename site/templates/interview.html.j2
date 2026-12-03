@@ -1,0 +1,20 @@
+{% extends "base.html.j2" %}
+{% block title %}Interview guide{% endblock %}
+{% block body %}
+<h1>Interview guide</h1>
+<p class="lede">Questions to ask the technical team, by dimension, with what a strong answer and a red-flag answer sound like.</p>
+<p class="sub">Ask for the evidence behind each answer; a confident answer with nothing to show is still claimed evidence. Pair it with the <a href="requests.html">request list</a> so the documents arrive before the meeting.</p>
+<div class="noprint"><nav class="toc" aria-label="Dimensions">{% for d in order %}<a href="#{{ d }}">{{ fw.dimensions[d].name }}</a>{% endfor %}</nav>
+<p><button class="ghost" type="button" onclick="print()">Print the guide</button></p></div>
+{% for d in order %}{% set dim = fw.dimensions[d] %}
+<section id="{{ d }}">
+<h2>{{ dim.name }}{% if dim.status != "approved" %} <span class="chip draft">Draft</span>{% endif %}</h2>
+{% for x in dim.interview or [] %}
+<div class="qa"><p>{{ loop.index }}. {{ x.q }}</p><dl>
+  <div><dt class="good">Strong answer</dt><dd>{{ x.strong }}</dd></div>
+  <div><dt class="bad">Red flag</dt><dd>{{ x.red_flag }}</dd></div>
+</dl></div>
+{% endfor %}
+</section>
+{% endfor %}
+{% endblock %}

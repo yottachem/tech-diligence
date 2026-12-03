@@ -1,0 +1,443 @@
+{
+ "checked": "2026-12-03",
+ "n_urls": 227,
+ "n_ok": 198,
+ "n_blocked": 21,
+ "n_failed": 8,
+ "urls": [
+  "https://3dprint.com/262881/additive-manufacturing-still-need-design-guidelines-electron-beam-melting/",
+  "https://3dprint.com/298908/micro-metal-3d-printing-the-new-investment-magnet-2/",
+  "https://3dprinting.com/metal/cold-metal-fusion-what-is-it",
+  "https://3dprintingindustry.com/news/bambu-labs-new-h2d-3d-printer-technical-specifications-and-pricing-237763/",
+  "https://3dprintingindustry.com/news/sinterit-unveils-new-ten-times-faster-lisa-x-ahead-of-formnext-technical-specifications-and-pricing-199355/",
+  "https://3dprintingindustry.com/news/stratasys-launches-the-j55-color-3d-printer-technical-specifications-and-pricing-171209/",
+  "https://3dprintingindustry.com/news/tei-expands-its-partnership-with-voxeljet-by-purchasing-vx4000-3d-printer-220973/",
+  "https://3dprintingindustry.com/news/ultimaker-launches-new-method-xl-for-affordable-industrial-scale-3d-printing-technical-specifications-and-pricing-222258/",
+  "https://additivemanufacturing.media/blog/post/am-101-nanoparticle-jetting-npj",
+  "https://additivemanufacturing.media/products/arburg-freeformer-300-3x-3d-printer-expands-build-chamber",
+  "https://additivemanufacturing.media/products/carbons-m3-m3-max-designed-for-faster-larger-smoother-dls-printing-",
+  "https://all3dp.com/1/bambu-lab-a1-mini-review/",
+  "https://bdih-download.endress.com/file/005056A5E3831EDE98ACA00A902F652A/TI01608CEN_0323.pdf",
+  "https://bdih-download.endress.com/file/005056A5E3831EDE98ACF8BC8395E7BB/TI01645CEN_0323.pdf",
+  "https://biognosys.com/content/uploads/2025/08/2025_08_Data-Sheet-NULISAseq-Inflammation-Panel-250.pdf",
+  "https://bmf3d.com/news/bmf-reveals-the-microarch-s240/",
+  "https://carbon3D.com/products",
+  "https://carterra-bio.com/biosensor-chips/",
+  "https://carterra-bio.com/lsa-xt/",
+  "https://carterra-bio.com/product-overview/",
+  "https://cdn.10xgenomics.com/image/upload/v1712007637/support-documents/CG000630_XeniumAnalyzer_Specifications_RevE.pdf",
+  "https://cdn.10xgenomics.com/image/upload/v1775667719/support-documents/CG001679_VisiumHD_GeneExpression_2.0_UG_Rev_A.pdf",
+  "https://cdn.ca9.uscourts.gov/datastore/opinions/2025/02/24/22-10312.pdf",
+  "https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf",
+  "https://cdn.shopify.com/s/files/1/0715/3310/1367/files/Asiga-MAX-usen-web.pdf",
+  "https://cobod.com/solution/bod2/specifications/",
+  "https://dbe.unibas.ch/en/services/core-facility-3d-print-lab/home/materials/fullcolor-material/",
+  "https://develop3d.com/develop3d-blog/eos-aerospace-carbon-fibre-filled-pekk-additive/",
+  "https://diagnostics.roche.com/content/dam/diagnostics/gb/sequencing/digital-lightcycler/MC-IE-01780_Digital_Lightycler_Brochure_technical_v5.pdf",
+  "https://documents.thermofisher.com/TFS-Assets/CAD/Datasheets/marqmetrix-all-in-one-ds.pdf",
+  "https://documents.thermofisher.com/TFS-Assets/CAD/Technical-Notes/marqmetrix-aio-glucose-and-lactate-tn1150-en.pdf",
+  "https://documents.thermofisher.com/TFS-Assets/CAD/brochures/D10949.pdf",
+  "https://documents.thermofisher.com/TFS-Assets/GSD/brochures/quantsudio-absolute-q-brochure-2026.pdf",
+  "https://doi.org/10.1007/s00449-019-02091-z",
+  "https://doi.org/10.1126/sciadv.aax5851",
+  "https://doi.org/10.3389/fbioe.2022.719614",
+  "https://doi.org/10.3390/s22093397",
+  "https://enfile.stomics.tech/Stereo-seq-v1.3-Product-Note.pdf",
+  "https://fabrisonic.com/wp-content/uploads/2024/04/SonicLayer-7200-R4.pdf",
+  "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap",
+  "https://formlabs.com/blog/design-guide-form3/",
+  "https://formlabs.com/blog/design-guide-form4",
+  "https://formlabs.com/blog/minimum-wall-thickness-3d-printing/",
+  "https://formlabs.com/products/form-4l-complete-package/",
+  "https://hp.com/gb-en/printers/3d-printers/products/multi-jet-fusion-5200.html",
+  "https://hubs.com/knowledge-base/how-design-parts-binder-jetting-3d-printing",
+  "https://info.bio-rad.com/qx600-ddpcr-system-benefits.html",
+  "https://inkbit3d.com/single-material-design-guide",
+  "https://inkbit3d.com/vista",
+  "https://int.diasorin.com/sites/default/files/products-documentation-tool/SS298904.xMAP.INTELLIFLEX.RUO.WR.pdf",
+  "https://knowledge.ceadgroup.com/how-do-i-choose-the-right-nozzle-size-for-large-format-3d-printing",
+  "https://link.springer.com/article/10.1007/s00449-019-02091-z",
+  "https://makezine.com/article/digital-fabrication/3d-printing-workshop/3d-printer-review-elegoo-saturn-4-ultra",
+  "https://markforged.com/blog/threading-the-needle-with-ease",
+  "https://matterhackers.com/store/l/meltio-m450-wire-laser-metal-3d-printer",
+  "https://mdanderson.cloud-cme.com/assets/mdanderson/pdf/Cancer%20Neuroscience/2024-01-23_COMET_brochure_A4_WEB_pages.pdf",
+  "https://mx3d.com/how-do-you-design-parts-for-wire-arc-additive-manufacturing-waam/",
+  "https://nicoyalife.com/products/alto/",
+  "https://nicoyalife.com/products/spr-instruments/openspr-xt/",
+  "https://ntrs.nasa.gov/citations/20220016393",
+  "https://olink.com/products/olink-explore-ht",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC12030344",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6527534",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9081366",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9099804",
+  "https://prod-cms.stratasys.com/contentassets/de6e551874574e62900b8dcb7dbb7f94/dg_saf_designguide_0623a.pdf",
+  "https://quanterix.com/wp-content/uploads/2024/08/2023-HD-X-Brochure-download-version.pdf",
+  "https://rarecyte.com/orion-instruments.html",
+  "https://reporter.nih.gov/project-details/10632414",
+  "https://reporter.nih.gov/project-details/11338623",
+  "https://shop.sartorius.com/us/p/octet-protein-a-proa-biosensors/18-5010",
+  "https://somalogic.com/?p=12021",
+  "https://static.treatstock.com/static/fxd/wikiMaterials/castable-wax/files/s500-product-sheet_7-17-17.pdf",
+  "https://store.bruker.com/products/high-capacity-amine-sensor",
+  "https://store.nicoyalife.com/",
+  "https://vizgen.com/merscope-ultra/",
+  "https://voxeldental.com/products/asiga-max-2",
+  "https://web.archive.org/web/20060103054200/http://www.hq.nasa.gov/office/codeq/trl/trl.pdf",
+  "https://web.archive.org/web/20230927093548/https://www.aniwaa.com/product/3d-printers/trumpf-truprint-1000-lmf/",
+  "https://web.archive.org/web/20231208102219/https://www.aniwaa.com/product/3d-printers/cead-bead/",
+  "https://web.archive.org/web/20250223201111/https://www.aniwaa.com/product/3d-printers/xjet-carmel-1400c/",
+  "https://web.archive.org/web/20261015080228/https://www.aniwaa.com/product/3d-printers/markforged-mark-two/",
+  "https://www.3dnatives.com/en/3dstartup-readily3d-volumetric-printing-technology-tomography-100620214/",
+  "https://www.3dsystems.com/3d-printers/prox-950",
+  "https://www.3dsystems.com/sites/default/files/projet-x60-series-us_0.pdf",
+  "https://www.additive-x.com/blog/the-form-4-printer-upgrade-formlabs-discontinue-form-3",
+  "https://www.alamarbio.com/argo-ht-system/",
+  "https://www.aniwaa.com/product/3d-printers/3d-systems-projet-660pro/",
+  "https://www.aniwaa.com/product/3d-printers/cellink-bio-x/",
+  "https://www.aniwaa.com/product/3d-printers/cobod-bod2/",
+  "https://www.aniwaa.com/product/3d-printers/hp-jet-fusion-5200/",
+  "https://www.aniwaa.com/product/3d-printers/impossible-objects-cbam5/",
+  "https://www.aniwaa.com/product/3d-printers/lithoz-cerafab-s65/",
+  "https://www.aniwaa.com/product/3d-printers/solidscape-s500/",
+  "https://www.aniwaa.com/product/3d-printers/stratasys-h350/",
+  "https://www.bruker.com/en/products-and-solutions/infrared-and-raman/ft-nir-spectrometers/matrix-f-ft-nir-spectrometer.html",
+  "https://www.bruker.com/en/products-and-solutions/surface-plasmon-resonance/sierra-spr-32-pro.html",
+  "https://www.brukerspatialbiology.com/products/cosmx-spatial-molecular-imager/",
+  "https://www.brukerspatialbiology.com/products/geomx-digital-spatial-profiler/",
+  "https://www.colibriumadditive.com/sites/default/files/41222_EBM_Spectra%20L_Bro_4_US_EN_v1.pdf",
+  "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B/section-15.103",
+  "https://www.eos.info/polymer-solutions/polymer-printers/eos-p-770",
+  "https://www.federalregister.gov/documents/2025/09/19/2025-18239/regulation-identification-number-0910-aj05-medical-devices-laboratory-developed-tests-implementation",
+  "https://www.govinfo.gov/app/details/USREPORTS-563/USREPORTS-563-776",
+  "https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_16-cv-06982/pdf/USCOURTS-cand-3_16-cv-06982-0.pdf",
+  "https://www.govsci.com/product-detail/10x--Genomics/1000671/EA",
+  "https://www.govsci.com/product-detail/10x--Genomics/1000675",
+  "https://www.govsci.com/product-detail/Bio-Rad/12006536/EA/",
+  "https://www.govsci.com/product-detail/Bio-Rad/17007769/EA",
+  "https://www.govsci.com/product-detail/Bio-Rad/17008371/EA/",
+  "https://www.govsci.com/product-detail/Meso--Scale--Diagnostics--LLC/AI1AA-0/EA/",
+  "https://www.hp.com/us-en/printers/3d-printers/products/metal-jet.html",
+  "https://www.htds.fr/wp-content/uploads/2021/06/HyperFluxProPlus.pdf",
+  "https://www.htds.fr/wp-content/uploads/2022/04/AbsoluteQ-SpecSheet.pdf",
+  "https://www.justice.gov/criminal-vns/case/decision-diagnostics",
+  "https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025-present",
+  "https://www.malvernpanalytical.com/en/products/product-range/wave",
+  "https://www.mesoscale.com/products/v-plex-human-il-6-kit-k151qxd",
+  "https://www.metal-am.com/incus-hammer-lab35-metal-am-machine-in-production/",
+  "https://www.metal-am.com/slm-solutions-announces-nxg-xii-600e-metal-3d-printer/",
+  "https://www.nanoscribe.com/en/products/quantum-x-shape/",
+  "https://www.ncst.com/wp-content/uploads/2022/10/nRugged-ed.pdf",
+  "https://www.protolabs.com/media/sq1l5it2/hp_mjf_handbook.pdf",
+  "https://www.protolabs.com/services/3d-printing/polyjet/design-guidelines/",
+  "https://www.qiagen.com/en-us/resources/download/brochureandguide/prom-23319-001-qpro-8416-fly-qiacuity-family-1124-ww",
+  "https://www.qiagen.com/us/products/instruments-and-automation/accessories/qiacuity-nanoplates-and-accessories",
+  "https://www.qiagen.com/us/products/instruments-and-automation/instruments/qiacuity-digital-pcr-system",
+  "https://www.quanterix.com/phenocycler-fusion-2-0/",
+  "https://www.quanterix.com/simoa-assay-kits/il-6",
+  "https://www.roechling.com/group/additive-manufacturing/technologies/arburg-plastic-freeforming",
+  "https://www.sartorius.com/en/products/biolayer-interferometry/octet-r8",
+  "https://www.sartorius.com/en/products/biolayer-interferometry/octet-rh96",
+  "https://www.sartorius.com/en/products/protein-analysis/octet-bli-detection/octet-label-free-detection-systems/octet-r8",
+  "https://www.sartorius.hr/media/z1vh4zhc/octet-r8-system-datasheet-fb-4041-b-en-l-sartorius.pdf",
+  "https://www.sciaky.com/additive-manufacturing/industrial-metal-3d-printers",
+  "https://www.sec.gov/files/litigation/complaints/2018/comp-pr2018-41-balwani.pdf",
+  "https://www.sec.gov/files/litigation/complaints/2021/comp-pr2021-141.pdf",
+  "https://www.sec.gov/litigation/litreleases/lr-25855",
+  "https://www.sec.gov/litigation/litreleases/lr-25954",
+  "https://www.sec.gov/news/press-release/2023-200",
+  "https://www.sec.gov/newsroom/press-releases/2018-41",
+  "https://www.sec.gov/newsroom/press-releases/2020-327",
+  "https://www.sec.gov/newsroom/press-releases/2021-267",
+  "https://www.sec.gov/newsroom/press-releases/2024-29",
+  "https://www.spee3d.com/wp-content/uploads/2024/04/LIGHTSPEE3D-Specifications-Sheet-05-1.pdf",
+  "https://www.stratasys.com/contentassets/c5f389582c404778aa4d662884e66e46/br_fdm_f900_0924a.pdf",
+  "https://www.stratasys.com/en/3d-printers/printer-catalog/polyjet/j850-pro/",
+  "https://www.stratasys.com/siteassets/sdm/content---website-storage/design-guides/dg_sdm_fdm_0725a.pdf",
+  "https://www.stratasys.com/uk/3d-printers/printer-catalog/p3-dlp/origin-two-printer/",
+  "https://www.tctmagazine.com/q-a-markforged-fx20-composite-3d-printing-system/",
+  "https://www.tctmagazine.com/xact-metal-launches-xm200g-metal-3d-printer-drops-price-of-x/",
+  "https://www.thermofisher.com/order/catalog/product/IQLAADGABCFADUMAAV",
+  "https://www.thermofisher.com/us/en/home/life-science/pcr/real-time-pcr/real-time-pcr-instruments/quantstudio-6-7-pro-real-time-pcr-systems.html",
+  "https://www.tomsguide.com/reviews/formlabs-form-3-plus-3d-printer",
+  "https://www.usaspending.gov/award/CONT_AWD_12305B20F0179_12H2_GS24F0026L_4730",
+  "https://www.usaspending.gov/award/CONT_AWD_1232SA26F0128_12H2_GS07F161BA_4732",
+  "https://www.usaspending.gov/award/CONT_AWD_1232SA26F0569_12H2_47QSMS25D00A9_4732",
+  "https://www.usaspending.gov/award/CONT_AWD_123A9426P0024_12G2_-NONE-_-NONE-",
+  "https://www.usaspending.gov/award/CONT_AWD_12639526F0839_12K3_GS07F161BA_4732",
+  "https://www.usaspending.gov/award/CONT_AWD_12805B23F0240_12H2_GS07F5934R_4730",
+  "https://www.usaspending.gov/award/CONT_AWD_1305M320PNFFS0598_1330_-NONE-_-NONE-",
+  "https://www.usaspending.gov/award/CONT_AWD_1333ND25PNB640547_1341_-NONE-_-NONE-",
+  "https://www.usaspending.gov/award/CONT_AWD_75D30126P21675_7523_-NONE-_-NONE-",
+  "https://www.usaspending.gov/award/CONT_AWD_75F40122P00452_7524_-NONE-_-NONE-",
+  "https://www.usaspending.gov/award/CONT_AWD_75N91023P00496_7529_-NONE-_-NONE-",
+  "https://www.usaspending.gov/award/CONT_AWD_75N93023P01313_7529_-NONE-_-NONE-",
+  "https://www.usaspending.gov/award/CONT_AWD_75N95024P00640_7529_-NONE-_-NONE-",
+  "https://www.usaspending.gov/award/CONT_AWD_75N95025P00362_7529_-NONE-_-NONE-",
+  "https://www.usaspending.gov/award/CONT_AWD_75N95D23P00106_7529_-NONE-_-NONE-",
+  "https://www.usaspending.gov/award/CONT_AWD_HU000125P0010_9700_-NONE-_-NONE-",
+  "https://www.usaspending.gov/award/CONT_AWD_SPE2D625F46Z9_9700_SPE2DE24D0014_9700",
+  "https://www.usaspending.gov/award/CONT_AWD_SPE2D626F1HD4_9700_SPE2DE24D0014_9700",
+  "https://www.voxelmatters.com/vx1000-hss-3d-printer-speed-repeatability-flexibility/",
+  "https://xerox.com/downloads/usa/en/3d-printing/ElemX-3D-Printer-Brochure.pdf",
+  "https://xometry.pro/en-eu/articles/dmls-design-tips/",
+  "https://yottachem.github.io/ai-materials-tracker/",
+  "https://yottachem.github.io/am-process-atlas/",
+  "https://yottachem.github.io/am-process-atlas/apf.html",
+  "https://yottachem.github.io/am-process-atlas/bio.html",
+  "https://yottachem.github.io/am-process-atlas/bmfff.html",
+  "https://yottachem.github.io/am-process-atlas/cbam.html",
+  "https://yottachem.github.io/am-process-atlas/cbj.html",
+  "https://yottachem.github.io/am-process-atlas/cf.html",
+  "https://yottachem.github.io/am-process-atlas/clip.html",
+  "https://yottachem.github.io/am-process-atlas/cmf.html",
+  "https://yottachem.github.io/am-process-atlas/cold.html",
+  "https://yottachem.github.io/am-process-atlas/conc.html",
+  "https://yottachem.github.io/am-process-atlas/ded.html",
+  "https://yottachem.github.io/am-process-atlas/diw.html",
+  "https://yottachem.github.io/am-process-atlas/dlp.html",
+  "https://yottachem.github.io/am-process-atlas/ebm.html",
+  "https://yottachem.github.io/am-process-atlas/ecam.html",
+  "https://yottachem.github.io/am-process-atlas/fff.html",
+  "https://yottachem.github.io/am-process-atlas/hss.html",
+  "https://yottachem.github.io/am-process-atlas/htsls.html",
+  "https://yottachem.github.io/am-process-atlas/ifdm.html",
+  "https://yottachem.github.io/am-process-atlas/lcm.html",
+  "https://yottachem.github.io/am-process-atlas/lmj.html",
+  "https://yottachem.github.io/am-process-atlas/lmm.html",
+  "https://yottachem.github.io/am-process-atlas/lpbf.html",
+  "https://yottachem.github.io/am-process-atlas/mbj.html",
+  "https://yottachem.github.io/am-process-atlas/mjf.html",
+  "https://yottachem.github.io/am-process-atlas/msla.html",
+  "https://yottachem.github.io/am-process-atlas/npj.html",
+  "https://yottachem.github.io/am-process-atlas/pellet.html",
+  "https://yottachem.github.io/am-process-atlas/polyjet.html",
+  "https://yottachem.github.io/am-process-atlas/pusl.html",
+  "https://yottachem.github.io/am-process-atlas/sbj.html",
+  "https://yottachem.github.io/am-process-atlas/sla.html",
+  "https://yottachem.github.io/am-process-atlas/sls.html",
+  "https://yottachem.github.io/am-process-atlas/tpp.html",
+  "https://yottachem.github.io/am-process-atlas/uam.html",
+  "https://yottachem.github.io/am-process-atlas/vcj.html",
+  "https://yottachem.github.io/am-process-atlas/vol.html",
+  "https://yottachem.github.io/am-process-atlas/waam.html",
+  "https://yottachem.github.io/am-process-atlas/wax.html",
+  "https://yottachem.github.io/funding-map/",
+  "https://yottachem.github.io/funding-map/roadmap.html",
+  "https://yottachem.github.io/lifesci-tools-tracker/",
+  "https://yottachem.github.io/lifesci-tools-tracker/affinity_proteomics.html",
+  "https://yottachem.github.io/lifesci-tools-tracker/qpcr_dpcr.html",
+  "https://yottachem.github.io/lifesci-tools-tracker/spatial_proteomics.html",
+  "https://yottachem.github.io/lifesci-tools-tracker/spatial_transcriptomics.html",
+  "https://yottachem.github.io/therapeutics-pipeline-tracker/",
+  "https://yottachem.github.io/therapeutics-pipeline-tracker/aav.html",
+  "https://yottachem.github.io/therapeutics-pipeline-tracker/cdx.html",
+  "https://yottachem.github.io/therapeutics-pipeline-tracker/monoclonal_antibody.html"
+ ],
+ "failed": [
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/3d-systems-projet-660pro/",
+   "status": 503,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/cellink-bio-x/",
+   "status": 503,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/cobod-bod2/",
+   "status": 503,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/hp-jet-fusion-5200/",
+   "status": 503,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/impossible-objects-cbam5/",
+   "status": 503,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/lithoz-cerafab-s65/",
+   "status": 503,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/solidscape-s500/",
+   "status": 503,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://www.aniwaa.com/product/3d-printers/stratasys-h350/",
+   "status": 503,
+   "used_by": [
+    "specs.categories"
+   ]
+  }
+ ],
+ "blocked": [
+  {
+   "url": "https://3dprinting.com/metal/cold-metal-fusion-what-is-it",
+   "status": 403,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://cobod.com/solution/bod2/specifications/",
+   "status": 454,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.1126/sciadv.aax5851",
+   "status": 403,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://doi.org/10.3390/s22093397",
+   "status": 403,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12030344",
+   "status": 403,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6527534",
+   "status": 403,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9081366",
+   "status": 403,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9099804",
+   "status": 403,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20230927093548/https://www.aniwaa.com/product/3d-printers/trumpf-truprint-1000-lmf/",
+   "status": 503,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://web.archive.org/web/20231208102219/https://www.aniwaa.com/product/3d-printers/cead-bead/",
+   "status": 503,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://www.3dsystems.com/3d-printers/prox-950",
+   "status": 403,
+   "used_by": [
+    "specs.categories"
+   ]
+  },
+  {
+   "url": "https://www.sec.gov/files/litigation/complaints/2018/comp-pr2018-41-balwani.pdf",
+   "status": 403,
+   "used_by": [
+    "dimensions.technology"
+   ]
+  },
+  {
+   "url": "https://www.sec.gov/files/litigation/complaints/2021/comp-pr2021-141.pdf",
+   "status": 403,
+   "used_by": [
+    "dimensions.technology"
+   ]
+  },
+  {
+   "url": "https://www.sec.gov/litigation/litreleases/lr-25855",
+   "status": 403,
+   "used_by": [
+    "dimensions.customer"
+   ]
+  },
+  {
+   "url": "https://www.sec.gov/litigation/litreleases/lr-25954",
+   "status": 403,
+   "used_by": [
+    "dimensions.customer"
+   ]
+  },
+  {
+   "url": "https://www.sec.gov/news/press-release/2023-200",
+   "status": 403,
+   "used_by": [
+    "dimensions.customer"
+   ]
+  },
+  {
+   "url": "https://www.sec.gov/newsroom/press-releases/2018-41",
+   "status": 403,
+   "used_by": [
+    "dimensions.technology"
+   ]
+  },
+  {
+   "url": "https://www.sec.gov/newsroom/press-releases/2020-327",
+   "status": 403,
+   "used_by": [
+    "dimensions.regulatory"
+   ]
+  },
+  {
+   "url": "https://www.sec.gov/newsroom/press-releases/2021-267",
+   "status": 403,
+   "used_by": [
+    "dimensions.technology"
+   ]
+  },
+  {
+   "url": "https://www.sec.gov/newsroom/press-releases/2024-29",
+   "status": 403,
+   "used_by": [
+    "dimensions.customer"
+   ]
+  },
+  {
+   "url": "https://xometry.pro/en-eu/articles/dmls-design-tips/",
+   "status": 403,
+   "used_by": [
+    "specs.categories"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+# Dimension 1: Technology readiness. NASA Technology Readiness Levels.
+# The reader lists the company's critical technology elements and scores each one;
+# the dimension level is the lowest-scoring element (weakest link).
+key: technology
+name: Technology readiness
+status: approved
+review: {batch: 1, status: approved}  # approved as drafted by Josh 2026-12-02
+scale_name: Technology Readiness Level (TRL)
+reference: "Mankins, J.C. (6 April 1995). Technology Readiness Levels: A White Paper. NASA Advanced Concepts Office, Office of Space Access and Technology."
+reference_url: https://web.archive.org/web/20060103054200/http://www.hq.nasa.gov/office/codeq/trl/trl.pdf
+# Levels checked against the paper's summary table 2026-12-03; TRL 3, 4, 6 reworded to track it (Josh approved).
+scale:
+  min: 1
+  max: 9
+scored_per: element
+# Caveats and assumptions shown to the reader beside this dimension (Josh, 2026-12-03).
+caveats:
+  - TRL wording is adapted from Mankins (1995) for products outside space flight; TRL 7 to 9 drop the space and flight terms.
+  - Score each critical element, not the system; the lowest element sets the dimension.
+  - The level examples for instruments, diagnostics, and materials are guidance for placing a score, not part of the scale.
+  - Acquisition-ready minimums assume a product acquisition. For a technology tuck-in, lower the minimum.
+levels:
+  1: Basic principles observed and reported
+  2: Technology concept and application formulated
+  3: Analytical and experimental proof of concept for critical functions or characteristics
+  4: Component or breadboard validated in a laboratory environment
+  5: Component or breadboard validated in a relevant environment
+  6: System or subsystem model or prototype demonstrated in a relevant environment
+  7: System prototype demonstrated in an operational environment
+  8: Actual system completed and qualified through test and demonstration
+  9: Actual system proven in operational use
+# Per-element tags recorded beside the score. They feed the memo and risk register, not the level.
+element_tags:
+  architecture: [novel, adapted, off_the_shelf]
+  sourcing: [make, buy, partner]
+  oem_module: "Depends on a third-party OEM module (yes / no)"
+# Spec audit: each headline spec is graded on the shared evidence scale and compared
+# with a sourced competitor benchmark from the spec library (phase 7).
+spec_audit:
+  fields: [spec, claimed_value, demonstrated_value, evidence, benchmark_value, benchmark_source]
+reliability_checks:
+  - Lifetime or durability data for the critical elements
+  - Failure-mode data from test or field
+  - A design FMEA exists and is current
+
+# ---------------------------------------------------------------- phase 4, batch 1 (approved 2026-12-02)
+# What each level looks like in the three product families the tool covers. Guidance for the
+# assessor, not part of the scale; the scale is the Mankins wording above.
+level_examples:
+  1:
+    instrument: A sensing or actuation principle reported in a paper or lab notebook.
+    diagnostic: A biomarker or binding chemistry reported in the literature.
+    material: A property or reaction observed and reported, with no application yet.
+  2:
+    instrument: A concept for measuring a target with that principle, supported by analysis or modeling only.
+    diagnostic: An assay format proposed for a clinical or research question; no data on the intended sample.
+    material: A product application proposed (coating, film, composite) with calculations, no samples made for it.
+  3:
+    instrument: The critical measurement shown on a lab setup with ideal samples.
+    diagnostic: Signal detected for the target in buffer or spiked samples.
+    material: Lab coupons or small batches show the target property.
+  4:
+    instrument: A breadboard of the critical elements working together on the bench, operated by the inventors.
+    diagnostic: The assay runs end to end on the bench with contrived samples; first limit-of-detection and precision estimates.
+    material: Repeatable lab batches meet the property target in standard tests.
+  5:
+    instrument: The breadboard measures realistic samples under realistic conditions (sample matrix, temperature, throughput).
+    diagnostic: The assay works on real sample matrices (blood, saliva, field water), with interferents tested.
+    material: Material made at a larger lab scale and tested in conditions that represent the use (load, moisture, temperature cycling).
+  6:
+    instrument: An integrated alpha prototype, close to final form, runs the full workflow on realistic samples, operated by company staff.
+    diagnostic: The integrated format (cartridge, kit, or instrument plus reagents) runs the full workflow on real samples in-house.
+    material: Prototype parts made by a representative process pass the application's key tests.
+  7:
+    instrument: Beta units run at customer or pilot sites by customer staff on their own samples.
+    diagnostic: Pilot use at a lab or clinical site by site staff; performance tracked against a reference method.
+    material: Customer trials of prototype parts in the customer's own product or process.
+  8:
+    instrument: Design frozen and released; verification against every specification complete; units built on the production line.
+    diagnostic: Analytical validation complete on the final design and reagent lots built at production scale.
+    material: Qualified to the customer's specification; production lots meet it.
+  9:
+    instrument: Commercial units in routine use, with field performance and service data across the installed base.
+    diagnostic: In routine use, with performance data across sites, operators, and lots.
+    material: In customer products in routine production, with field and lot-to-lot data.
+
+# Interview guide: ask the company. Strong and red-flag answers are patterns, not scripts.
+interview:
+  - q: Which parts of the product must work for the product to work? Which is least proven?
+    strong: Names three to six critical elements, separates the novel ones from bought-in parts, and points to the weakest without prompting.
+    red_flag: '"Everything is proven," or cannot separate the novel element from off-the-shelf parts.'
+  - q: For the weakest element, show me the data behind the level you claim.
+    strong: Test reports with the number of runs, the conditions, and the failures, not only the best result.
+    red_flag: A demo video, one best run, or a slide with no conditions or sample count.
+  - q: Where has it been tested, and how do those conditions differ from how customers will use it?
+    strong: Maps the test conditions to real use (samples, operators, environment, throughput) and names the gaps that remain.
+    red_flag: Bench only, with ideal samples, and no view of what the real environment is.
+  - q: Who has run it besides the inventors?
+    strong: Technicians, customer staff, or an outside lab, with results that hold up across operators.
+    red_flag: Only the founders, or every run needs an expert's adjustment.
+  - q: What fails, how often, and why?
+    strong: A failure log, failure rates, root causes, and a design FMEA by the time a system prototype exists.
+    red_flag: '"Nothing fails," or no record of failures.'
+  - q: Which headline specs were measured, and which are projected?
+    strong: Separates measured from modeled values, gives the conditions and the spread, and says which specs are still targets.
+    red_flag: The datasheet number is the best single result or a simulation.
+  - q: What changed between the prototype you tested and the design you will sell?
+    strong: A change log, re-testing after changes, and a clear view of which changes reset readiness (new material, form factor, supplier, or scale).
+    red_flag: A major redesign since testing, with the old results still quoted for the new design.
+  - q: Which off-the-shelf or OEM parts does it depend on, and what happens if one is discontinued?
+    strong: Knows lead times, second sources, and end-of-life notices; supply agreements for anything critical.
+    red_flag: A critical function depends on one vendor's module with no agreement and no alternative.
+
+# Warning patterns. Public cases come later from tier-1 sources only (phase 5 red-flag library).
+red_flags:
+  - pattern: A system-level TRL quoted while the novel element sits lower.
+    why: The weakest element sets readiness; a system figure can hide it.
+  - pattern: Test data from an earlier design than the one being sold.
+    why: A change of material, form factor, supplier, or scale can reset readiness.
+  - pattern: Performance shown only on ideal samples (buffer, spiked samples, clean coupons).
+    why: Real matrices and conditions are where most technologies lose performance.
+  - pattern: Results depend on who runs the test.
+    why: A product has to work for the customer's operators, not only for the inventors.
+  - pattern: A headline spec with no sample count, spread, or conditions.
+    why: Often a best single result or a model, not a typical one.
+  - pattern: No failure log or design FMEA once a system prototype exists.
+    why: The team does not yet know how the product fails, so it cannot yet say how often.
+  - pattern: Lifetime or durability left to "after launch."
+    why: Reliability problems found in the field cost far more to fix than ones found in test.
+  - pattern: Independent testing always planned for next quarter.
+    why: Repeated delay often means the team expects the result to disappoint.
+  - pattern: A critical function depends on a single third-party module with no supply agreement.
+    why: The product can stop shipping when that module changes or is discontinued.
+  - pattern: Results credited to the company's own system that came from other equipment, a staged demonstration, or bought-in parts.
+    why: Only evidence from the system being assessed counts. Ask which unit, version, and setup produced each result, and see a demonstration you specify.
+# Public cases: court records and regulator filings only; neutral wording that says only what the record says.
+# `pattern` is the 1-based number of the red flag the case illustrates.
+cases:
+  - name: Theranos
+    pattern: 10
+    summary: The SEC alleged Theranos told investors its own analyzer ran a broad test menu from a finger-stick sample, while it ran about 12 of more than 200 tests and modified third-party analyzers ran the rest. Holmes settled with the SEC without admitting or denying. A jury convicted her in 2022 of defrauding investors; the Ninth Circuit affirmed in 2025.
+    sources:
+      - label: SEC press release 2018-41, 14 March 2018
+        url: https://www.sec.gov/newsroom/press-releases/2018-41
+      - label: SEC v. Balwani, complaint, N.D. Cal. No. 5:18-cv-01603, paras. 5 and 36
+        url: https://www.sec.gov/files/litigation/complaints/2018/comp-pr2018-41-balwani.pdf
+      - label: United States v. Holmes, Ninth Circuit No. 22-10312, opinion of 24 February 2025
+        url: https://cdn.ca9.uscourts.gov/datastore/opinions/2025/02/24/22-10312.pdf
+  - name: Nikola
+    pattern: 10
+    summary: The SEC alleged founder Trevor Milton claimed the Nikola One prototype could drive under its own power, using a misleading video to suggest it did, and that key components were developed in house. Nikola paid a $125 million penalty without admitting or denying. Milton was convicted and sentenced to 48 months, then pardoned in 2025.
+    sources:
+      - label: SEC press release 2021-267, 21 December 2021
+        url: https://www.sec.gov/newsroom/press-releases/2021-267
+      - label: SEC v. Milton, complaint, S.D.N.Y. No. 1:21-cv-06445, para. 4
+        url: https://www.sec.gov/files/litigation/complaints/2021/comp-pr2021-141.pdf
+      - label: DOJ Office of the Pardon Attorney, clemency grants, entry of 27 March 2025
+        url: https://www.justice.gov/pardon/clemency-grants-president-donald-j-trump-2025-present

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{% endblock %} · Technical Due Diligence Scorecard</title>
+<meta name="description" content="{% block description %}Weakest-link technical diligence for early hardware, instrument, diagnostics, and materials companies. Scored in your browser; deal data never leaves it.{% endblock %}">
+{% if preview %}<meta name="robots" content="noindex">{% endif %}
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Shared look with the sibling trackers (Funding Map): instrument spec sheet, ruled sections, mono figures, one indigo
+   accent. Status tokens (ok / cond / bad) are used only for meets / with conditions / does not meet, always with the word. */
+:root { --bg:#f5f4ef; --surface:#fdfcf8; --fg:#1c1f26; --muted:#5d6370; --line:#cdd0d6; --grid:#e4e5e8; --tint:#e6e8ef;
+  --s1:#2f4ba0; --s4:#8a4f9e; --ok:#2f7d5b; --cond:#946200; --bad:#b4471a;
+  --font-display:"Newsreader",Georgia,serif; --font-body:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
+  --font-data:"IBM Plex Mono",ui-monospace,Menlo,monospace; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg:#13151a; --surface:#1a1d23; --fg:#e7e8ec; --muted:#9ba1ad;
+  --line:#343843; --grid:#262a32; --tint:#20242d; --s1:#8ea6f0; --s4:#c99ade; --ok:#6cc59b; --cond:#e0b04a; --bad:#f0965a;
+  color-scheme: dark; } }
+* { box-sizing: border-box; } html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--font-body); }
+a { color: var(--s1); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--s1); outline-offset: 2px; }
+.preview { background: var(--bad); color: #fff; font: 500 12px/1 var(--font-data); text-transform: uppercase; letter-spacing: .08em; padding: 7px 16px; text-align: center; }
+.nav { background: var(--surface); border-bottom: 2px solid var(--fg); }
+.nav-in { max-width: 1240px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 52px; }
+.brand { font: 600 20px/1 var(--font-display); color: var(--fg); text-decoration: none; margin-right: auto; padding-block: 12px; }
+.nav a.l { color: var(--muted); text-decoration: none; font-size: 14px; padding-block: 14px; }
+.nav a.l:hover, .nav a.l[aria-current="page"] { color: var(--fg); }
+main { max-width: 1240px; margin: 0 auto; padding: 20px 16px 48px; }
+h1 { font: 400 clamp(30px, 4.6vw, 44px)/1.08 var(--font-display); letter-spacing: -.01em; margin: 8px 0 10px; text-wrap: balance; }
+h2 { font: 600 24px/1.2 var(--font-display); margin: 32px 0 6px; padding-top: 10px; border-top: 2px solid var(--fg); }
+h3 { font: 600 18px/1.25 var(--font-display); margin: 18px 0 4px; }
+.lede { font: 400 19px/1.5 var(--font-display); max-width: 66ch; margin: 0 0 8px; }
+.sub { color: var(--muted); font-size: 13.5px; max-width: 80ch; margin: 4px 0 8px; }
+.muted { color: var(--muted); }
+.callout { border-left: 3px solid var(--s1); background: var(--surface); padding: 10px 14px; margin: 12px 0; max-width: 86ch; font-size: 14.5px; }
+.callout.warn { border-left-color: var(--bad); }
+details { margin: 6px 0; } summary { cursor: pointer; color: var(--s1); font-size: 14px; }
+.chip { display: inline-block; font: 500 10.5px/1 var(--font-data); text-transform: uppercase; letter-spacing: .05em; padding: 3px 6px; border: 1px solid currentColor; border-radius: 2px; white-space: nowrap; vertical-align: 1px; }
+.chip.fict { color: var(--s4); background: color-mix(in srgb, var(--s4) 10%, transparent); }
+.chip.draft { color: var(--muted); border-style: dashed; }
+.st-met .chip.st, .chip.st-met, .chip.t-low { color: var(--ok); background: color-mix(in srgb, var(--ok) 10%, transparent); }
+.st-conditions .chip.st, .chip.st-conditions, .chip.t-medium { color: var(--cond); background: color-mix(in srgb, var(--cond) 10%, transparent); }
+.st-not_met .chip.st, .chip.st-not_met, .chip.t-high, .chip.t-critical { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.chip.t-critical { background: var(--bad); color: var(--surface); border-color: var(--bad); }
+.st-incomplete .chip.st, .st-not_checked .chip.st, .st-not_applicable .chip.st, .chip.st-incomplete, .chip.t-unscored { color: var(--muted); border-style: dashed; }
+button, .btn { font: 600 14px var(--font-body); background: var(--fg); color: var(--bg); border: 1px solid var(--fg); padding: 7px 14px; cursor: pointer; text-decoration: none; display: inline-block; }
+button.ghost, .btn.ghost-l { background: transparent; color: var(--fg); font-weight: 500; }
+button.x { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 2px 8px; font-weight: 500; font-size: 13px; }
+button.x:hover { color: var(--bad); border-color: var(--bad); }
+input[type=text], select, textarea { font: 14px var(--font-body); background: var(--bg); color: var(--fg); border: 1px solid var(--line); padding: 5px 7px; width: 100%; min-width: 0; }
+label.h, .h { font: 500 11px/1.6 var(--font-data); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); display: block; }
+.tw { overflow-x: auto; margin: 8px 0 4px; }
+table { border-collapse: collapse; font-size: 13.5px; background: var(--surface); border: 1px solid var(--fg); min-width: 100%; }
+th, td { padding: 7px 10px; border-bottom: 1px dashed var(--line); text-align: left; vertical-align: top; }
+th { font: 500 11px/1.25 var(--font-data); text-transform: uppercase; letter-spacing: .05em; background: var(--tint); border-bottom: 1px solid var(--fg); }
+td.n, th.n { text-align: right; font-family: var(--font-data); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td small { display: block; font: 11.5px/1.4 var(--font-data); color: var(--muted); }
+.foot { border-top: 1px dashed var(--line); }
+.foot-in { max-width: 1240px; margin: 0 auto; padding: 16px 16px 28px; font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; }
+[hidden] { display: none !important; }
+.notes { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; margin: 10px 0; max-width: 86ch; }
+.notes ul { margin: 2px 0; padding-left: 16px; font-size: 13px; color: var(--muted); } .notes li { margin: 2px 0; }
+table.ex { font-size: 12.5px; min-width: 760px; } table.ex td small { font-family: var(--font-body); }
+.toc { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; margin: 8px 0 4px; }
+.cite { font-size: 12.5px; color: var(--muted); }
+.qa { border: 1px solid var(--line); background: var(--surface); margin: 10px 0; }
+.qa > p { margin: 0; padding: 9px 12px; font-weight: 500; border-bottom: 1px dashed var(--line); }
+.qa dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.qa dl > div { padding: 8px 12px; font-size: 13.5px; } .qa dl > div + div { border-left: 1px dashed var(--line); }
+.qa dt { font: 500 11px/1.6 var(--font-data); text-transform: uppercase; letter-spacing: .05em; }
+.qa dt.good { color: var(--ok); } .qa dt.bad { color: var(--bad); } .qa dd { margin: 0; }
+@media (max-width: 620px) { .qa dl { grid-template-columns: 1fr; } .qa dl > div + div { border-left: 0; border-top: 1px dashed var(--line); } }
+@media print {
+  @page { size: letter; margin: .5in; }
+  body { background: #fff; font-size: 11px; }
+  .preview, .nav, .foot, .noprint { display: none !important; }
+  main { padding: 0; max-width: none; }
+  h2 { break-after: avoid; } tr, .qa { break-inside: avoid; }
+  .chip, th, .qa dt { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+{% block style %}{% endblock %}
+@media (max-width: 620px) { body { font-size: 14.5px; } .lede { font-size: 17px; } }
+</style>
+</head>
+<body>
+{% if preview %}<div class="preview">Internal preview, not published. Draft content</div>{% endif %}
+<nav class="nav" aria-label="Site"><div class="nav-in">
+  <a class="brand" href="index.html">Technical Due Diligence Scorecard</a>
+{% for p, label in nav %}
+  <a class="l" href="{{ p }}.html"{% if page == p %} aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}
+</div></nav>
+<main>
+{% block body %}{% endblock %}
+</main>
+<footer class="foot"><div class="foot-in">
+  <span>Built {{ built }}. Technical diligence only: market size, financials, and valuation are out of scope. Everything you enter stays in this browser tab and nothing is stored, except the patent numbers you send from the <a href="ip.html">IP quick check</a>.</span>
+  <span>A planning aid, not legal, investment, or regulatory advice. Rubric and guide by Joshua Ritchey; views are his own.</span>
+</div></footer>
+{% block script %}{% endblock %}
+</body>
+</html>

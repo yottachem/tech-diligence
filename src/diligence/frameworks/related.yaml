@@ -1,0 +1,18 @@
+# Public trackers in the same portfolio, listed on the methods page. Public sites only: never a private repo or tool.
+# Spec categories carry their own `related` links (specs/<key>.yaml).
+trackers:
+- name: Non-Dilutive Funding Map
+  url: https://yottachem.github.io/funding-map/
+  text: Grant and contract programs for deep tech companies, by sourced award size, success rate, and time to award. For the founder question of what pays for the next milestone.
+- name: Life Science Tools Tracker
+  url: https://yottachem.github.io/lifesci-tools-tracker/
+  text: Where each life science tools technology sits on its adoption curve, from papers, NIH grants, patents, and vendor revenue. For the market behind a platform company.
+- name: Therapeutics Pipeline Tracker
+  url: https://yottachem.github.io/therapeutics-pipeline-tracker/
+  text: Which tests each kind of drug needs, and how much of the clinical pipeline that kind of drug is. For the demand behind an assay or bioprocess tool.
+- name: AM Process Atlas
+  url: https://yottachem.github.io/am-process-atlas/
+  text: When to use each additive manufacturing process, with sourced price, feature, and size bands. The spec library's additive manufacturing rows come from it.
+- name: AI-Made Materials Proof Tracker
+  url: https://yottachem.github.io/ai-materials-tracker/
+  text: Which AI-made materials have published proof and how they compare with the best existing material. The same claimed-versus-shown question, for materials.

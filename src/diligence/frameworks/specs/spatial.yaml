@@ -1,0 +1,546 @@
+# Spec library: Spatial biology platforms. Research pass 2026-12-03; see library.yaml for the rules.
+key: spatial
+name: Spatial biology platforms
+status: approved
+scope: 'Commercial platforms that measure RNA or protein with tissue location preserved: sequencing capture, imaging RNA,
+  region capture, cyclic protein imaging, and mass-cytometry imaging. Prices and kit costs carried from the Tools Companies
+  spatial-platform comparison (GSA, federal purchase, and NIH S10 records).'
+fields:
+- key: multiplex
+  label: Plex
+  note: Genes or proteins per sample, as stated.
+- key: resolution
+  label: Resolution
+  note: Spatial resolution, pixel, spot, or grid size, as stated.
+- key: area
+  label: Area per unit
+  note: Imageable or capture area per slide, chip, or capture area.
+- key: throughput
+  label: Units per run
+  note: Slides, capture areas, or chips per instrument run.
+- key: time_to_result
+  label: Run time
+  note: Instrument run time with its stated conditions; sequencing time is extra for capture methods.
+- key: sample_type
+  label: Sample types
+  note: FFPE, fresh frozen, or fixed frozen, as stated.
+- key: price
+  label: Instrument price
+  note: Price of the instrument a lab has to buy, with the band it falls in. Federal purchase and S10 amounts are whole awards.
+- key: cost_per_test
+  label: Consumable price
+  note: Price of the consumable kit for the stated number of reactions, as the source states it, pack size included. Not divided
+    per test here.
+related:
+- name: 'Life Science Tools Tracker: spatial transcriptomics'
+  url: https://yottachem.github.io/lifesci-tools-tracker/spatial_transcriptomics.html
+  text: 'Adoption of the method: papers, NIH grants, patents, and vendor revenue, by platform.'
+- name: 'Life Science Tools Tracker: spatial proteomics'
+  url: https://yottachem.github.io/lifesci-tools-tracker/spatial_proteomics.html
+  text: 'Adoption of the method: papers, NIH grants, patents, and vendor revenue, by platform.'
+caveats:
+- 'Run time and plex trade against area: a figure holds only at the stated panel and area.'
+- Capture methods (Visium HD, Stereo-seq, Curio Seeker) also need sequencing, which is not in the run time or kit price.
+platforms:
+- name: Visium HD
+  vendor: 10x Genomics
+  principle: Probe-based spatial gene expression on a barcoded slide
+  values:
+    multiplex:
+      open: not researched; product page and tech note fetches returned HTTP 429 or exceeded size limit
+    resolution:
+      open: 2 um squares and 8 um bins not confirmed from an opened document (429 on product page and Space Ranger glossary)
+    area:
+      value: 6.5 mm or 11 mm capture areas (slide formats Visium HD Slide 6.5 mm and Visium HD Slide 11 mm)
+      source: user_guide
+      title: User Guide, Visium HD Spatial Gene Expression 2.0 (CG001679 Rev A), Reagent Kits
+      url: https://cdn.10xgenomics.com/image/upload/v1775667719/support-documents/CG001679_VisiumHD_GeneExpression_2.0_UG_Rev_A.pdf
+      as_of: 2026-12
+    throughput:
+      value: '2 reactions (capture areas) per slide: ''Visium HD Slide, 6.5 mm, 2 rxns'' and ''Visium HD Slide, 11 mm, 2 rxns'''
+      source: user_guide
+      title: User Guide, Visium HD Spatial Gene Expression 2.0 (CG001679 Rev A), Reagent Kits
+      url: https://cdn.10xgenomics.com/image/upload/v1775667719/support-documents/CG001679_VisiumHD_GeneExpression_2.0_UG_Rev_A.pdf
+      as_of: 2026-12
+    time_to_result:
+      open: not researched; only pages 5-10 of the user guide read
+    sample_type:
+      open: not confirmed from an opened document
+    price:
+      value: No instrument of its own; CytAssist $86,160 (federal purchase, 2024-12), plus a sequencer
+      usd: 86160
+      source: paid
+      title: USAspending award HU000125P0010 (CytAssist)
+      url: https://www.usaspending.gov/award/CONT_AWD_HU000125P0010_9700_-NONE-_-NONE-
+      as_of: 2024-12
+    cost_per_test:
+      value: 'Human Transcriptome 6.5 mm kit, 4 reactions (1000675): $13,795; sequencing extra'
+      source: gsa
+      title: Government Scientific Source, 10x Genomics 1000675
+      url: https://www.govsci.com/product-detail/10x--Genomics/1000675
+      as_of: 2026-11
+- name: Xenium Analyzer
+  vendor: 10x Genomics
+  principle: Imaging-based in situ RNA profiling with cyclic probe hybridization; values for Xenium Prime 5K where they differ
+  values:
+    multiplex:
+      open: 480 (v1) and 5,000 (Prime 5K) gene counts not confirmed from an opened document; Rev E spec sheet says only 'hundreds
+        of RNA targets'; product pages returned 429
+    resolution:
+      value: Subcellular resolution; single molecule detection with sub-50 nm XY localization precision
+      source: datasheet
+      title: Xenium Analyzer Specifications (CG000630 Rev E, March 2024)
+      url: https://cdn.10xgenomics.com/image/upload/v1712007637/support-documents/CG000630_XeniumAnalyzer_Specifications_RevE.pdf
+      as_of: 2026-12
+    area:
+      value: Xenium slide large imageable area 12 x 24 mm
+      source: datasheet
+      title: Xenium Analyzer Specifications (CG000630 Rev E, March 2024)
+      url: https://cdn.10xgenomics.com/image/upload/v1712007637/support-documents/CG000630_XeniumAnalyzer_Specifications_RevE.pdf
+      as_of: 2026-12
+      note: Prior value 10.45 x 22.45 mm (sample positioning area) not confirmed in an opened document
+    throughput:
+      value: Up to two slides per run
+      source: datasheet
+      title: Xenium Analyzer Specifications (CG000630 Rev E, March 2024)
+      url: https://cdn.10xgenomics.com/image/upload/v1712007637/support-documents/CG000630_XeniumAnalyzer_Specifications_RevE.pdf
+      as_of: 2026-12
+    time_to_result:
+      value: Up to two slides in as little as two days, with up to three runs in a week
+      source: datasheet
+      title: Xenium Analyzer Specifications (CG000630 Rev E, March 2024)
+      url: https://cdn.10xgenomics.com/image/upload/v1712007637/support-documents/CG000630_XeniumAnalyzer_Specifications_RevE.pdf
+      as_of: 2026-12
+      note: Pre-Prime document. Prior v1 under 72 h and Prime under 144 h not confirmed; runtime page returned 429
+    sample_type:
+      value: Fresh frozen (FF) and formalin fixed paraffin embedded (FFPE) tissues
+      source: datasheet
+      title: Xenium Analyzer Specifications (CG000630 Rev E, March 2024)
+      url: https://cdn.10xgenomics.com/image/upload/v1712007637/support-documents/CG000630_XeniumAnalyzer_Specifications_RevE.pdf
+      as_of: 2026-12
+    price:
+      value: $343,144 (federal purchase, 2026-06)
+      usd: 343144
+      source: paid
+      title: USAspending award SPE2D626F1HD4 (Xenium Analyzer)
+      url: https://www.usaspending.gov/award/CONT_AWD_SPE2D626F1HD4_9700_SPE2DE24D0014_9700
+      as_of: 2026-06
+      note: GSA schedule price $394,669 (Government Scientific Source 1000481)
+    cost_per_test:
+      value: 'Xenium Prime 5K Human Pan Tissue and Pathways, 2 reactions (1000671): $16,150'
+      source: gsa
+      title: Government Scientific Source, 10x Genomics 1000671
+      url: https://www.govsci.com/product-detail/10x--Genomics/1000671/EA
+      as_of: 2026-11
+      note: Per user guide CG000760 the kit includes the panel, sample prep with cell segmentation, slides, and decoding reagents
+        and consumables
+- name: CosMx SMI
+  vendor: Bruker Spatial Biology (NanoString)
+  principle: Imaging-based spatial molecular imaging of RNA and protein
+  values:
+    multiplex:
+      value: 'RNA: target assays up to 6000 targets, whole-transcriptome assays, more than 19,000 RNA targets (FAQ); protein:
+        up to 64 proteins'
+      source: product_page
+      title: CosMx Spatial Molecular Imager (Bruker Spatial Biology)
+      url: https://www.brukerspatialbiology.com/products/cosmx-spatial-molecular-imager/
+      as_of: 2026-12
+      note: Prior protein 64-76 and RNA 1K not on page; page gives 64 only
+    resolution:
+      not_stated: true
+      checked:
+      - https://www.brukerspatialbiology.com/products/cosmx-spatial-molecular-imager/
+    area:
+      not_stated: true
+      checked:
+      - https://www.brukerspatialbiology.com/products/cosmx-spatial-molecular-imager/
+    throughput:
+      not_stated: true
+      checked:
+      - https://www.brukerspatialbiology.com/products/cosmx-spatial-molecular-imager/
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://www.brukerspatialbiology.com/products/cosmx-spatial-molecular-imager/
+    sample_type:
+      value: FFPE, FF, organoids, cultured cells
+      source: product_page
+      title: CosMx Spatial Molecular Imager (Bruker Spatial Biology)
+      url: https://www.brukerspatialbiology.com/products/cosmx-spatial-molecular-imager/
+      as_of: 2026-12
+    price:
+      value: $246,975 (federal purchase, 2023-09)
+      usd: 246975
+      source: paid
+      title: USAspending award 75N93023P01313 (CosMx SMI)
+      url: https://www.usaspending.gov/award/CONT_AWD_75N93023P01313_7529_-NONE-_-NONE-
+      as_of: 2023-09
+    cost_per_test: &id001
+      not_found: No GSA or vendor list price found in the 2026-11 pricing pass; academic core-facility rates are not used
+- name: MERSCOPE Ultra
+  vendor: Vizgen
+  principle: Imaging-based MERFISH spatial transcriptomics
+  values:
+    multiplex:
+      value: Up to 1000 genes
+      source: product_page
+      title: MERSCOPE Ultra (Vizgen)
+      url: https://vizgen.com/merscope-ultra/
+      as_of: 2026-12
+    resolution:
+      value: 100 nm pixel size
+      source: product_page
+      title: MERSCOPE Ultra (Vizgen)
+      url: https://vizgen.com/merscope-ultra/
+      as_of: 2026-12
+    area:
+      value: 'FCX-S (Standard): 1.25 cm2 max imageable area; FCX-L (Large): 3 cm2 max imageable area'
+      source: product_page
+      title: MERSCOPE Ultra (Vizgen)
+      url: https://vizgen.com/merscope-ultra/
+      as_of: 2026-12
+      note: Page states cm2; prior 125 mm2 and 300 mm2 are conversions
+    throughput:
+      value: Up to 9.0 cm2 per week
+      source: product_page
+      title: MERSCOPE Ultra (Vizgen)
+      url: https://vizgen.com/merscope-ultra/
+      as_of: 2026-12
+      note: Weekly area throughput; samples per run not stated
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://vizgen.com/merscope-ultra/
+    sample_type:
+      value: Fresh-frozen tissues and formalin-fixed paraffin-embedded (FFPE) samples
+      source: product_page
+      title: MERSCOPE Ultra (Vizgen)
+      url: https://vizgen.com/merscope-ultra/
+      as_of: 2026-12
+    price:
+      value: $148,815 including installation and training (federal purchase, 2025-08)
+      usd: 148815
+      source: paid
+      title: USAspending award 75N95025P00362 (MERSCOPE Ultra)
+      url: https://www.usaspending.gov/award/CONT_AWD_75N95025P00362_7529_-NONE-_-NONE-
+      as_of: 2025-08
+      note: May be an upgrade or a discounted purchase; MERSCOPE (earlier model) awards in 2023-08 were $322,600 and $377,500
+    cost_per_test: *id001
+- name: GeoMx DSP
+  vendor: Bruker Spatial Biology (NanoString)
+  principle: Region-of-interest digital spatial profiling by UV-cleaved barcodes
+  values:
+    multiplex:
+      value: 'Protein: 96+ proteins from a single FFPE or fresh frozen slide; RNA: quantification of 10''s-1,000''s of targets'
+      source: product_page
+      title: GeoMx Digital Spatial Profiler (Bruker Spatial Biology)
+      url: https://www.brukerspatialbiology.com/products/geomx-digital-spatial-profiler/
+      as_of: 2026-12
+      note: Prior WTA 18K+ genes not on page
+    resolution:
+      not_stated: true
+      checked:
+      - https://www.brukerspatialbiology.com/products/geomx-digital-spatial-profiler/
+    area:
+      not_stated: true
+      checked:
+      - https://www.brukerspatialbiology.com/products/geomx-digital-spatial-profiler/
+    throughput:
+      not_stated: true
+      checked:
+      - https://www.brukerspatialbiology.com/products/geomx-digital-spatial-profiler/
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://www.brukerspatialbiology.com/products/geomx-digital-spatial-profiler/
+    sample_type:
+      value: FFPE or fresh frozen slides (protein assays); spatial multiomics on FFPE
+      source: product_page
+      title: GeoMx Digital Spatial Profiler (Bruker Spatial Biology)
+      url: https://www.brukerspatialbiology.com/products/geomx-digital-spatial-profiler/
+      as_of: 2026-12
+    price:
+      value: $246,650 (federal purchase, 2023-06)
+      usd: 246650
+      source: paid
+      title: USAspending award 75N91023P00496 (GeoMx DSP)
+      url: https://www.usaspending.gov/award/CONT_AWD_75N91023P00496_7529_-NONE-_-NONE-
+      as_of: 2023-06
+      note: Readout needs a sequencer or nCounter
+    cost_per_test: *id001
+- name: Stereo-seq
+  vendor: STOmics (MGI)
+  principle: DNA nanoball patterned chip, sequencing-based spatial transcriptomics
+  values:
+    multiplex:
+      value: Unbiased whole transcriptome (detection scope)
+      source: datasheet
+      title: Stereo-seq Transcriptomics Solution v1.3 product note
+      url: https://enfile.stomics.tech/Stereo-seq-v1.3-Product-Note.pdf
+      as_of: 2026-12
+    resolution:
+      value: Spot size 220 nm, 500 nm center to center; data output bin size minimum Bin 1 (500 nm)
+      source: datasheet
+      title: Stereo-seq Transcriptomics Solution v1.3 product note
+      url: https://enfile.stomics.tech/Stereo-seq-v1.3-Product-Note.pdf
+      as_of: 2026-12
+    area:
+      value: Capture area 0.5 cm x 0.5 cm or 1 cm x 1 cm chip
+      source: datasheet
+      title: Stereo-seq Transcriptomics Solution v1.3 product note
+      url: https://enfile.stomics.tech/Stereo-seq-v1.3-Product-Note.pdf
+      as_of: 2026-12
+      note: Prior 'up to 13 x 13 cm' not in this document; large-chip manual and Complete Genomics page not opened (403)
+    throughput:
+      not_stated: true
+      checked:
+      - https://enfile.stomics.tech/Stereo-seq-v1.3-Product-Note.pdf
+    time_to_result:
+      value: Duration/hands-on operational time 1.5 day (both chip sizes)
+      source: datasheet
+      title: Stereo-seq Transcriptomics Solution v1.3 product note
+      url: https://enfile.stomics.tech/Stereo-seq-v1.3-Product-Note.pdf
+      as_of: 2026-12
+    sample_type:
+      value: Fresh frozen
+      source: datasheet
+      title: Stereo-seq Transcriptomics Solution v1.3 product note
+      url: https://enfile.stomics.tech/Stereo-seq-v1.3-Product-Note.pdf
+      as_of: 2026-12
+    price:
+      not_found: Federal records name Stereo-seq service only (USAspending 12305B24P0011, 4 chips $36,000); no instrument
+        price found
+    cost_per_test: *id001
+- name: Curio Seeker
+  vendor: Takara Bio
+  principle: Barcoded bead array sequencing-based spatial transcriptomics
+  values:
+    multiplex:
+      open: Takara page returned HTTP 403; not read
+    resolution:
+      open: Takara page returned HTTP 403; not read
+    area:
+      open: Takara page returned HTTP 403; not read
+    throughput:
+      open: Takara page returned HTTP 403; not read
+    time_to_result:
+      open: Takara page returned HTTP 403; not read
+    sample_type:
+      open: Takara page returned HTTP 403; not read
+    price:
+      value: No instrument; kit bundle $24,999 (federal purchase, 2023-09), plus a sequencer
+      source: paid
+      title: USAspending award 75N95D23P00106 (Curio Seeker kit bundle)
+      url: https://www.usaspending.gov/award/CONT_AWD_75N95D23P00106_7529_-NONE-_-NONE-
+      as_of: 2023-09
+    cost_per_test: *id001
+- name: PhenoCycler-Fusion
+  vendor: Quanterix (formerly Akoya)
+  principle: Cyclic oligo-barcoded antibody reveal imaging
+  values:
+    multiplex:
+      value: Over 100 biomarkers at single-cell resolution
+      source: product_page
+      title: Akoya PhenoCycler-Fusion 2.0 (Quanterix)
+      url: https://www.quanterix.com/phenocycler-fusion-2-0/
+      as_of: 2026-12
+      note: Page is for Fusion 2.0, not original Fusion
+    resolution:
+      not_stated: true
+      checked:
+      - https://www.quanterix.com/phenocycler-fusion-2-0/
+    area:
+      not_stated: true
+      checked:
+      - https://www.quanterix.com/phenocycler-fusion-2-0/
+    throughput:
+      not_stated: true
+      checked:
+      - https://www.quanterix.com/phenocycler-fusion-2-0/
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://www.quanterix.com/phenocycler-fusion-2-0/
+    sample_type:
+      value: Tissue sections, including whole-slide sections; tissue microarray
+      source: product_page
+      title: Akoya PhenoCycler-Fusion 2.0 (Quanterix)
+      url: https://www.quanterix.com/phenocycler-fusion-2-0/
+      as_of: 2026-12
+      note: FFPE and fresh frozen not named on the page
+    price:
+      value: $340,650 (NIH S10, FY2023, CODEX system)
+      usd: 340650
+      source: s10
+      title: NIH RePORTER 1S10OD032377-01A1, CODEX multiplex immunofluorescence imaging system
+      url: https://reporter.nih.gov/project-details/10632414
+      as_of: 2023
+      note: Award names CODEX, the PhenoCycler's earlier name; whole award, may bundle accessories
+    cost_per_test: *id001
+- name: COMET
+  vendor: Bio-Techne (Lunaphore)
+  principle: Microfluidic sequential immunofluorescence (seqIF)
+  values:
+    multiplex:
+      value: 'Proteomics application: performs 40-plex protocols per automated run (virtually unlimited plex capability of
+        technology)'
+      source: datasheet
+      title: COMET brochure (Lunaphore, LMK-012024-CBR)
+      url: https://mdanderson.cloud-cme.com/assets/mdanderson/pdf/Cancer%20Neuroscience/2024-01-23_COMET_brochure_A4_WEB_pages.pdf
+      as_of: 2026-12
+      note: Vendor brochure hosted on a third-party domain
+    resolution:
+      value: 0.28 um/pixel (20X / 0.7 NA)
+      source: datasheet
+      title: COMET brochure (Lunaphore, LMK-012024-CBR)
+      url: https://mdanderson.cloud-cme.com/assets/mdanderson/pdf/Cancer%20Neuroscience/2024-01-23_COMET_brochure_A4_WEB_pages.pdf
+      as_of: 2026-12
+    area:
+      value: Max imaging area 12.5 mm x 12.5 mm; staining area 21 mm x 21 mm
+      source: datasheet
+      title: COMET brochure (Lunaphore, LMK-012024-CBR)
+      url: https://mdanderson.cloud-cme.com/assets/mdanderson/pdf/Cancer%20Neuroscience/2024-01-23_COMET_brochure_A4_WEB_pages.pdf
+      as_of: 2026-12
+      note: Prior 9 x 9 mm is the area used for the throughput figure, not the maximum
+    throughput:
+      value: Slide capacity 4
+      source: datasheet
+      title: COMET brochure (Lunaphore, LMK-012024-CBR)
+      url: https://mdanderson.cloud-cme.com/assets/mdanderson/pdf/Cancer%20Neuroscience/2024-01-23_COMET_brochure_A4_WEB_pages.pdf
+      as_of: 2026-12
+    time_to_result:
+      value: 'Measured for a 9 mm x 9 mm imaging area: 20 slides/week for 20-plex protein panel; 12 slides/week for 40-plex
+        protein panel'
+      source: datasheet
+      title: COMET brochure (Lunaphore, LMK-012024-CBR)
+      url: https://mdanderson.cloud-cme.com/assets/mdanderson/pdf/Cancer%20Neuroscience/2024-01-23_COMET_brochure_A4_WEB_pages.pdf
+      as_of: 2026-12
+      note: Weekly throughput; per-run time not stated
+    sample_type:
+      value: FFPE (deparaffinization and antigen retrieval) and frozen sections (fixation and permeabilization)
+      source: datasheet
+      title: COMET brochure (Lunaphore, LMK-012024-CBR)
+      url: https://mdanderson.cloud-cme.com/assets/mdanderson/pdf/Cancer%20Neuroscience/2024-01-23_COMET_brochure_A4_WEB_pages.pdf
+      as_of: 2026-12
+    price:
+      not_found: No federal purchase, S10 award, GSA price, or list price names the platform
+    cost_per_test: *id001
+- name: Hyperion XTi
+  vendor: Standard BioTools
+  principle: Imaging mass cytometry
+  values:
+    multiplex:
+      open: brochure PDF exceeded the 10 MB fetch limit; not read
+    resolution:
+      open: brochure not read
+    area:
+      open: brochure not read
+    throughput:
+      open: brochure not read
+    time_to_result:
+      open: brochure not read
+    sample_type:
+      open: brochure not read
+    price:
+      value: $802,514 (NIH S10, FY2026)
+      usd: 802514
+      source: s10
+      title: NIH RePORTER 1S10OD040159-01, High-Resolution Spatial Proteomics with a Hyperion XTi Imaging Mass Cytometer
+      url: https://reporter.nih.gov/project-details/11338623
+      as_of: 2026
+      note: Whole award, may bundle accessories
+    cost_per_test: *id001
+- name: Orion
+  vendor: RareCyte
+  principle: Single-step multiplex immunofluorescence whole-slide imaging
+  values:
+    multiplex:
+      value: 'Channels: 20 (Orion HT and Orion); 14 (Orion LE)'
+      source: product_page
+      title: Orion Multiplex Imaging Instruments and Specs (RareCyte)
+      url: https://rarecyte.com/orion-instruments.html
+      as_of: 2026-12
+      note: Prior 21 channels not on this page; older RareCyte materials cited 21 but were not opened
+    resolution:
+      value: 4X, 20X (0.325 um)
+      source: product_page
+      title: Orion Multiplex Imaging Instruments and Specs (RareCyte)
+      url: https://rarecyte.com/orion-instruments.html
+      as_of: 2026-12
+    area:
+      not_stated: true
+      checked:
+      - https://rarecyte.com/orion-instruments.html
+    throughput:
+      value: Slide capacity 2 (Orion and Orion LE); 30 (Orion HT)
+      source: product_page
+      title: Orion Multiplex Imaging Instruments and Specs (RareCyte)
+      url: https://rarecyte.com/orion-instruments.html
+      as_of: 2026-12
+    time_to_result:
+      value: Scan speed 4 min (per cm2 per channel)
+      source: product_page
+      title: Orion Multiplex Imaging Instruments and Specs (RareCyte)
+      url: https://rarecyte.com/orion-instruments.html
+      as_of: 2026-12
+      note: Prior 'whole slide in a few hours' not stated on page; per-slide time would be a derived number
+    sample_type:
+      not_stated: true
+      checked:
+      - https://rarecyte.com/orion-instruments.html
+    price:
+      not_found: One S10 award names Orion but reads as a platform-development grant, not a purchase; nothing else public
+    cost_per_test: *id001
+- name: MIBIscope
+  vendor: Oregon Physics (from Ionpath)
+  principle: Multiplexed ion beam imaging with metal-tagged antibodies
+  values:
+    multiplex:
+      value: Up to 42 metal-labeled antibodies simultaneously (36 antibodies imaged in the abstract)
+      source: paper
+      title: 'MIBI-TOF: A multiplexed imaging platform relates cellular phenotypes and tissue structure, Science Advances
+        2019'
+      url: https://doi.org/10.1126/sciadv.aax5851
+      as_of: 2026-12
+      note: Paper, not vendor; prior 40+ is a vendor claim not opened (ionpath.com 404)
+    resolution:
+      value: Imaging at resolutions down to 260 nm
+      source: paper
+      title: MIBI-TOF, Science Advances 2019
+      url: https://doi.org/10.1126/sciadv.aax5851
+      as_of: 2026-12
+      note: 'Prior range 260 nm to 1 um upper end: paper reports a 1 um survey scan; vendor range not opened'
+    area:
+      value: Fields of view up to 800 um x 800 um
+      source: paper
+      title: MIBI-TOF, Science Advances 2019
+      url: https://doi.org/10.1126/sciadv.aax5851
+      as_of: 2026-12
+    throughput:
+      open: not found in paper pages read; vendor page not reached
+    time_to_result:
+      open: 35 min per FOV at 1 um not confirmed; paper gives other FOV sizes only, vendor page not reached
+    sample_type:
+      value: Archival formalin-fixed paraffin-embedded (FFPE) human tissue biopsies and other routinely processed tissue
+      source: paper
+      title: MIBI-TOF, Science Advances 2019
+      url: https://doi.org/10.1126/sciadv.aax5851
+      as_of: 2026-12
+    price:
+      not_found: No federal purchase, S10 award, GSA price, or list price found
+    cost_per_test: *id001
+research_gaps:
+- 'Visium HD product page, Xenium product and runtime pages, Space Ranger glossary: HTTP 429; Visium HD 2 um/8 um, gene count,
+  sample types and Xenium 480/5,000-gene, Prime run time unverified'
+- 'Takara Curio Seeker page: HTTP 403, all fields open'
+- 'Hyperion XTi brochure: over 10 MB fetch limit, all fields open'
+- Quanterix PhenoCycler-Fusion original (non-2.0) spec not found; 0.5 um/px, 2 slides, cycle time only seen in non-vendor
+  snippets (not used)
+- MIBIscope vendor page (ionpath.com 404, Oregon Physics not found); values are from the 2019 paper; 40+ markers, 35 min per
+  FOV unverified
+- Stereo-seq 13 x 13 cm large-chip claim and OMNI/FFPE chips not confirmed from an opened vendor document (completegenomics.com
+  403; large-chip manual not opened)
+- CosMx 120 nm, 4 slides, 0.51 mm FOV and GeoMx 300 um ROI, 4 slides, 18K+ WTA not on the Bruker product pages read; Bruker
+  technology subpages 404; datasheets not found
+- Xenium Rev E spec sheet predates Prime 5K
+- 'Search budget: 14 of 15 WebSearch calls used or attempted before rate limit; 2 later calls errored'

@@ -1,0 +1,67 @@
+# FICTIONAL worked example. Quillfield Diagnostics is invented; it is the same company as the Operating Cadence
+# demo (one canonical dataset). Values marked in `carried` come from that dataset and are checked against it by
+# tests/test_examples.py when ~/code/operating-cadence is present. Everything else here is new and must not
+# contradict it.
+id: quillfield
+fictional: true
+name: Quillfield Diagnostics
+product: QF-1 analyzer and single-use cartridge running Panel 1, a four-target respiratory panel (isothermal amplification, fluorescence readout), sold first to hospital and public-health research labs
+lens: investor
+stage: series_a
+verdict: not_met
+summary: >-
+  Most of the analyzer is at TRL 7, but the thermal block ramps at 3.1 °C/s against a 4 °C/s target and sits at
+  TRL 5. Under the weakest-link rule the strong elements do not average it out, so the company does not meet the
+  Series A technology minimum yet; two candidate blocks are on the bench.
+shows:
+  - "Weakest link: one TRL 5 element sets the technology level for the whole product."
+  - "Claim-only evidence: the reagent bead's manufacturing readiness rests on a claim (12-month shelf life not yet shown)."
+  - "Regulatory as a condition: research use first, with no FDA pathway chosen for clinical use."
+  - "Spec audit: Panel 1 limit of detection demonstrated; time to result and Panel 2 sensitivity still claims."
+carried:
+  "Four-channel optical read head": {trl: 7, from: ASM-026}
+  "Thermal control": {trl: 5, from: ASM-027}
+  "Cartridge pneumatic interface": {trl: 7, from: ASM-028}
+  "Embedded electronics and power": {trl: 7, from: ASM-029}
+  risks: {RSK-001: [4, 4], RSK-002: [3, 4], RSK-003: [3, 5], RSK-004: [3, 4]}
+state:
+  company: Quillfield Diagnostics (fictional)
+  lens: investor
+  stage: series_a
+  funding: {domains: [diagnostics, life-science-tools], state: MA}
+  elements:
+    - {id: 1, name: Four-channel optical read head, trl: 7, trl_ev: internal, mrl: 6, mrl_ev: internal, architecture: adapted, sourcing: make, oem: false}
+    - {id: 2, name: Thermal control, trl: 5, trl_ev: internal, mrl: 5, mrl_ev: internal, architecture: novel, sourcing: make, oem: false}
+    - {id: 3, name: Cartridge pneumatic interface, trl: 7, trl_ev: internal, mrl: 6, mrl_ev: internal, architecture: adapted, sourcing: make, oem: false}
+    - {id: 4, name: Embedded electronics and power, trl: 7, trl_ev: internal, mrl: 6, mrl_ev: internal, architecture: adapted, sourcing: make, oem: false}
+    - {id: 5, name: QF-1 cartridge body and seals, trl: 7, trl_ev: internal, mrl: 4, mrl_ev: internal, architecture: novel, sourcing: partner, oem: false}
+    - {id: 6, name: Panel 1 reagent bead, trl: 6, trl_ev: internal, mrl: 4, mrl_ev: claimed, architecture: novel, sourcing: make, oem: false}
+  team:
+    - {id: 7, name: Core science or technology invention, coverage: covered, evidence: internal, key_person: false}
+    - {id: 8, name: "Optical, mechanical, or electrical design", coverage: covered, evidence: internal, key_person: false}
+    - {id: 9, name: "Assay, chemistry, or materials development", coverage: covered, evidence: internal, key_person: false}
+    - {id: 10, name: Process and manufacturing engineering, coverage: thin, evidence: internal, key_person: false}
+    - {id: 11, name: Firmware and embedded software, coverage: thin, evidence: internal, key_person: true}
+    - {id: 12, name: Product management and customer discovery, coverage: covered, evidence: internal, key_person: false}
+  rubrics:
+    ip: {level: 3, evidence: internal}
+    customer: {level: 4, evidence: field}
+    software: {level: 3, evidence: internal}
+  regulatory:
+    iec-61010-1: {applies: true, status: identified, evidence: internal}
+    iec-61326-1: {applies: true, status: identified, evidence: internal}
+    fda-device: {applies: true, status: not_identified, evidence: claimed}
+  risk_scores:
+    "technology|#2|shortfall": {p: 4, i: 4}
+    "manufacturing|#6|claim_only": {p: 3, i: 4}
+    "team|#11|key_person": {p: 3, i: 3}
+    "regulatory|fda-device|shortfall": {p: 2, i: 4}
+  user_risks:
+    - {id: 13, title: Single cartridge molder, dimension: manufacturing, p: 3, i: 5, mitigation: Qualify a second molder before volume orders}
+    - {id: 14, title: Cartridge yield below cost target, dimension: manufacturing, p: 3, i: 4, mitigation: "Fix the assembly steps that scrap cartridges; track yield against the cost-of-goods target"}
+  spec_category: dpcr
+  specs:
+    - {id: 15, spec: Panel 1 limit of detection, claimed: "1,000 copies/mL or lower, all four targets", demonstrated: "800 copies/mL, at least 19 of 20 replicates", evidence: internal, bench: "dpcr|QuantStudio 7 Pro (qPCR)|lod"}
+    - {id: 16, spec: Time to result, claimed: About 30 minutes from cartridge insertion, demonstrated: Not yet shown for every Panel 1 target, evidence: claimed, bench: "dpcr|QuantStudio Absolute Q|time_to_result"}
+    - {id: 17, spec: Panel 2 limit of detection, claimed: As sensitive as Panel 1, demonstrated: Not yet tested, evidence: claimed}
+  next_id: 18

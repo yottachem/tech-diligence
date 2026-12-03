@@ -1,0 +1,170 @@
+# Dimension 6: Regulatory, safety and compliance (conditional).
+# The reader marks which standards apply to the product; only those are scored.
+# Shown last. Feeds the memo as risk or timeline, never as a headline.
+# The dimension level is the weakest applicable standard; no applicable standard = not applicable.
+key: regulatory
+name: Regulatory, safety and compliance
+status: approved
+review: {batch: 7, status: approved}  # approved as drafted by Josh 2026-12-03
+disclaimer: A planning aid for diligence, not regulatory or legal advice. Confirm applicability with a qualified compliance professional or notified body.
+scale:
+  min: 0
+  max: 3
+scored_per: standard
+statuses:
+  - key: not_identified
+    level: 0
+    definition: The company has not identified that this standard applies.
+  - key: identified
+    level: 1
+    definition: Identified as applicable, with a plan or budget to meet it.
+  - key: pretested
+    level: 2
+    definition: Pre-compliance testing done, in house or at a lab, with results reviewed.
+  - key: certified
+    level: 3
+    definition: Certified, cleared, or registered, with the report or certificate on file and current.
+standards:
+  - key: iec-61010-1
+    name: IEC 61010-1
+    scope: Safety requirements for electrical equipment for measurement, control, and laboratory use
+    applies_when: The product is mains or battery powered lab, test, or measurement equipment.
+    group: product_safety
+    note: In the US and Canada, certification is usually by a nationally recognized testing laboratory to UL/CSA 61010-1.
+  - key: iec-60825-1
+    name: IEC 60825-1
+    scope: Safety of laser products, equipment classification and requirements
+    applies_when: The product contains a laser or emits laser radiation, including laser diodes inside an enclosure.
+    group: product_safety
+  - key: iec-61326-1
+    name: IEC 61326-1
+    scope: Electrical equipment for measurement, control and laboratory use, EMC requirements
+    applies_when: The product is electrical lab or measurement equipment sold in markets that require EMC conformity (for example, the EU).
+    group: emc
+  - key: fcc-part-15
+    name: FCC Part 15 (47 CFR Part 15)
+    scope: US rules for radio frequency devices, including unintentional radiators
+    applies_when: The product contains digital electronics or radios and is sold in the US.
+    group: emc
+    note: A digital device used only as industrial, commercial, or medical test equipment is exempt from the technical standards and other requirements of Part 15, equipment authorization included (47 CFR 15.103(c)). It must still cause no harmful interference (47 CFR 15.5). Radios inside the product are not covered, and equipment that holds any non-exempt device must comply (15.103(i)). Whether a lab instrument counts as test equipment is a judgment to confirm.
+    note_url: https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15/subpart-B/section-15.103
+    # Checked against eCFR text as of 2026-12-01 (15.103 intro, (c), (i); 15.5(b), (c)).
+  - key: rohs
+    name: EU RoHS (Directive 2011/65/EU)
+    scope: Restriction of hazardous substances in electrical and electronic equipment
+    applies_when: Electrical or electronic equipment placed on the EU market.
+    group: materials
+  - key: reach
+    name: EU REACH (Regulation (EC) No 1907/2006)
+    scope: Registration, evaluation, authorisation and restriction of chemicals
+    applies_when: The company makes, imports, or sells chemical substances, mixtures, or articles containing them in the EU.
+    group: materials
+  - key: weee
+    name: EU WEEE (Directive 2012/19/EU)
+    scope: Waste electrical and electronic equipment, producer take-back and marking
+    applies_when: Electrical or electronic equipment placed on the EU market.
+    group: materials
+  - key: tsca
+    name: US TSCA (15 U.S.C. 2601 et seq.)
+    scope: US rules for chemical substances; a substance not on the TSCA Inventory needs a premanufacture notice before it is made or imported
+    applies_when: The company makes or imports a chemical substance for commercial use in the US, above all a new one.
+    group: materials
+  - key: iec-60601-1
+    name: IEC 60601-1
+    scope: Medical electrical equipment, basic safety and essential performance
+    applies_when: The product is medical electrical equipment used on or near a patient.
+    group: medical
+  - key: fda-device
+    name: FDA premarket pathway (510(k), De Novo, or PMA)
+    scope: US marketing authorization for medical devices, including in vitro diagnostics (21 CFR Parts 807, 814, and 860)
+    applies_when: The product is a medical device or IVD marketed in the US for clinical use.
+    group: medical
+  - key: clia-ldt
+    name: CLIA (42 CFR Part 493) and laboratory developed tests
+    scope: US quality standards for clinical laboratories; tests developed and run within one laboratory
+    applies_when: The business model runs patient tests in a US clinical laboratory, or sells to labs that do.
+    group: medical
+    note: A federal court vacated the FDA's 2024 rule on laboratory developed tests on 31 March 2025, and the FDA restored the earlier regulation text on 19 September 2025 (90 FR 45134). Laboratory developed tests stay under CLIA; check for new legislation before relying on this.
+    note_url: https://www.federalregister.gov/documents/2025/09/19/2025-18239/regulation-identification-number-0910-aj05-medical-devices-laboratory-developed-tests-implementation
+    # Checked against the Federal Register record 2025-18239 (abstract states the vacatur date and the reversion), 2026-12-03.
+  - key: eu-ivdr
+    name: EU IVDR (Regulation (EU) 2017/746)
+    scope: In vitro diagnostic medical devices on the EU market
+    applies_when: The product is an IVD sold in the EU.
+    group: medical
+  - key: iec-62304
+    name: IEC 62304
+    scope: Medical device software, software life cycle processes
+    applies_when: Software is part of a medical device or IVD, or is itself one.
+    group: medical
+  - key: iso-13485
+    name: ISO 13485:2016
+    scope: Quality management systems for medical devices
+    applies_when: The company designs or makes medical devices or IVDs, or supplies components to a company that does.
+    group: medical
+# Caveats and assumptions shown to the reader beside this dimension (Josh, 2026-12-03).
+caveats:
+  - Tick only the standards that apply. If none applies, the dimension reads not applicable.
+  - By default a shortfall here reads "with conditions," because compliance is usually a matter of time and cost; it enters the memo as a risk or timeline item. Where certification would stop the round or deal, make this dimension a gate in the stage minimums table, and a shortfall reads "does not meet."
+  - Applicability depends on intended use, claims, and markets. The triggers are a starting point, not a determination.
+  - The list covers common requirements for instruments, diagnostics, and materials, and is not complete. Add others as risks in the register.
+  - Certified means the certificate or clearance is current and covers the product as it will ship; a design change can require retesting.
+
+# ---------------------------------------------------------------- phase 4, batch 7 (approved 2026-12-03)
+interview:
+  - q: Which standards and regulations apply, and how did you decide?
+    strong: A written applicability assessment by intended use and market, reviewed by someone qualified.
+    red_flag: '"We will work that out later," or "none apply" to an electrical, laser, or chemical product.'
+  - q: What does the intended-use statement say, and what claims will you make?
+    strong: A written intended use, and claims that are the same in the deck, on the website, and in conversation.
+    red_flag: Claims that change with the audience; the claims decide which rules apply.
+  - q: What pre-compliance testing has been done, and what failed?
+    strong: Test reports, with failures fixed and retested.
+    red_flag: None before units ship to customers.
+  - q: What will certification or clearance cost, and how long will it take?
+    strong: Quotes from test labs or consultants, with the cost and time in the plan and the budget.
+    red_flag: Not in the budget or the timeline.
+  - q: Has the design changed since testing or certification?
+    strong: Each change assessed for its effect on compliance, and retested where needed.
+    red_flag: A certificate that covers an earlier design.
+  - q: Who owns compliance?
+    strong: A named person or consultant who has taken a product through these requirements before.
+    red_flag: No one.
+  - q: For a medical or diagnostic product, what is the classification and pathway, and has the regulator been consulted?
+    strong: A pathway chosen with reasons, a predicate identified where one is needed, and regulator feedback (for example, an FDA pre-submission).
+    red_flag: The lowest risk class assumed with no basis.
+  - q: Which markets will you sell in, and have you assessed each one?
+    strong: The assessed markets match the sales plan.
+    red_flag: Sales planned in markets with no assessment.
+
+red_flags:
+  - pattern: '"None apply" for an electrical, laser, or chemical product.'
+    why: Almost every such product meets at least one safety, EMC, or chemical requirement.
+  - pattern: Claims that change between the deck, the website, and conversation.
+    why: The claims decide which rules apply; inconsistent claims hide the true pathway.
+  - pattern: Certification or clearance missing from the budget or timeline.
+    why: It is a fixed cost and lead time the plan cannot avoid.
+  - pattern: A certificate that covers an earlier design.
+    why: The product as shipped may not be covered.
+  - pattern: Units shipped to customers with no pre-compliance testing.
+    why: Failures found at certification force redesign of units already in the field.
+  - pattern: The lowest risk class assumed with no predicate or regulator feedback.
+    why: A higher class can add years and clinical studies to the plan.
+  - pattern: A research-use-only label on a product sold for clinical decisions.
+    why: The label does not match the use, which regulators treat as an unapproved device.
+  - pattern: No one owns compliance.
+    why: Requirements get found late, when they are most expensive to meet.
+  - pattern: A new chemical substance sold without checking the TSCA Inventory or REACH registration.
+    why: Selling can be unlawful until the substance is listed or registered.
+  - pattern: Claims of progress toward clearance or authorization with no submission or regulator correspondence to show.
+    why: Progress toward clearance is what the record shows. Ask for the submission and the regulator's replies.
+# Public cases: court records and regulator filings only; `pattern` is the 1-based red-flag number.
+cases:
+  - name: Decision Diagnostics
+    pattern: 10
+    summary: The SEC alleged that from March 2020 Decision Diagnostics and its CEO announced a finger-prick COVID-19 test that detected infection in under a minute and was progressing toward FDA emergency use authorization, without a working device. The CEO pleaded guilty in 2023 and was sentenced to 84 months in prison.
+    sources:
+      - label: SEC press release 2020-327, 18 December 2020
+        url: https://www.sec.gov/newsroom/press-releases/2020-327
+      - label: DOJ Criminal Division, United States v. Berman, D.D.C. No. 1:20-cr-278, case page
+        url: https://www.justice.gov/criminal-vns/case/decision-diagnostics

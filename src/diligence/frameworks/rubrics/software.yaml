@@ -1,0 +1,86 @@
+# Dimension 7: Software, firmware and data. 1-5 anchored rubric.
+key: software
+name: Software, firmware and data
+status: approved
+review: {batch: 6, status: approved}  # approved as drafted by Josh 2026-12-03
+scale:
+  min: 1
+  max: 5
+anchors:
+  1: Prototype code or scripts held by one person; no version control, tests, or documentation.
+  2: Version control in use; little automated testing; key code understood by one developer; data analysis in personal scripts or by hand.
+  3: Version control, code review, and automated tests on core functions; architecture documented; more than one developer can maintain it; data handling scripted and reproducible.
+  4: Continuous integration and a release process; raw data kept and every result traceable to it; any algorithm or model validated on an independent data set with no leakage.
+  5: As 4, plus a security review for connected devices, an open-source license inventory, and field update and support processes in place.
+checks:
+  - Architecture and maintainability
+  - Version control, continuous integration, test coverage
+  - Data integrity and provenance
+  - Algorithm or machine-learning validation on an independent set, with no leakage between training and test data
+  - Cybersecurity for connected devices
+  - Open-source license exposure (links to IP)
+  - Key-developer dependence (links to team)
+# Caveats and assumptions shown to the reader beside this dimension (Josh, 2026-12-03).
+caveats:
+  - One score covering instrument firmware, application software, and data handling. Score the weakest part the product depends on.
+  - For a product with no software or data pipeline of its own (a material, for example), set this minimum to Not checked.
+  - The security review in 5 applies only to connected devices; for other products, 5 needs the rest of the anchor.
+  - An independent data set means samples the model never saw during development, ideally from another site, instrument, or time period.
+  - Acquisition-ready asks for 4, not 5; an acquirer usually runs its own security and license review.
+
+# ---------------------------------------------------------------- phase 4, batch 6 (approved 2026-12-03)
+interview:
+  - q: Who could maintain the code if the lead developer left tomorrow?
+    strong: At least two people, with documentation good enough that a new developer has already been onboarded with it.
+    red_flag: One developer, and only that developer understands the core code.
+  - q: Walk me through how a change gets from a developer's machine into a shipped unit.
+    strong: Branch, review, automated tests, a versioned release with notes, a record of which version runs on which unit, and a way to roll back.
+    red_flag: Files copied by hand, and no record of which version runs where.
+  - q: What is tested automatically, and what happens when a test fails?
+    strong: Tests on the core functions (measurement calculations, control loops, data handling) run on every change, and a failure blocks the release.
+    red_flag: Manual testing only, or tests that are skipped when they fail.
+  - q: Where does raw data go, and can you reproduce a reported result from it?
+    strong: Raw data kept unchanged, processing versioned, and any reported result reproducible from the raw data.
+    red_flag: Results in hand-edited spreadsheets, or raw data overwritten or discarded.
+  - q: For any algorithm or model, what data was it trained on, and what data was it tested on?
+    strong: An independent test set (other samples, sites, instruments, or time), no overlap with training or tuning, and metrics reported on that set.
+    red_flag: The same samples in training and test, accuracy reported on training data, or the model tuned on the test set.
+  - q: Which open-source components ship in the product, and under which licenses?
+    strong: An inventory with licenses, and copyleft terms reviewed.
+    red_flag: No inventory.
+  - q: For a connected device, how are units updated in the field, and how is access secured?
+    strong: Signed updates, authentication on every interface, and a process for handling reported vulnerabilities.
+    red_flag: Default passwords, open ports, or no way to update units in the field.
+  - q: What would you rewrite if you had the time?
+    strong: Knows its technical debt, ranks it, and has a plan for the parts that matter.
+    red_flag: '"Nothing," or "all of it" with no plan.'
+
+red_flags:
+  - pattern: One developer holds the code.
+    why: The product cannot be fixed or changed without that person.
+  - pattern: No record of which software version runs on which unit.
+    why: Field problems cannot be traced, and fixes cannot be confirmed.
+  - pattern: Reported results produced in hand-edited spreadsheets.
+    why: The numbers cannot be reproduced or audited.
+  - pattern: Model accuracy reported on data used in training or tuning.
+    why: It overstates how the model will perform on new samples.
+  - pattern: A model validated only on data from one site, instrument, or time period.
+    why: Performance often drops on data from anywhere else.
+  - pattern: Raw data not kept.
+    why: Results cannot be checked, reprocessed, or defended later.
+  - pattern: Unknown open-source licenses in a shipped product.
+    why: Copyleft terms can oblige release of the company's own code (links to IP).
+  - pattern: A connected device with default credentials or no field-update path.
+    why: A security flaw found after launch cannot be fixed in the field.
+  - pattern: A rewrite of the core software planned after the round.
+    why: The round pays to rebuild what already exists, and the product stands still meanwhile.
+  - pattern: Software built by an outside firm with no code ownership or repository access.
+    why: The company may not own or be able to change its own product.
+# Public cases: court records and regulator filings only; `pattern` is the 1-based red-flag number.
+cases:
+  - name: Artifex v. Hancom
+    pattern: 7
+    summary: Artifex alleged Hancom built Ghostscript, licensed under the GNU GPL, into its word-processing software without a commercial license or releasing its source code. The court denied Hancom's motion to dismiss, holding that Artifex had adequately pleaded a contract formed by use under the GPL; the copyright claim also went forward.
+    sources:
+      - label: Artifex Software v. Hancom, N.D. Cal. No. 16-cv-06982-JSC, order of 25 April 2017
+        url: https://www.govinfo.gov/content/pkg/USCOURTS-cand-3_16-cv-06982/pdf/USCOURTS-cand-3_16-cv-06982-0.pdf

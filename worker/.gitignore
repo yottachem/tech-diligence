@@ -1,0 +1,6 @@
+node_modules/
+.wrangler/
+.dev.vars
+# Raw ODP responses for Josh's patents, recorded by tools/record-fixtures.sh. Kept local until Josh decides
+# whether they may go into the public repo (launch gate).
+test/fixtures/raw/

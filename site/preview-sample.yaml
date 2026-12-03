@@ -1,0 +1,29 @@
+# Fictional preview sample, for checking the scorer in an internal preview only (build.py --preview).
+# Not a worked example: those are phase 8 (Quillfield and two new companies) and replace this.
+company: Sample Instruments (fictional)
+lens: investor
+stage: series_a
+next_id: 20
+elements:
+  - {id: 1, name: Detection optics, trl: 6, trl_ev: internal, mrl: 5, mrl_ev: internal, architecture: adapted, sourcing: make, oem: false}
+  - {id: 2, name: Single-use cartridge, trl: 5, trl_ev: claimed, mrl: 3, mrl_ev: claimed, architecture: novel, sourcing: partner, oem: false}
+  - {id: 3, name: Analysis software, trl: 6, trl_ev: internal, mrl: 6, mrl_ev: internal, architecture: novel, sourcing: make, oem: false}
+team:
+  - {id: 4, name: Core science or technology invention, coverage: covered, evidence: internal, key_person: false}
+  - {id: 5, name: Process and manufacturing engineering, coverage: gap, evidence: internal, key_person: false}
+  - {id: 6, name: Firmware and embedded software, coverage: thin, evidence: internal, key_person: true}
+  - {id: 7, name: Regulatory and compliance, coverage: thin, evidence: claimed, key_person: false}
+rubrics:
+  ip: {level: 3, evidence: internal}
+  customer: {level: 3, evidence: claimed}
+  software: {level: 3, evidence: internal}
+regulatory:
+  iec-61010-1: {applies: true, status: identified, evidence: internal}
+  iec-61326-1: {applies: true, status: not_identified, evidence: claimed}
+  fcc-part-15: {applies: true, status: identified, evidence: claimed}
+risk_scores:
+  "technology|#2|shortfall": {p: 4, i: 4}
+  "manufacturing|#2|shortfall": {p: 4, i: 5}
+  "team|#6|key_person": {p: 3, i: 3}
+user_risks:
+  - {id: 8, title: Sole supplier for the cartridge membrane, dimension: manufacturing, p: 3, i: 4, mitigation: Qualify a second source before pilot line}

@@ -1,0 +1,57 @@
+{% extends "base.html.j2" %}
+{% block title %}Spec library{% endblock %}
+{% block style %}
+table.sp th:first-child, table.sp td:first-child { position: sticky; left: 0; background: var(--surface); min-width: 170px; z-index: 1; }
+table.sp th:first-child { background: var(--tint); }
+@media (max-width: 600px) { table.sp th:first-child, table.sp td:first-child { min-width: 112px; max-width: 132px; } table.sp td { min-width: 132px; } }
+table.sp td { min-width: 150px; max-width: 260px; font-size: 13px; }
+table.sp td .v { display: block; }
+table.sp .pf { font-weight: 600; display: block; }
+table.sp .pp { color: var(--muted); font-size: 12px; display: block; }
+.src { font: 500 10.5px/1.4 var(--font-data); text-transform: uppercase; letter-spacing: .04em; margin-top: 3px; display: inline-block; }
+.src.reported, .src.service_guide { color: var(--cond); }
+.gap { color: var(--muted); font-style: italic; }
+.gap.open { color: var(--bad); font-style: normal; }
+td details { margin: 2px 0 0; } td details summary { font-size: 12px; }
+td details div { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.band { margin-top: 3px; }
+dl.fields { display: grid; grid-template-columns: minmax(140px, max-content) 1fr; gap: 3px 14px; font-size: 13px; max-width: 110ch; margin: 8px 0; }
+dl.fields dt { font-weight: 600; } dl.fields dd { margin: 0; color: var(--muted); }
+{% endblock %}
+{% block body %}{% set lib = fw.specs %}
+<h1>Spec library</h1>
+<p class="lede">What vendors and papers state for the platforms a company's headline specifications will be compared with.</p>
+<p class="sub">Use it in the scorer's spec audit: pick a benchmark for each headline spec, and the value and source are copied into the assessment. Every value cites its source, or says why there is none. No value is estimated.{% if lib.status != "approved" %} <span class="chip draft">Draft</span>{% endif %}</p>
+<div class="notes"><span class="h">Read before comparing</span><ul>{% for c in lib.caveats %}<li>{{ c }}</li>{% endfor %}</ul></div>
+<details><summary>Source types</summary><dl class="fields">{% for k, s in lib.source_types.items() %}<dt>{{ s.name }}</dt><dd>{{ s.text }}</dd>{% endfor %}</dl></details>
+<nav class="toc noprint" aria-label="Categories">{% for c in lib.categories %}<a href="#{{ c.key }}">{{ c.name }} ({{ c.platforms|length }})</a>{% endfor %}</nav>
+
+{% macro cell(v, f) %}
+{% if v.value is defined %}<span class="v">{{ v.value }}</span>
+{% if f == "price" and price_band(v.usd) %}<span class="chip band">{{ price_band(v.usd) }}</span><br>{% endif %}
+<a class="src {{ v.source }}" href="{{ v.url }}" title="{{ v.title }}{% if v.as_of %}, {{ v.as_of }}{% endif %}">{{ lib.source_types[v.source].name }}</a>
+{% for m in v.more or [] %} <a class="src {{ m.source }}" href="{{ m.url }}" title="{{ m.title }}">+{{ lib.source_types[m.source].name }}</a>{% endfor %}
+{% if v.note %}<details><summary>Note</summary><div>{{ v.note }}</div></details>{% endif %}
+{% elif v.not_stated is defined %}<span class="gap">Not stated</span>
+<details><summary>Documents read</summary><div>{% for u in v.checked %}<a href="{{ u }}">{{ u|replace("https://", "")|truncate(48, True) }}</a>{% if not loop.last %}<br>{% endif %}{% endfor %}</div></details>
+{% elif v.not_found is defined %}<span class="gap">Not found</span>
+<details><summary>Why</summary><div>{{ v.not_found }}</div></details>
+{% else %}<span class="gap open">Not yet researched</span>
+<details><summary>Why</summary><div>{{ v.open }}</div></details>
+{% endif %}
+{% endmacro %}
+
+{% for c in lib.categories %}
+<section id="{{ c.key }}">
+<h2>{{ c.name }}{% if c.status != "approved" %} <span class="chip draft">Draft</span>{% endif %}</h2>
+<p class="sub">{{ c.scope }}</p>
+{% if c.related %}<p class="sub rel">Related: {% for r in c.related %}<a href="{{ r.url }}" title="{{ r.text }}">{{ r.name }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+<dl class="fields">{% for f in c.fields %}<dt>{{ f.label }}</dt><dd>{{ f.note }}</dd>{% endfor %}</dl>
+{% if c.caveats %}<div class="notes"><ul>{% for x in c.caveats %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+<div class="tw"><table class="sp"><thead><tr><th>{{ "Process" if c.key == "am" else "Platform" }}</th>{% for f in c.fields %}<th>{{ f.label }}</th>{% endfor %}</tr></thead><tbody>
+{% for p in c.platforms %}<tr><td><span class="pf">{{ p.name }}</span>{% if p.vendor %}<span class="pp">{{ p.vendor }}</span>{% endif %}<span class="pp">{{ p.principle }}</span>{% if p.link %}<a class="src" href="{{ p.link.url }}">{{ p.link.text }}</a>{% endif %}</td>
+{% for f in c.fields %}<td>{{ cell(p["values"][f.key], f.key) }}</td>{% endfor %}</tr>
+{% endfor %}</tbody></table></div>
+</section>
+{% endfor %}
+{% endblock %}

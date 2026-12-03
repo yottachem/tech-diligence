@@ -1,0 +1,22 @@
+{"count": 1, "patentFileWrapperDataBag": [{
+  "applicationNumberText": "16123456",
+  "applicationMetaData": {"patentNumber": "11111111", "inventionTitle": "Sensor array (synthetic test record)",
+    "applicationTypeCode": "UTL", "applicationTypeLabelName": "Utility", "filingDate": "2018-09-06", "grantDate": "2021-02-16",
+    "applicationStatusDescriptionText": "Patented Case", "applicationStatusDate": "2021-01-27", "firstApplicantName": "Acme Sensors, Inc.",
+    "inventorBag": [{"inventorNameText": "Jane Doe", "correspondenceAddressBag": [{"cityName": "Somewhere"}]}]},
+  "assignmentBag": [
+    {"reelNumber": 50000, "frameNumber": 10, "assignmentRecordedDate": "2022-05-01", "conveyanceText": "SECURITY INTEREST",
+     "assignorBag": [{"assignorName": "ACME SENSORS, INC.", "executionDate": "2022-04-28"}], "assigneeBag": [{"assigneeNameText": "BIG BANK, N.A."}]},
+    {"reelNumber": 47000, "frameNumber": 5, "assignmentRecordedDate": "2018-10-01", "conveyanceText": "ASSIGNMENT OF ASSIGNORS INTEREST (SEE DOCUMENT FOR DETAILS).",
+     "assignorBag": [{"assignorName": "DOE, JANE", "executionDate": "2018-09-20"}], "assigneeBag": [{"assigneeNameText": "ACME SENSORS, INC.", "assigneeAddress": {"cityName": "X"}}]}],
+  "parentContinuityBag": [
+    {"parentApplicationNumberText": "62500001", "parentApplicationFilingDate": "2017-09-06", "claimParentageTypeCode": "PRO", "claimParentageTypeCodeDescriptionText": "Claims Priority from Provisional Application"},
+    {"parentApplicationNumberText": "15700001", "parentApplicationFilingDate": "2017-12-01", "parentPatentNumber": "10500000", "claimParentageTypeCode": "CON", "claimParentageTypeCodeDescriptionText": "is a Continuation of", "parentApplicationStatusDescriptionText": "Patented Case"}],
+  "childContinuityBag": [
+    {"childApplicationNumberText": "17222222", "childApplicationFilingDate": "2021-01-15", "claimParentageTypeCode": "CON", "childApplicationStatusDescriptionText": "Docketed New Case - Ready for Examination"}],
+  "patentTermAdjustmentData": {"adjustmentTotalQuantity": 120},
+  "eventDataBag": [
+    {"eventCode": "DIST", "eventDescriptionText": "Terminal Disclaimer Filed", "eventDate": "2020-06-01"},
+    {"eventCode": "M1551", "eventDescriptionText": "Payment of Maintenance Fee, 4th Year, Large Entity", "eventDate": "2024-07-01"}],
+  "recordAttorney": {"name": "dropped"}
+}]}

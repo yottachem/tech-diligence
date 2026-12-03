@@ -1,0 +1,87 @@
+# Dimension 3: IP position. 1-5 anchored rubric, one score for the company.
+key: ip
+name: IP position
+status: approved
+review: {batch: 3, status: approved}  # approved as drafted by Josh 2026-12-03
+disclaimer: A diligence aid, not a legal opinion. Confirm ownership, term, and freedom to operate with patent counsel.
+# Caveats and assumptions shown to the reader beside this dimension (Josh, 2026-12-03).
+caveats:
+  - One score for the company, judged on the critical elements entered under technology readiness.
+  - Acquisition-ready asks for 4, not 5, because an acquirer's counsel runs its own freedom-to-operate review.
+  - Unclear ownership scores 1 whatever else is filed; a title problem outweighs any number of filings.
+scale:
+  min: 1
+  max: 5
+anchors:
+  1: No filings or rights cover the critical elements, or ownership of the core invention is unclear (a university, a prior employer, or a departed inventor may hold rights).
+  2: Ownership is clear, and filings exist (provisional or pending) but do not yet cover every critical element, or the core license is under negotiation (an option or term sheet).
+  3: Clear, recorded ownership or an executed license covering most critical elements; pending claims aimed at each critical element; no known freedom-to-operate blocker.
+  4: Issued or allowed claims cover every critical element; clean, recorded chain of title; the family is filed in the markets the company will sell in.
+  5: As 4, plus a layered position (issued claims, pending continuations, documented trade secrets) and a freedom-to-operate review by counsel.
+checks:
+  - Owned vs licensed; license terms (field, exclusivity, sublicensing, royalties)
+  - Chain of title and recorded assignments from every inventor
+  - Family coverage of each critical element
+  - Remaining term (filing date plus adjustment; terminal disclaimers checked by counsel)
+  - Freedom-to-operate signals (known third-party patents, prior disputes)
+  - Trade secrets, documented and protected
+  - Open-source license exposure in software (links to the software dimension)
+
+# ---------------------------------------------------------------- phase 4, batch 3 (approved 2026-12-03)
+interview:
+  - q: Who owns the core invention, and how did it come to the company?
+    strong: Assignments from every inventor, recorded; any university or prior-employer rights cleared by an executed license or release.
+    red_flag: The invention began at a university or a prior employer and no license or release exists, or an inventor never signed an assignment.
+  - q: Which claims cover each critical element?
+    strong: A map from each critical element to the claims that cover it, marked issued, allowed, or pending.
+    red_flag: A patent count instead of coverage, or claims that cover a feature the product no longer uses.
+  - q: If the core rights are licensed, what are the field, exclusivity, sublicensing, royalty, milestone, and termination terms?
+    strong: Exclusive in the company's field, sublicensable, with milestones the plan can meet.
+    red_flag: Non-exclusive, a narrow field, or diligence milestones already missed.
+  - q: What third-party patents sit closest to your product, and how do you avoid them?
+    strong: A landscape or freedom-to-operate search, the closest patents named, and a design-around or a view from counsel.
+    red_flag: '"We have not looked," or "there is nothing out there" in a crowded field.'
+  - q: What is kept as a trade secret, and how is it protected?
+    strong: The secrets are written down, access is limited, and employee and partner agreements cover them.
+    red_flag: Everything is "know-how," with nothing documented and no agreements behind it.
+  - q: Where have you filed, and when does the key family expire?
+    strong: Knows the priority dates, the jurisdictions match the target markets, and the remaining term covers the commercial plan.
+    red_flag: A missed national-phase deadline, a lapsed provisional, or US-only filings for a global market.
+  - q: What has the patent office said about the key applications?
+    strong: Shares the office actions and responses; the claims that survive still cover the product.
+    red_flag: Repeated rejections answered by narrowing the claims until they no longer cover the product.
+  - q: What open-source or third-party code ships in the product?
+    strong: An inventory with each license, and a review of any copyleft terms.
+    red_flag: No inventory.
+
+red_flags:
+  - pattern: An inventor not under a signed, recorded assignment (a consultant, a student, a co-founder who left).
+    why: The company may not own what it is selling, and the fix needs that person's cooperation.
+  - pattern: The core invention made at a university or a prior employer with no license or release.
+    why: The other party may hold rights to the core technology.
+  - pattern: Patent count quoted instead of coverage of the critical elements.
+    why: Many filings can still leave the part that matters unprotected.
+  - pattern: A license with missed diligence milestones or a field narrower than the plan.
+    why: The licensor may be able to end or narrow the license.
+  - pattern: A lapsed provisional or a missed national-phase deadline.
+    why: Rights lost this way are usually lost for good.
+  - pattern: No freedom-to-operate search in a crowded field.
+    why: The first sign of a blocking patent may be a demand letter after launch.
+  - pattern: Claims narrowed in prosecution until they no longer read on the product.
+    why: An issued patent that does not cover the product protects little.
+  - pattern: Trade secrets claimed but not documented or protected.
+    why: A secret that is not documented and protected is hard to enforce or to transfer in a deal.
+  - pattern: Remaining patent term short against the commercial timeline.
+    why: Protection may expire before the product earns its return.
+  - pattern: Copyleft code in a shipped product with no license review.
+    why: It can oblige the company to release its own source code.
+  - pattern: An inventor agreement worded as a promise to assign later ("agree to assign") rather than a present assignment ("hereby assign").
+    why: A promise to assign can lose to a later present assignment to someone else. Read the operative words of every inventor agreement.
+# Public cases: court records and regulator filings only; `pattern` is the 1-based red-flag number.
+cases:
+  - name: Stanford v. Roche
+    pattern: 11
+    summary: A Stanford researcher signed an agreement saying he "agree[d] to assign" inventions to the university, then one with Cetus saying he "do[es] hereby assign" them. The Supreme Court held that the Bayh-Dole Act does not automatically give federal contractors title, leaving Roche, which acquired Cetus's PCR assets, with an ownership interest.
+    sources:
+      - label: Board of Trustees of Leland Stanford Junior University v. Roche Molecular Systems, 563 U.S. 776 (2011)
+        url: https://www.govinfo.gov/app/details/USREPORTS-563/USREPORTS-563-776

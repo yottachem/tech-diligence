@@ -1,0 +1,38 @@
+# Launch-gate allowances: failing links accepted until a date. Each needs a reason and the date the cited
+# figure was last read from the live page. The gate fails again after `until`, or if any other link fails.
+# aniwaa.com outage (OVHcloud "Website unavailable" since at least 2026-12-03). Wayback copies predate these
+# figures, so the live links stay (Josh, 2026-12-03). When the site is back: rerun tools/linkcheck.py, recheck
+# the figures, remove the entries.
+allow:
+  - url: https://www.aniwaa.com/product/3d-printers/3d-systems-projet-660pro/
+    reason: aniwaa.com outage; archived copies do not show the cited figure
+    read: 2026-11-10  # AM Process Atlas vendors/refs as_of
+    until: 2027-01-15
+  - url: https://www.aniwaa.com/product/3d-printers/cellink-bio-x/
+    reason: aniwaa.com outage; archived copies do not show the cited figure
+    read: 2026-11-10  # AM Process Atlas vendors/refs as_of
+    until: 2027-01-15
+  - url: https://www.aniwaa.com/product/3d-printers/cobod-bod2/
+    reason: aniwaa.com outage; archived copies do not show the cited figure
+    read: 2026-11-10  # AM Process Atlas vendors/refs as_of
+    until: 2027-01-15
+  - url: https://www.aniwaa.com/product/3d-printers/hp-jet-fusion-5200/
+    reason: aniwaa.com outage; archived copies do not show the cited figure
+    read: 2026-11-10  # AM Process Atlas vendors/refs as_of
+    until: 2027-01-15
+  - url: https://www.aniwaa.com/product/3d-printers/impossible-objects-cbam5/
+    reason: aniwaa.com outage; archived copies do not show the cited figure
+    read: 2026-11-10  # AM Process Atlas vendors/refs as_of
+    until: 2027-01-15
+  - url: https://www.aniwaa.com/product/3d-printers/lithoz-cerafab-s65/
+    reason: aniwaa.com outage; archived copies do not show the cited figure
+    read: 2026-11-10  # AM Process Atlas vendors/refs as_of
+    until: 2027-01-15
+  - url: https://www.aniwaa.com/product/3d-printers/solidscape-s500/
+    reason: aniwaa.com outage; archived copies do not show the cited figure
+    read: 2026-11-10  # AM Process Atlas vendors/refs as_of
+    until: 2027-01-15
+  - url: https://www.aniwaa.com/product/3d-printers/stratasys-h350/
+    reason: aniwaa.com outage; archived copies do not show the cited figure
+    read: 2026-11-10  # AM Process Atlas vendors/refs as_of
+    until: 2027-01-15

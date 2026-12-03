@@ -1,0 +1,379 @@
+# Spec library: Protein immunoassay. Research pass 2026-12-03; see library.yaml for the rules.
+key: immunoassay
+name: Protein immunoassay
+status: approved
+scope: Immunoassay platforms from conventional sandwich ELISA (the baseline row) through high-sensitivity single-molecule
+  and high-plex affinity proteomics.
+fields:
+- key: lod
+  label: Limit of detection
+  note: As stated, naming the analyte; for high-plex panels the vendor's stated panel-wide measure.
+- key: dynamic_range
+  label: Dynamic range
+  note: As stated, often in logs.
+- key: multiplex
+  label: Multiplex
+  note: Analytes per sample.
+- key: sample_volume
+  label: Sample volume
+  note: Sample volume per test.
+- key: time_to_result
+  label: Time to result
+  note: Assay or run time as stated.
+- key: throughput
+  label: Throughput
+  note: Samples per run or per day.
+- key: price
+  label: Instrument price
+  note: Price of the instrument a lab has to buy, with the band it falls in. Federal purchase and S10 amounts are whole awards.
+- key: cost_per_test
+  label: Consumable price
+  note: Price of the consumable kit or panel, as the source states it, pack size included. Not divided per test here.
+related:
+- name: 'Life Science Tools Tracker: affinity and single-molecule proteomics'
+  url: https://yottachem.github.io/lifesci-tools-tracker/affinity_proteomics.html
+  text: 'Adoption of the method: papers, NIH grants, patents, and vendor revenue, by platform.'
+- name: 'Therapeutics Pipeline Tracker: monoclonal antibodies'
+  url: https://yottachem.github.io/therapeutics-pipeline-tracker/monoclonal_antibody.html
+  text: 'Tests that call for ligand-binding assays and immunoassays, such as drug levels and anti-drug antibodies.'
+- name: 'Therapeutics Pipeline Tracker: companion diagnostics'
+  url: https://yottachem.github.io/therapeutics-pipeline-tracker/cdx.html
+  text: 'FDA-approved companion diagnostics by test method, immunoassays included.'
+caveats:
+- Limits of detection are analyte-specific; compare a claim only with the same analyte and matrix.
+- High-plex panels report sensitivity across hundreds or thousands of analytes; a single median figure hides the spread.
+platforms:
+- name: Simoa HD-X Analyzer
+  vendor: Quanterix
+  principle: Digital single-molecule bead-based ELISA (Simoa)
+  values:
+    lod:
+      value: 'IL-6: LOD 0.01 pg/mL (Lower Limit of Detection); LLOQ 0.028 pg/mL'
+      source: product_page
+      title: Quanterix Simoa IL-6 Advantage kit page (Product Number 105236)
+      url: https://www.quanterix.com/simoa-assay-kits/il-6
+      as_of: 2026-12
+      note: Kit-level figure, human serum and EDTA plasma. Page does not name the analyzer. Older HD-1/HD-X assay menu (2021)
+        lists a different IL-6 kit LoD; not used.
+    dynamic_range:
+      value: '>4 logs'
+      source: datasheet
+      title: Simoa HD-X brochure (2023 HD-X Brochure download version)
+      url: https://quanterix.com/wp-content/uploads/2024/08/2023-HD-X-Brochure-download-version.pdf
+      as_of: 2026-12
+      note: 'IL-6 kit page states ''Dynamic range: 0 - 160 pg/mL'' for that kit.'
+    multiplex:
+      value: Up to 6-plex (instrument spec table)
+      source: datasheet
+      title: Simoa HD-X brochure (2023 HD-X Brochure download version)
+      url: https://quanterix.com/wp-content/uploads/2024/08/2023-HD-X-Brochure-download-version.pdf
+      as_of: 2026-12
+      note: Same brochure body text and the product page say 'up to 4 biomarkers in a single assay'. Vendor documents disagree.
+    sample_volume:
+      value: 1 µl* - 100 µl (*<10 µl requires pre-dilution step)
+      source: datasheet
+      title: Simoa HD-X brochure (2023 HD-X Brochure download version)
+      url: https://quanterix.com/wp-content/uploads/2024/08/2023-HD-X-Brochure-download-version.pdf
+      as_of: 2026-12
+    time_to_result:
+      value: <2.5 hours per 96-well plate (total assay time); run set up <30 minutes
+      source: datasheet
+      title: Simoa HD-X brochure (2023 HD-X Brochure download version)
+      url: https://quanterix.com/wp-content/uploads/2024/08/2023-HD-X-Brochure-download-version.pdf
+      as_of: 2026-12
+    throughput:
+      value: Up to 1.152 data points per shift (as printed); batch size 1 to 288 measurements per run
+      source: datasheet
+      title: Simoa HD-X brochure (2023 HD-X Brochure download version)
+      url: https://quanterix.com/wp-content/uploads/2024/08/2023-HD-X-Brochure-download-version.pdf
+      as_of: 2026-12
+      note: Printed with a period, likely 1,152; quoted as printed. Shift length not defined in the brochure.
+    price:
+      value: $232,899 with a trade-in (federal purchase, 2024-12)
+      source: paid
+      title: USAspending award SPE2D625F46Z9 (Simoa HD-X Analyzer package with trade-in)
+      url: https://www.usaspending.gov/award/CONT_AWD_SPE2D625F46Z9_9700_SPE2DE24D0014_9700
+      as_of: 2024-12
+      usd: 232899
+      note: Trade-in credit lowers the price; the price without trade-in is not stated
+    cost_per_test:
+      open: not researched (IL-6 kit page lists 96 tests per kit but no price)
+- name: Olink Explore HT
+  vendor: Thermo Fisher Scientific (Olink)
+  principle: Proximity extension assay with NGS readout
+  values:
+    lod:
+      open: not on product page; Olink FAQ snippet says LOD is not reported for Explore HT, FAQ page itself not read
+    dynamic_range:
+      value: fg-mg/mL, 10 logs
+      source: product_page
+      title: Olink Explore HT product page
+      url: https://olink.com/products/olink-explore-ht
+      as_of: 2026-12
+    multiplex:
+      value: ~5,400 proteins
+      source: product_page
+      title: Olink Explore HT product page
+      url: https://olink.com/products/olink-explore-ht
+      as_of: 2026-12
+    sample_volume:
+      value: 2 µL (plasma, serum and more)
+      source: product_page
+      title: Olink Explore HT product page
+      url: https://olink.com/products/olink-explore-ht
+      as_of: 2026-12
+    time_to_result:
+      open: product page gives only '4x faster than previous generation'; user manual 1293 not read
+    throughput:
+      value: 2000+ samples per week, one instrument setup
+      source: product_page
+      title: Olink Explore HT product page
+      url: https://olink.com/products/olink-explore-ht
+      as_of: 2026-12
+    price:
+      not_found: Federal records (USAspending, 2019-2026) show Explore HT reagent kits and services only; no instrument purchase
+        names it
+    cost_per_test:
+      open: not researched (not on product page)
+- name: SomaScan 11K v5.0
+  vendor: Illumina (SomaLogic)
+  principle: Aptamer (SOMAmer) affinity proteomics, DNA microarray or NGS readout; now sold as Illumina SomaScan Discovery
+  values:
+    lod:
+      value: Detects proteins at femtomolar (fM) levels directly in plasma (no median LOD stated)
+      source: product_page
+      title: SomaLogic High-Plex Affinity Proteomics for Plasma
+      url: https://somalogic.com/?p=12021
+      as_of: 2026-12
+      note: Vendor's stated sensitivity measure; no panel median LOD found.
+    dynamic_range:
+      value: 10 logs of concentration
+      source: product_page
+      title: SomaLogic High-Plex Affinity Proteomics for Plasma
+      url: https://somalogic.com/?p=12021
+      as_of: 2026-12
+    multiplex:
+      value: 11,000 protein measurements
+      source: product_page
+      title: SomaLogic High-Plex Affinity Proteomics for Plasma
+      url: https://somalogic.com/?p=12021
+      as_of: 2026-12
+    sample_volume:
+      value: 55 µL of plasma per run
+      source: product_page
+      title: SomaLogic High-Plex Affinity Proteomics for Plasma
+      url: https://somalogic.com/?p=12021
+      as_of: 2026-12
+    time_to_result:
+      open: not on product page; tech note SL00000919 URL returned 404
+    throughput:
+      open: product page gives no figure; tech note not readable
+    price:
+      not_found: Federal records (USAspending, 2019-2026) show SomaScan assay kits and services only; no instrument purchase
+    cost_per_test:
+      open: Not reached in the 2026-12-03 research pass (its search budget was spent)
+- name: MESO QuickPlex SQ 120MM
+  vendor: Meso Scale Diagnostics
+  principle: Electrochemiluminescence multi-spot plate immunoassay; values for the V-PLEX Human IL-6 Kit (K151QXD)
+  values:
+    lod:
+      value: 'IL-6: LLOD (Sensitivity) 0.06 pg/mL (V-PLEX)'
+      source: product_page
+      title: V-PLEX Human IL-6 Kit (K151QXD)
+      url: https://www.mesoscale.com/products/v-plex-human-il-6-kit-k151qxd
+      as_of: 2026-12
+      note: V-PLEX value. The S-PLEX (higher-sensitivity) IL-6 kit page was not read.
+    dynamic_range:
+      value: 0.06 - 488 pg/mL (V-PLEX Human IL-6 Kit)
+      source: product_page
+      title: V-PLEX Human IL-6 Kit (K151QXD)
+      url: https://www.mesoscale.com/products/v-plex-human-il-6-kit-k151qxd
+      as_of: 2026-12
+    multiplex:
+      value: Single-analyte format (IL-6 kit); multiplexing via V-PLEX Proinflammatory Panel 1 Human Kit
+      source: product_page
+      title: V-PLEX Human IL-6 Kit (K151QXD)
+      url: https://www.mesoscale.com/products/v-plex-human-il-6-kit-k151qxd
+      as_of: 2026-12
+      note: Instrument-level plex limit not stated on pages read.
+    sample_volume:
+      not_stated: true
+      checked:
+      - https://www.mesoscale.com/products/v-plex-human-il-6-kit-k151qxd
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://www.mesoscale.com/products/v-plex-human-il-6-kit-k151qxd
+    throughput:
+      open: instrument page URL returned 404; not researched
+    price:
+      value: $156,250.00/EA (Government Scientific Source listing, MESO QuickPlex SQ 120MM Reader, part AI1AA-0)
+      usd: 156250
+      source: gsa
+      title: 'Government Scientific Source: MESO QuickPlex SQ 120MM Reader'
+      url: https://www.govsci.com/product-detail/Meso--Scale--Diagnostics--LLC/AI1AA-0/EA/
+      as_of: 2026-12
+      note: Listing date not shown on page.
+    cost_per_test:
+      value: 'K151QXD-1: $594.00 (1 plate, 96-well); K151QXD-2: $2,303.00 (5 plates); K151QXD-4: $9,789.00 (25 plates)'
+      source: list
+      title: V-PLEX Human IL-6 Kit (K151QXD)
+      url: https://www.mesoscale.com/products/v-plex-human-il-6-kit-k151qxd
+      as_of: 2026-12
+- name: Ella
+  vendor: Bio-Techne (ProteinSimple)
+  principle: Automated microfluidic cartridge sandwich immunoassay; values for the Simple Plex Human IL-6 3rd Gen cartridge
+    (SPCKB-PS-009384)
+  values:
+    lod:
+      open: 'Seen only in a search excerpt, not read at the source (IL-6: sensitivity 0.11 pg/mL); re-verify'
+    dynamic_range:
+      open: Seen only in a search excerpt, not read at the source (0.28-2652 pg/mL); re-verify
+    multiplex:
+      open: not confirmed; instrument page fetch timed out
+    sample_volume:
+      open: not confirmed for 3rd Gen cartridge; 2016 poster mentions 25 µL (not used)
+    time_to_result:
+      open: Seen only in a search excerpt, not read at the source (90 minutes (assay length)); re-verify
+    throughput:
+      open: instrument datasheet fetch timed out
+    price:
+      not_found: No federal purchase naming Ella found (USAspending, 2019-2026)
+    cost_per_test:
+      open: cartridge price not read
+- name: ARGO HT System (NULISAseq)
+  vendor: Alamar Biosciences
+  principle: NULISA proximity ligation immunoassay with NGS readout
+  values:
+    lod:
+      not_stated: true
+      checked:
+      - https://biognosys.com/content/uploads/2025/08/2025_08_Data-Sheet-NULISAseq-Inflammation-Panel-250.pdf
+      - https://www.alamarbio.com/argo-ht-system/
+    dynamic_range:
+      not_stated: true
+      checked:
+      - https://biognosys.com/content/uploads/2025/08/2025_08_Data-Sheet-NULISAseq-Inflammation-Panel-250.pdf
+      - https://www.alamarbio.com/argo-ht-system/
+    multiplex:
+      value: 250 cytokines, chemokines and immune related proteins (NULISAseq Inflammation Panel 250)
+      source: datasheet
+      title: NULISAseq Inflammation Panel 250 data sheet (Alamar; copy hosted by Biognosys)
+      url: https://biognosys.com/content/uploads/2025/08/2025_08_Data-Sheet-NULISAseq-Inflammation-Panel-250.pdf
+      as_of: 2026-12
+      note: ARGO HT page gives no plex count. Data sheet reports per-target LOD (NPQ and pg/mL), LLOQ, ULOQ and log10 range
+        in Table 3, but no panel median in pg/mL; panel-level median not stated.
+    sample_volume:
+      value: less than 25µl sample input (Inflammation Panel 250)
+      source: datasheet
+      title: NULISAseq Inflammation Panel 250 data sheet (Alamar; copy hosted by Biognosys)
+      url: https://biognosys.com/content/uploads/2025/08/2025_08_Data-Sheet-NULISAseq-Inflammation-Panel-250.pdf
+      as_of: 2026-12
+    time_to_result:
+      value: <8 hours for single-plex qPCR assays and <15 hours for multiplex NGS assays
+      source: product_page
+      title: Alamar ARGO HT System page
+      url: https://www.alamarbio.com/argo-ht-system/
+      as_of: 2026-12
+    throughput:
+      value: up to 288 samples per run batch (including controls)
+      source: product_page
+      title: Alamar ARGO HT System page
+      url: https://www.alamarbio.com/argo-ht-system/
+      as_of: 2026-12
+    price:
+      value: $2,751,760 for the ARGO HT instrument and a NULISAseq CNS panel (federal purchase, 2024-09)
+      source: paid
+      title: USAspending award 75N95024P00640 (ARGO HT instrument and NULISAseq CNS Disease Panel)
+      url: https://www.usaspending.gov/award/CONT_AWD_75N95024P00640_7529_-NONE-_-NONE-
+      as_of: 2024-09
+      note: Award bundles the instrument with panel reagents, so no band is given
+    cost_per_test:
+      open: Not reached in the 2026-12-03 research pass (its search budget was spent)
+- name: xMAP INTELLIFLEX
+  vendor: DiaSorin (Luminex)
+  principle: Flow-based bead multiplex immunoassay (xMAP)
+  values:
+    lod:
+      value: Commercially available kits deliver sensitivity as low as sub-picogram level
+      source: datasheet
+      title: xMAP INTELLIFLEX Systems brochure (Luminex)
+      url: https://int.diasorin.com/sites/default/files/products-documentation-tool/SS298904.xMAP.INTELLIFLEX.RUO.WR.pdf
+      as_of: 2026-12
+      note: Kit-dependent; no IL-6 figure.
+    dynamic_range:
+      value: '>=5.5 logs (typical, INTELLIFLEX RUO); >=4.5 logs second reporter channel (DR-SE RUO)'
+      source: datasheet
+      title: xMAP INTELLIFLEX Systems brochure (Luminex)
+      url: https://int.diasorin.com/sites/default/files/products-documentation-tool/SS298904.xMAP.INTELLIFLEX.RUO.WR.pdf
+      as_of: 2026-12
+    multiplex:
+      value: Up to 500 individual analytes per well
+      source: datasheet
+      title: xMAP INTELLIFLEX Systems brochure (Luminex)
+      url: https://int.diasorin.com/sites/default/files/products-documentation-tool/SS298904.xMAP.INTELLIFLEX.RUO.WR.pdf
+      as_of: 2026-12
+    sample_volume:
+      value: Sample Uptake Volume 10-200 µL
+      source: datasheet
+      title: xMAP INTELLIFLEX Systems brochure (Luminex)
+      url: https://int.diasorin.com/sites/default/files/products-documentation-tool/SS298904.xMAP.INTELLIFLEX.RUO.WR.pdf
+      as_of: 2026-12
+      note: Instrument uptake volume; per-assay sample volume is kit-specific.
+    time_to_result:
+      value: 96-well plate in ~20 min; 384-well plate in ~75 min (plate run time, read only)
+      source: datasheet
+      title: xMAP INTELLIFLEX Systems brochure (Luminex)
+      url: https://int.diasorin.com/sites/default/files/products-documentation-tool/SS298904.xMAP.INTELLIFLEX.RUO.WR.pdf
+      as_of: 2026-12
+      note: Instrument read time; excludes assay incubation.
+    throughput:
+      not_stated: true
+      checked:
+      - https://int.diasorin.com/sites/default/files/products-documentation-tool/SS298904.xMAP.INTELLIFLEX.RUO.WR.pdf
+    price:
+      value: $120,301 (federal purchase, 2026-09)
+      source: paid
+      title: USAspending award 75D30126P21675 (Luminex xMAP INTELLIFLEX DR-SE)
+      url: https://www.usaspending.gov/award/CONT_AWD_75D30126P21675_7523_-NONE-_-NONE-
+      as_of: 2026-09
+      usd: 120301
+      note: A 2026-08 award for an INTELLIFLEX was $122,586
+    cost_per_test:
+      open: Not reached in the 2026-12-03 research pass (its search budget was spent)
+- name: Quantikine ELISA (baseline)
+  vendor: R&D Systems (Bio-Techne)
+  principle: Colorimetric sandwich ELISA, 96-well plate (baseline); values for the Human IL-6 kit (D6050B)
+  values:
+    lod:
+      open: 'Seen only in a search excerpt, not read at the source (IL-6: sensitivity 0.626 pg/mL); re-verify'
+    dynamic_range:
+      open: Seen only in a search excerpt, not read at the source (3.13-300 pg/mL); re-verify
+    multiplex:
+      open: not read (single-analyte kit by name)
+    sample_volume:
+      open: Seen only in a search excerpt, not read at the source (100 µL per well); re-verify
+    time_to_result:
+      open: Seen only in a search excerpt, not read at the source (4.5 hours (assay length)); re-verify
+    throughput:
+      open: The kit page was not read (the fetch timed out)
+    price:
+      not_found: A kit assay read on a general plate reader; no instrument of its own to price
+    cost_per_test:
+      open: search text showed two unlabeled prices ($680, $3,875); pack sizes not verified, not used
+research_gaps:
+- Many vendor pages timed out or 404ed (Ella instrument PDF, Quantikine and Ella product pages, MSD instrument page, SomaScan
+  v5.0 tech note, Olink manual); Ella and Quantikine values came from vendor-domain search result text, not a full page read.
+- Instrument prices found only for MSD (Government Scientific Source); none searched for Simoa HD-X, Ella, ARGO HT, INTELLIFLEX
+  (no GSA, USAspending, S10 searches run).
+- Cost per test missing for Simoa, Olink, SomaScan, Ella, Alamar, DiaSorin; MSD cost is kit list price by pack (1, 5, 25 plates),
+  not divided.
+- 'Olink Explore HT: LOD not reported per Olink FAQ snippet (not read); time to result and cost not found.'
+- 'SomaScan: now sold by Illumina (SomaScan Discovery), not Standard BioTools; no median LOD, turnaround or throughput found.'
+- 'Alamar: no panel-level median LOD or single dynamic range stated; per-target data in the Inflammation Panel 250 data sheet
+  (hosted on Biognosys, an Alamar-authored sheet). ARGO HT price not found.'
+- 'Simoa HD-X brochure conflicts: multiplex 6-plex in table vs 4 in text; throughput printed as 1.152. IL-6 LOD is kit-level
+  and platform not named on the page.'
+- 'MSD: sample volume and time not on the V-PLEX kit page read; S-PLEX IL-6 LOD not read; govsci listing date unknown.'
+- DiaSorin throughput, price, cost not found; sample volume is instrument uptake, not per-assay.
+- 'Searches used: 14 of 15.'

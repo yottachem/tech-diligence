@@ -1,0 +1,92 @@
+# Dimension 5: Customer and requirements evidence. 1-5 anchored rubric.
+key: customer
+name: Customer and requirements evidence
+status: approved
+review: {batch: 5, status: approved}  # approved as drafted by Josh 2026-12-03
+scale:
+  min: 1
+  max: 5
+anchors:
+  1: Needs are assumed by the team; no structured customer interviews and no written requirements.
+  2: Needs gathered from structured interviews with target users and buyers; requirements written, but not traced to needs or given target values.
+  3: Requirements traced to needs, with metrics and target values that users or buyers have reviewed; prototypes tested against them in house.
+  4: Pilot, early-access, or design-partner sites have used the product on their own work, their data supports the key requirements, and at least one has committed to pay (a paid pilot, a letter of intent with terms, or an order).
+  5: Paying customers in routine use; field data confirms performance, and repeat orders or expansion show the need is real.
+checks:
+  - Needs traced to requirements with measurable targets
+  - Pilots, early-access sites, or design partners, with their own data
+  - Willingness to pay shown (letters of intent, purchase orders, paid pilots)
+  - Who the buyer is vs who the user is
+# Caveats and assumptions shown to the reader beside this dimension (Josh, 2026-12-03).
+caveats:
+  - One score for the company. It asks whether the product is built to real, verified needs; market size, pricing, and revenue are out of scope.
+  - Acquisition-ready asks for 4, not 5, because revenue traction is a commercial question outside this tool.
+  - A letter of intent counts as a commitment only when it carries a price, a volume, or conditions.
+  - Pilot data the site produced itself is field data; pilot data the company produced at the site is internal data.
+
+# ---------------------------------------------------------------- phase 4, batch 5 (approved 2026-12-03)
+interview:
+  - q: Who uses the product, who buys it, and who else must approve the purchase?
+    strong: Names the user, the buyer, and the approvers (lab director, procurement, IT, quality), with the buying process mapped.
+    red_flag: User and buyer assumed to be the same person, or the buying process is unknown.
+  - q: How did you learn what customers need?
+    strong: Structured interviews with users and buyers across the target segments, notes kept, and needs ranked by importance.
+    red_flag: The founders' own experience, or a handful of friendly contacts.
+  - q: For your top three specifications, show me the need each one comes from and how you test it.
+    strong: A trace from need to requirement to target value to test.
+    red_flag: Specifications set by what the technology does best.
+  - q: Which needs did customers rank highest, and where does the product lead on them?
+    strong: The product leads on the top-ranked needs and knows where it is only at parity.
+    red_flag: It leads on a specification customers ranked low.
+  - q: What do customers use today, and what would make them switch?
+    strong: Names the incumbent and the switching cost (workflow change, revalidation, retraining, capital budget).
+    red_flag: '"There is no competition," or switching cost not considered.'
+  - q: What did pilot sites measure, on their own work, and can I speak with them?
+    strong: Data the site produced against its own reference method, and an introduction to the site.
+    red_flag: Pilots run by company staff, or no access to the sites.
+  - q: Who has committed money or a written intent to buy, and on what terms?
+    strong: A paid pilot, a letter of intent with price, volume, or conditions, or an order.
+    red_flag: '"Lots of interest," or letters of intent with no terms.'
+  - q: What did customers tell you that changed the product?
+    strong: Specific changes made in response, with the reason.
+    red_flag: Nothing has changed.
+
+red_flags:
+  - pattern: Requirements set by what the technology does best, not by what customers need.
+    why: The product can lead on specifications no one is buying.
+  - pattern: Needs drawn from the founders' experience or friendly contacts only.
+    why: A small, sympathetic sample confirms what the team already believes.
+  - pattern: The user and the buyer treated as the same person.
+    why: A product users love can still fail to get bought.
+  - pattern: Pilots run by company staff rather than the site.
+    why: The result shows what the company can do with the product, not what the customer can.
+  - pattern: Reference customers who cannot be contacted.
+    why: An unverifiable reference is a claim, not evidence.
+  - pattern: Letters of intent with no price, volume, or conditions.
+    why: They show interest, not commitment.
+  - pattern: Pilot sites that never convert to orders.
+    why: The pilot may have shown the product does not meet the need, or that no one will pay for it.
+  - pattern: '"No competition."'
+    why: Customers always do something today; the alternative may be a workaround, an incumbent, or doing nothing.
+  - pattern: The product has not changed in response to customer feedback.
+    why: Either the team is not listening or customers have not used it in earnest.
+  - pattern: Announced customer deals, orders, or deliveries the customer has not confirmed.
+    why: An announcement is the company's claim, not the customer's commitment. Call the customer and see the order and the delivery record.
+# Public cases: court records and regulator filings only; `pattern` is the 1-based red-flag number.
+cases:
+  - name: Lordstown Motors
+    pattern: 6
+    summary: The SEC alleged Lordstown Motors cited more than 100,000 nonbinding pre-orders from commercial fleet customers, though most came from companies that did not operate fleets. The company settled without admitting or denying; its former CEO consented to a penalty and a two-year officer and director bar.
+    sources:
+      - label: SEC press release 2024-29, 29 February 2024
+        url: https://www.sec.gov/newsroom/press-releases/2024-29
+      - label: SEC litigation release 25954 (SEC v. Burns), 22 March 2024
+        url: https://www.sec.gov/litigation/litreleases/lr-25954
+  - name: Hyzon Motors
+    pattern: 10
+    summary: The SEC alleged Hyzon Motors misrepresented the status of its dealings with potential customers and reported selling 87 fuel cell vehicles in 2021 when it had sold none. The company and two former executives settled without admitting or denying; the company paid a $25 million penalty.
+    sources:
+      - label: SEC press release 2023-200, 26 September 2023
+        url: https://www.sec.gov/news/press-release/2023-200
+      - label: SEC litigation release 25855, 27 September 2023
+        url: https://www.sec.gov/litigation/litreleases/lr-25855

@@ -1,0 +1,30 @@
+# IP quick check: one endpoint, GET /patent/{number}, that asks the USPTO Open Data Portal (ODP) about one US patent
+# and returns a trimmed JSON summary. The browser does the rest (expiry estimate, assignee match).
+#
+# Josh runs (Claude never handles the key value):
+#   npx wrangler login
+#   npx wrangler secret put USPTO_ODP_API_KEY      # value from Keychain item uspto-odp-api-key
+#   npx wrangler deploy
+# then adds the route below once the subdomain is chosen.
+name = "tech-diligence-ip"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+# Logging off: no request logs, traces, or Logpush. The handler itself never logs.
+[observability]
+enabled = false
+
+[vars]
+# Pages allowed to call the Worker (comma-separated, exact origins). Add the public site's origin at launch.
+ALLOWED_ORIGINS = "http://localhost:8790"
+
+# Per-client limit (by IP): 20 lookups a minute. Cloudflare Workers rate limiting binding.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 20
+  period = 60
+
+# routes = [{ pattern = "ip.<subdomain>.joshuaritchey.com", custom_domain = true }]

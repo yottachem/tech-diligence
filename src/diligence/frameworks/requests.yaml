@@ -1,0 +1,191 @@
+# Data-room request list. The page builds the list from the lens, the stage, and what applies:
+# - a request with `level` appears once the stage minimum for its dimension reaches that level
+#   (the evidence a company needs to show that level); no `level` means every stage
+# - `lenses` limits a request to those lenses; none means every lens
+# - `when` limits a request to companies where that applies: software (has software, firmware, or data
+#   analysis), oem (an OEM module or bought-in critical part)
+# - `next stage` items (optional on the page) are the requests the next stage's minimums add
+# Regulatory requests are built per applicable standard from `regulatory_templates` ({name} is replaced),
+# plus the general regulatory requests.
+key: requests
+name: Data-room request list
+status: approved
+review:
+  status: approved
+  questions:
+    - Is tying each request to a level (shown once the stage minimum reaches it) the right rule, or should every request show at every stage?
+    - Are any requests missing that you would always ask for, or any you would never ask for at seed?
+    - Should acquirer-only requests (change-of-control terms, open nonconformances) also appear for a Series B investor?
+caveats:
+  - The list asks for documents, not conclusions. A request the company cannot meet is a finding in itself; record it as claimed evidence until something is shown.
+  - Requests track the stage minimums. Opened from the scorer, the list uses that assessment's lens, stage, changed minimums, and applicable standards; nothing else about the company is passed.
+
+requests:
+  technology:
+    - ask: System architecture with each critical element named, and whether it is novel, adapted, or off the shelf, and made, bought, or partnered
+      why: Sets the elements the readiness level is scored on; the weakest one sets the level.
+    - ask: Headline specification sheet, with the evidence behind each claimed value (claimed, internal data, or independent data)
+      why: Feeds the spec audit; a value with no data behind it scores as claimed.
+    - ask: Lab validation data for each critical element, with protocols, sample sizes, and the failed runs as well as the best ones
+      why: TRL 4 is a component validated in the lab; selected runs overstate it.
+      level: 4
+    - ask: Prototype test reports in a relevant environment (real sample types, outside operators, realistic conditions), naming the prototype version tested
+      why: TRL 5 and 6 require a relevant environment, not the inventors' bench.
+      level: 5
+    - ask: Independent or third-party test results for the headline specifications
+      why: Lifts the evidence grade; investors at Series A and later expect at least one.
+      level: 6
+    - ask: Design FMEA, and the test plan that closes its highest risks
+      why: Shows the team knows how the design fails before customers find out.
+      level: 6
+    - ask: Lifetime, durability, and failure-mode data from alpha or beta units, with the open-issue log
+      why: TRL 7 is a system prototype in an operational environment; reliability shows there first.
+      level: 7
+    - ask: Design verification and validation reports against the requirements specification
+      why: TRL 8 is a complete system qualified through test.
+      level: 8
+    - ask: Engineering change history and open nonconformances for the current design
+      why: What the acquirer inherits; a long open list is integration cost.
+      level: 8
+      lenses: [acquirer]
+
+  manufacturing:
+    - ask: Current bill of materials with unit cost at today's volume, sources, and lead times
+      why: The baseline for the cost-to-make path and the single-source check.
+    - ask: How each critical element is made today, by whom, and where
+      why: MRL 3 is a manufacturing proof of concept; this shows whether one exists.
+      level: 3
+    - ask: Cost-to-make model from current to target unit cost, with the volume and assumptions behind each step
+      why: The gap between today's cost and the price the market will pay.
+      level: 4
+    - ask: Single-source and long-lead parts, with second sources identified or qualified
+      why: One supplier can stop production; long-lead parts set the pace of scale-up.
+      level: 4
+    - ask: Supply agreements for OEM modules and bought-in critical parts (term, exclusivity, end-of-life notice, last-time-buy rights)
+      why: A module the company does not control can be discontinued or repriced.
+      when: oem
+    - ask: Pilot-build records (yields, scrap, rework, lot or batch records) from a production-relevant setting
+      why: MRL 5 and 6 need builds outside the lab; yields show whether the process holds.
+      level: 5
+    - ask: Transfer package for a contract manufacturer or second site (drawings, work instructions, test specifications) and any manufacturing agreements
+      why: Shows production can move without the founders in the room.
+      level: 6
+    - ask: Production quality records (incoming inspection, in-process controls, nonconformance and corrective action logs)
+      why: MRL 8 is pilot-line capability ready for low-rate production; these records show it.
+      level: 8
+    - ask: Supplier and manufacturing contracts with terms that change on a change of control
+      why: Consent or termination rights can undo the supply chain at close.
+      level: 8
+      lenses: [acquirer]
+
+  ip:
+    - ask: List of patents and applications (number, title, status, owner, jurisdictions) mapped to the critical elements they cover
+      why: Shows which critical elements are covered and which are not.
+    - ask: Invention assignment agreements for every inventor, founder, employee, and contractor who worked on the core technology
+      why: Ownership has to be clear before anything else counts; one missing assignment can cloud the core invention.
+    - ask: University, prior-employer, or other in-licenses, options, and term sheets, with field, exclusivity, sublicensing, and royalty terms
+      why: A license in negotiation caps the IP level at 2.
+      level: 2
+    - ask: Recorded assignments at the patent office for each family
+      why: Recorded chain of title is part of IP level 3 and above.
+      level: 3
+    - ask: Known third-party patents, freedom-to-operate searches or opinions, and any disputes, office actions, or challenges
+      why: No known freedom-to-operate blocker is part of IP level 3.
+      level: 3
+    - ask: Issued or allowed claims for each critical element, with filing dates, term adjustments, and terminal disclaimers
+      why: IP level 4 needs issued or allowed claims on every critical element and enough term left.
+      level: 4
+    - ask: Trade-secret register and how each secret is protected (access, agreements, records)
+      why: Know-how that is not patented only counts if it is documented and protected.
+      level: 4
+    - ask: Liens, security interests, or licenses granted to others on the company's IP
+      why: Encumbrances limit what transfers at close.
+      lenses: [acquirer]
+
+  team:
+    - ask: Organization chart with each person's role, time commitment (full time, part time, advisor, contractor), and start date
+      why: Coverage counts only people who are committed to the work.
+    - ask: For each capability the milestone needs, who holds it and what they have done before at this scale
+      why: Covered means someone has done it before, to the standard the milestone needs.
+    - ask: Hiring plan for the capabilities rated thin or missing, with budget and timing
+      why: A gap the round pays to close is a milestone, not a pass.
+      level: 2
+    - ask: Documentation or a second person for each capability one person holds (design files, code, process notes)
+      why: Covered means the work continues if one person leaves.
+      level: 3
+    - ask: Retention terms for key people (vesting, agreements, notice periods) and any planned departures
+      why: Key-person risk is the acquirer's first transfer risk.
+      lenses: [acquirer]
+
+  customer:
+    - ask: Customer interview notes or summaries (who, role, buyer or user, date) and what they said they need
+      why: Customer level 2 needs structured interviews with users and buyers, not assumed needs.
+    - ask: Requirements specification with target values, traced to the customer needs behind each one
+      why: Customer level 3 needs requirements traced to needs, with targets users have reviewed.
+      level: 3
+    - ask: In-house test results against those targets
+      why: Shows the prototype meets what customers asked for, not only what the team chose to measure.
+      level: 3
+    - ask: Pilot, early-access, or design-partner agreements, and the data those sites produced on their own work
+      why: Customer level 4 needs outside sites using the product on their own work.
+      level: 4
+    - ask: Evidence of willingness to pay (paid pilots, letters of intent with terms, purchase orders)
+      why: Customer level 4 needs at least one commitment to pay; unpaid interest does not count.
+      level: 4
+    - ask: Customer list with revenue, repeat orders, churn, and open complaints
+      why: Customer level 5; for an acquirer, what the revenue rests on.
+      level: 5
+    - ask: Customer contracts with change-of-control, exclusivity, or most-favored-pricing terms
+      why: Terms that move at close change the value of the customer base.
+      lenses: [acquirer]
+
+  software:
+    - ask: Software and firmware architecture overview, with the repositories that hold it and who maintains each part
+      why: Sets what is scored and who it depends on.
+      when: software
+    - ask: Version-control access or an export showing commit history, contributors, and branches
+      why: Software level 2 needs version control; the history shows how many people can maintain the code.
+      level: 2
+      when: software
+    - ask: Automated test results and code-review practice for core functions
+      why: Software level 3 needs code review and automated tests on core functions.
+      level: 3
+      when: software
+    - ask: Continuous integration and release records, and how a result traces back to its raw data
+      why: Software level 4 needs a release process and every result traceable to raw data.
+      level: 4
+      when: software
+    - ask: For any algorithm or machine-learning model, the validation data set, how it was kept separate from training data, and the results
+      why: A model tested on data it was trained on overstates performance; level 4 needs an independent set.
+      level: 4
+      when: software
+    - ask: Open-source license inventory for shipped code, including copyleft (GPL-family) components
+      why: Copyleft code in a shipped product can oblige the company to release its own source.
+      level: 4
+      when: software
+    - ask: Security review for connected devices, and the field update and support process
+      why: Software level 5; a connected device without a patch path is a liability.
+      level: 5
+      when: software
+    - ask: Source-code escrow, third-party code licenses, and any code the company does not own
+      why: What transfers at close, and what needs consent.
+      lenses: [acquirer]
+      when: software
+
+  regulatory:
+    - ask: Target markets and product classes, and the standards and regulations the company believes apply, with its reasoning
+      why: Applicability comes first; a standard the company has not identified scores 0.
+    - ask: Regulatory and compliance plan with budget and timeline to each certification or clearance
+      why: By default a regulatory shortfall reads as a cost and timeline item; the plan shows both.
+      level: 1
+
+regulatory_templates:
+  - level: 1
+    ask: "{name}: applicability assessment, naming the parts or clauses that apply and the plan to meet them"
+    why: Regulatory level 1 (identified, with a plan).
+  - level: 2
+    ask: "{name}: pre-compliance test reports (lab, date, unit configuration, open findings)"
+    why: Regulatory level 2 (pre-compliance tested, results reviewed).
+  - level: 3
+    ask: "{name}: certificates, clearances, test reports, or listings, with the models and versions they cover and their expiry"
+    why: Regulatory level 3 (certified and current).

@@ -1,0 +1,504 @@
+# Spec library: Label-free biosensing. Research pass 2026-12-03; see library.yaml for the rules.
+key: labelfree
+name: Label-free biosensing
+status: approved
+scope: 'Instruments that measure binding without labels: surface plasmon resonance (SPR, including imaging and digital SPR),
+  localized SPR, biolayer interferometry (BLI), and grating-coupled interferometry (GCI).'
+fields:
+- key: lod
+  label: Sensitivity
+  note: Lowest molecular weight detectable, baseline noise, or lowest concentration, as stated.
+- key: dynamic_range
+  label: Kinetic and affinity range
+  note: Association rate (ka), dissociation rate (kd), and affinity (KD) ranges as stated.
+- key: multiplex
+  label: Parallel channels
+  note: Flow cells, channels, spots, or biosensors read at once.
+- key: sample_volume
+  label: Sample volume
+  note: Per injection or per well.
+- key: time_to_result
+  label: Time per cycle
+  note: Analysis time per cycle or kinetic run, as stated.
+- key: throughput
+  label: Throughput
+  note: Samples or interactions per 24 hours, as stated.
+- key: price
+  label: Instrument price
+  note: Price of the instrument a lab has to buy, with the band it falls in. Federal purchase and S10 amounts are whole awards.
+- key: cost_per_test
+  label: Consumable price
+  note: Price of the consumable sensor chip or biosensor tray, as the source states it, pack size included. Not divided per
+    test here.
+caveats:
+- Kinetic ranges are instrument limits under ideal conditions; the usable range for a given interaction is narrower.
+- Vendors quote instrument prices only on request; no federal purchase or schedule price turned up in the research pass.
+platforms:
+- name: Biacore 8S+
+  vendor: Cytiva
+  principle: Surface plasmon resonance, 8-needle, 16 flow cells
+  values:
+    lod:
+      value: 'Typically < 0.01 RU (RMS) short-term noise; molecular weight limit: no lower limit for organic molecules; concentration
+        LOD >= 1 pM'
+      source: datasheet
+      title: Biacore SPR systems selection guide (CY15684-04May26-BR), Specifications SPR systems
+      url: https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+      as_of: 2026-12
+      note: Guide column is named 8S+; 8K+ is not named in this May 2026 guide. Specifications are representative values and
+        vary with ligand and analyte.
+    dynamic_range:
+      value: 'ka: proteins up to 3 x 10^9 M-1s-1, LMW molecules up to 5 x 10^7 M-1s-1; kd: 10^-6 to 0.5 s-1; affinity fM to
+        mM'
+      source: datasheet
+      title: Biacore SPR systems selection guide (CY15684-04May26-BR)
+      url: https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+      as_of: 2026-12
+    multiplex:
+      value: 16 flow cells in 8 channels; eight-needle system
+      source: datasheet
+      title: Biacore SPR systems selection guide (CY15684-04May26-BR)
+      url: https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+      as_of: 2026-12
+    sample_volume:
+      value: Injection volume 1 to 200 uL plus 20 to 50 uL (application dependent)
+      source: datasheet
+      title: Biacore SPR systems selection guide (CY15684-04May26-BR)
+      url: https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+      as_of: 2026-12
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+    throughput:
+      value: Throughput eight times vs one-needle SPR systems; 72 h unattended run time; sample capacity up to 12 x 384-well
+        microplates
+      source: datasheet
+      title: Biacore SPR systems selection guide (CY15684-04May26-BR)
+      url: https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+      as_of: 2026-12
+      note: Relative claim; no per-24 h count given.
+    price:
+      not_stated: true
+      checked:
+      - https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+    cost_per_test:
+      open: 'Seen only in a search excerpt, not read at the source (Series S Sensor Chip CM5, pack of 3 (BR100530): 778.00
+        USD); re-verify'
+- name: Biacore 1S+
+  vendor: Cytiva
+  principle: Surface plasmon resonance, 1-needle, 6 flow cells
+  values:
+    lod:
+      value: 'Typically < 0.01 RU (RMS) short-term noise; molecular weight limit: no lower limit for organic molecules; concentration
+        LOD >= 1 pM'
+      source: datasheet
+      title: Biacore SPR systems selection guide (CY15684-04May26-BR)
+      url: https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+      as_of: 2026-12
+    dynamic_range:
+      value: 'ka: proteins up to 3 x 10^9 M-1s-1, LMW molecules up to 5 x 10^7 M-1s-1; kd: 10^-6 to 6 s-1; affinity fM to
+        mM'
+      source: datasheet
+      title: Biacore SPR systems selection guide (CY15684-04May26-BR)
+      url: https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+      as_of: 2026-12
+    multiplex:
+      value: 6 flow cells in 1 channel; flow cell addressing single, pairwise, serial up to six
+      source: datasheet
+      title: Biacore SPR systems selection guide (CY15684-04May26-BR)
+      url: https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+      as_of: 2026-12
+    sample_volume:
+      value: Injection volume 1 to 400 uL plus 20 to 40 uL (application dependent)
+      source: datasheet
+      title: Biacore SPR systems selection guide (CY15684-04May26-BR)
+      url: https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+      as_of: 2026-12
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+    throughput:
+      not_stated: true
+      checked:
+      - https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+    price:
+      not_stated: true
+      checked:
+      - https://cdn.cytivalifesciences.com/api/public/content/digi-32607-pdf
+    cost_per_test:
+      open: 'Seen only in a search excerpt, not read at the source (Series S Sensor Chip CM5, pack of 3 (BR100530): 778.00
+        USD); re-verify'
+- name: Octet R8
+  vendor: Sartorius
+  principle: Biolayer interferometry (BLI), 8 channels, dip and read
+  values:
+    lod:
+      value: Baseline noise (RMS) < 3.0 pm; baseline drift < 0.12 nm/hour; molecular weight detection > 150 Da
+      source: product_page
+      title: Octet R8 product page (technical specifications)
+      url: https://www.sartorius.com/en/products/biolayer-interferometry/octet-r8
+      as_of: 2026-12
+    dynamic_range:
+      value: ka 10^1 to 10^7 M-1s-1; kd 10^-6 to 10^-1 s-1; KD 1 mM to 10 pM
+      source: product_page
+      title: Octet R8 product page (technical specifications)
+      url: https://www.sartorius.com/en/products/biolayer-interferometry/octet-r8
+      as_of: 2026-12
+    multiplex:
+      value: 8 spectrometers; maximum 8 simultaneous reads; up to 8 assays in parallel
+      source: product_page
+      title: Octet R8 product page (technical specifications)
+      url: https://www.sartorius.com/en/products/biolayer-interferometry/octet-r8
+      as_of: 2026-12
+    sample_volume:
+      value: 180 to 220 uL/well (96-well microplate)
+      source: product_page
+      title: Octet R8 product page (technical specifications)
+      url: https://www.sartorius.com/en/products/biolayer-interferometry/octet-r8
+      as_of: 2026-12
+    time_to_result:
+      value: Real-time kinetic runs 5 minutes to 4 hours (up to 12 hours at 25 C with evaporation cover); human IgG quantitation
+        2 minutes for 8 samples, <= 32 minutes for 96 samples
+      source: product_page
+      title: Octet R8 product page
+      url: https://www.sartorius.com/en/products/biolayer-interferometry/octet-r8
+      as_of: 2026-12
+    throughput:
+      value: Quantitation and kinetic analysis of up to 96 samples in 0.5 to 2.5 hours, depending on assay
+      source: datasheet
+      title: Octet R8 System Product Datasheet (FB-4041-B)
+      url: https://www.sartorius.hr/media/z1vh4zhc/octet-r8-system-datasheet-fb-4041-b-en-l-sartorius.pdf
+      as_of: 2026-12
+    price:
+      not_stated: true
+      checked:
+      - https://www.sartorius.com/en/products/biolayer-interferometry/octet-r8
+      - https://www.sartorius.com/en/products/protein-analysis/octet-bli-detection/octet-label-free-detection-systems/octet-r8
+    cost_per_test:
+      value: 'Octet Protein A (ProA) Biosensors, 1 tray of 96 biosensors (18-5010): 767.00 USD; 10% per-tray discount on 5-tray
+        pack, 20% on 20-tray case'
+      source: list
+      title: Octet ProA Biosensors, Sartorius US shop (compatible with R8, R4, R2, RH96, RH16, RED96e, N1, R8e)
+      url: https://shop.sartorius.com/us/p/octet-protein-a-proa-biosensors/18-5010
+      as_of: 2026-12
+      note: One biosensor type shown; other chemistries priced differently. A search snippet showed 750.00 USD for the same
+        item; the page read gave 767.00.
+- name: Octet RH96
+  vendor: Sartorius
+  principle: Biolayer interferometry (BLI), 96 channels, dip and read
+  values:
+    lod:
+      value: Baseline noise (RMS) < 3 pm (8 to 16 biosensors), < 8 pm (32 to 96 biosensors); baseline drift < 0.1 nm/hour;
+        molecular weight detection > 150 Da (8 to 16 biosensors), > 5000 Da (32 to 96 biosensors)
+      source: product_page
+      title: Octet RH96 product page (technical specifications)
+      url: https://www.sartorius.com/en/products/biolayer-interferometry/octet-rh96
+      as_of: 2026-12
+    dynamic_range:
+      value: ka 10^1 to 10^7 M-1s-1; kd 10^-6 to 10^-1 s-1; KD 1 mM to 10 pM
+      source: product_page
+      title: Octet RH96 product page
+      url: https://www.sartorius.com/en/products/biolayer-interferometry/octet-rh96
+      as_of: 2026-12
+    multiplex:
+      value: Simultaneously reads 8, 16, 32, 48 or 96 wells
+      source: product_page
+      title: Octet RH96 product page
+      url: https://www.sartorius.com/en/products/biolayer-interferometry/octet-rh96
+      as_of: 2026-12
+    sample_volume:
+      value: 40 to 80 uL/well (384-well tilted bottom microplate) and 180 to 220 uL/well (96-well microplate)
+      source: product_page
+      title: Octet RH96 product page
+      url: https://www.sartorius.com/en/products/biolayer-interferometry/octet-rh96
+      as_of: 2026-12
+      note: A Sartorius brochure snippet (PN-3016 Rev E, not read) gave 40 to 100 uL/well; vendor page value used.
+    time_to_result:
+      value: Full 96-well plate IgG quantitation in two minutes; 32 x 32 epitope binning in less than eight hours
+      source: product_page
+      title: Octet RH96 product page
+      url: https://www.sartorius.com/en/products/biolayer-interferometry/octet-rh96
+      as_of: 2026-12
+    throughput:
+      value: Analyze up to 96 samples simultaneously
+      source: product_page
+      title: Octet RH96 product page
+      url: https://www.sartorius.com/en/products/biolayer-interferometry/octet-rh96
+      as_of: 2026-12
+      note: No per-24 h figure on the page.
+    price:
+      not_stated: true
+      checked:
+      - https://www.sartorius.com/en/products/biolayer-interferometry/octet-rh96
+    cost_per_test:
+      value: 'Octet Protein A (ProA) Biosensors, 1 tray of 96 biosensors (18-5010): 767.00 USD'
+      source: list
+      title: Octet ProA Biosensors, Sartorius US shop (lists RH96 as compatible)
+      url: https://shop.sartorius.com/us/p/octet-protein-a-proa-biosensors/18-5010
+      as_of: 2026-12
+- name: LSA XT
+  vendor: Carterra
+  principle: High-throughput SPR imaging, 384-spot array
+  values:
+    lod:
+      value: Analyte molecular weight sensitivity >= 500 Da
+      source: product_page
+      title: Carterra Product Overview, Instrument Highlights table
+      url: https://carterra-bio.com/product-overview/
+      as_of: 2026-12
+      note: No RU noise figure given.
+    dynamic_range:
+      not_stated: true
+      checked:
+      - https://carterra-bio.com/product-overview/
+      - https://carterra-bio.com/lsa-xt/
+    multiplex:
+      value: Ligand array capacity 384; multi-channel mode up to 1152 ligands; single-channel mode 384 analytes; 1 simultaneous
+        analyte delivery
+      source: product_page
+      title: Carterra Product Overview, Instrument Highlights table
+      url: https://carterra-bio.com/product-overview/
+      as_of: 2026-12
+    sample_volume:
+      value: 'Injection volume MC: 200 uL; SC: 270 uL (~200 uL per immobilization, ~270 uL per interaction)'
+      source: product_page
+      title: Carterra Product Overview; Carterra LSA-XT product page
+      url: https://carterra-bio.com/product-overview/
+      as_of: 2026-12
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://carterra-bio.com/product-overview/
+      - https://carterra-bio.com/lsa-xt/
+    throughput:
+      value: Max throughput 200 analytes per 24 h (baseline/association/dissociation 30/60/60 s); up to 150,000 interactions
+        in a single unattended run
+      source: product_page
+      title: Carterra Product Overview; Carterra LSA-XT product page
+      url: https://carterra-bio.com/product-overview/
+      as_of: 2026-12
+    price:
+      not_stated: true
+      checked:
+      - https://carterra-bio.com/lsa-xt/
+    cost_per_test:
+      not_stated: true
+      checked:
+      - https://carterra-bio.com/lsa-xt/
+      note: https://carterra-bio.com/biosensor-chips/ (search snippet only)
+- name: Creoptix WAVEdelta
+  vendor: Malvern Panalytical
+  principle: Grating-coupled interferometry (GCI), 4 parallel flow channels
+  values:
+    lod:
+      value: Noise < 0.01 pg/mm2 @ 1 Hz; drift < 0.3 pg/mm2/min; no lower molecular weight limit stated in search extract
+      source: product_page
+      title: WAVEsystem product page, specification table
+      url: https://www.malvernpanalytical.com/en/products/product-range/wave
+      as_of: 2026-12
+      note: Page does not split noise/drift by WAVEdelta vs other WAVE models. The no-lower-MW claim came from a search extract,
+        not a read page, so it is omitted from the value.
+    dynamic_range:
+      value: ka = 10^3 to 5 x 10^7 M-1s-1 (small molecules); kd = 10^-6 to 10 s-1
+      source: product_page
+      title: WAVEsystem product page
+      url: https://www.malvernpanalytical.com/en/products/product-range/wave
+      as_of: 2026-12
+      note: No KD range on the page.
+    multiplex:
+      value: 4 parallel flow channels; any combination of the 4 channels for referencing
+      source: product_page
+      title: WAVEsystem product page
+      url: https://www.malvernpanalytical.com/en/products/product-range/wave
+      as_of: 2026-12
+    sample_volume:
+      value: 'Injection volume < 450 uL (100 uL typical); sample required: injection volume plus 15 to 50 uL (application
+        dependent)'
+      source: product_page
+      title: WAVEsystem product page
+      url: https://www.malvernpanalytical.com/en/products/product-range/wave
+      as_of: 2026-12
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://www.malvernpanalytical.com/en/products/product-range/wave
+    throughput:
+      value: waveRAPID delivers 10x faster kinetic screening; 120 h of unattended operation; 2 x microtiter plates (96 or
+        384 well) or vial racks (48 positions of 1.5 mL)
+      source: product_page
+      title: WAVEsystem product page
+      url: https://www.malvernpanalytical.com/en/products/product-range/wave
+      as_of: 2026-12
+      note: Relative claim; no samples per 24 h given. Page text not split by model.
+    price:
+      not_stated: true
+      checked:
+      - https://www.malvernpanalytical.com/en/products/product-range/wave
+    cost_per_test:
+      not_stated: true
+      checked:
+      - https://www.malvernpanalytical.com/en/products/product-range/wave
+- name: Alto (digital SPR)
+  vendor: Nicoya
+  principle: Digital microfluidics with LSPR biosensors (marketed as digital SPR)
+  values:
+    lod:
+      not_stated: true
+      checked:
+      - https://nicoyalife.com/products/alto/
+    dynamic_range:
+      value: Affinity range pM to mM
+      source: product_page
+      title: Alto product page, specifications
+      url: https://nicoyalife.com/products/alto/
+      as_of: 2026-12
+      note: No ka/kd ranges on the page.
+    multiplex:
+      value: 16 channels
+      source: product_page
+      title: Alto product page, specifications
+      url: https://nicoyalife.com/products/alto/
+      as_of: 2026-12
+    sample_volume:
+      value: Minimum 2 uL
+      source: product_page
+      title: Alto product page, specifications
+      url: https://nicoyalife.com/products/alto/
+      as_of: 2026-12
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://nicoyalife.com/products/alto/
+    throughput:
+      value: 16 channels; up to 72 interactions / 360 binding curves
+      source: product_page
+      title: Alto product page, specifications
+      url: https://nicoyalife.com/products/alto/
+      as_of: 2026-12
+      note: Page body text on the same page says up to 240 total binding curves in one experiment; conflict unresolved.
+    price:
+      not_stated: true
+      checked:
+      - https://nicoyalife.com/products/alto/
+      - https://store.nicoyalife.com/
+    cost_per_test:
+      not_stated: true
+      checked:
+      - https://store.nicoyalife.com/
+      - https://nicoyalife.com/products/alto/
+      note: 'store.nicoyalife.com: homepage lists cartridge categories without prices'
+- name: OpenSPR-XT
+  vendor: Nicoya
+  principle: Localized SPR (LSPR) on gold nanoparticle sensors, 2 channels with XT autosampler
+  values:
+    lod:
+      not_stated: true
+      checked:
+      - https://nicoyalife.com/products/spr-instruments/openspr-xt/
+    dynamic_range:
+      value: Affinity range pM to mM
+      source: product_page
+      title: OpenSPR product page, specifications
+      url: https://nicoyalife.com/products/spr-instruments/openspr-xt/
+      as_of: 2026-12
+      note: No ka/kd values on the page.
+    multiplex:
+      value: 2 channels
+      source: product_page
+      title: OpenSPR product page, specifications
+      url: https://nicoyalife.com/products/spr-instruments/openspr-xt/
+      as_of: 2026-12
+    sample_volume:
+      value: Injection volume + 50 uL
+      source: product_page
+      title: OpenSPR product page, specifications
+      url: https://nicoyalife.com/products/spr-instruments/openspr-xt/
+      as_of: 2026-12
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://nicoyalife.com/products/spr-instruments/openspr-xt/
+    throughput:
+      not_stated: true
+      checked:
+      - https://nicoyalife.com/products/spr-instruments/openspr-xt/
+    price:
+      not_stated: true
+      checked:
+      - https://nicoyalife.com/products/spr-instruments/openspr-xt/
+    cost_per_test:
+      not_stated: true
+      checked:
+      - https://nicoyalife.com/products/spr-instruments/openspr-xt/
+      - https://store.nicoyalife.com/
+- name: Sierra SPR-32 Pro
+  vendor: Bruker
+  principle: SPR, 8 channels x 4 spots (32 detection spots), hydrodynamic isolation
+  values:
+    lod:
+      value: Signal-to-noise ratio of 0.02 RU (RMS)
+      source: product_page
+      title: Sierra SPR-32 Pro product page
+      url: https://www.bruker.com/en/products-and-solutions/surface-plasmon-resonance/sierra-spr-32-pro.html
+      as_of: 2026-12
+    dynamic_range:
+      not_stated: true
+      checked:
+      - https://www.bruker.com/en/products-and-solutions/surface-plasmon-resonance/sierra-spr-32-pro.html
+    multiplex:
+      value: 32 individually addressable detection spots (8 channels, 4 spots per channel); 1 to 8 needles; up to eight buffers
+        simultaneously
+      source: product_page
+      title: Sierra SPR-32 Pro product page
+      url: https://www.bruker.com/en/products-and-solutions/surface-plasmon-resonance/sierra-spr-32-pro.html
+      as_of: 2026-12
+    sample_volume:
+      not_stated: true
+      checked:
+      - https://www.bruker.com/en/products-and-solutions/surface-plasmon-resonance/sierra-spr-32-pro.html
+    time_to_result:
+      not_stated: true
+      checked:
+      - https://www.bruker.com/en/products-and-solutions/surface-plasmon-resonance/sierra-spr-32-pro.html
+    throughput:
+      value: More than 4400 samples per day; more than 13,200 control subtracted binding responses (13,200 interactions in
+        24 hours)
+      source: product_page
+      title: Sierra SPR-32 Pro product page
+      url: https://www.bruker.com/en/products-and-solutions/surface-plasmon-resonance/sierra-spr-32-pro.html
+      as_of: 2026-12
+      note: A search extract tied the 4400 figure to an optional plate-handling robot; the page read did not state that condition.
+    price:
+      not_stated: true
+      checked:
+      - https://www.bruker.com/en/products-and-solutions/surface-plasmon-resonance/sierra-spr-32-pro.html
+    cost_per_test:
+      value: 'SPR High Capacity Amine Sensor, 1 pk (part 1814895): 340.00 USD'
+      source: list
+      title: SPR High Capacity Amine Sensor, Bruker Store (compatible with Sierra SPR-24 Pro and SPR-32 Pro)
+      url: https://store.bruker.com/products/high-capacity-amine-sensor
+      as_of: 2026-12
+      note: A search snippet showed 303.00 USD for the same item; the page read gave 340.00. Other sensors (His-Tag Capture
+        1 pk 1814896, IgG Capture 1814899) priced higher in snippets, not read.
+research_gaps:
+- No instrument price found for any platform (vendors quote only; no GSA, USAspending or S10 record found within the 15-search
+  budget).
+- Biacore 8K+ is not named in the May 2026 Cytiva selection guide; the 8S+ column was used. Confirm 8K+ equals 8S+ or is a
+  separate listing.
+- Cytiva sensor chip price (778 USD CM5 x3) came from search result text; the Cytiva page fetch failed, so it was not read
+  directly.
+- Biacore 8S+/1S+ time per cycle and 1S+ samples per 24 h not in the selection guide; Cytiva datasheets (digi-18070, digi-26717)
+  returned unreadable PDFs or figure files.
+- 'Carterra LSA XT: no kinetic range, cycle time, instrument or chip price on the pages read; Carterra product brochure and
+  chip descriptions PDF not read.'
+- 'Creoptix WAVEdelta: page specs not split by WAVE model; no time per cycle, price or KYMAchip price; WAVEdelta datasheet
+  not read.'
+- 'Nicoya Alto: no sensitivity, run time, price or cartridge price; page conflict 360 vs 240 binding curves. OpenSPR-XT: page
+  gives only pM to mM, 2 channels, injection volume plus 50 uL; XT autosampler throughput not stated.'
+- 'Bruker SPR-32 Pro: no kinetic range, sample volume or instrument price on the product page; 2021 brochure not read. 4400
+  samples/day may depend on an optional robot.'
+- Octet R8 datasheet read only pages 1 and 2 (rest of specs taken from the vendor product page).
+- Sartorius biosensor price differs between a search snippet (750 USD) and the page read (767 USD); page read used. Only ProA
+  tray priced.

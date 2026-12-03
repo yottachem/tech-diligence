@@ -1,0 +1,19 @@
+# Risk register scoring: probability x impact (RPV), 1-5 each, with tiers on the product.
+# Thresholds match the rules fixtures (tests/fixtures/build_rules_fixtures.py T) and
+# Operating Cadence's RPV tiers. A risk with no P or I is "unscored".
+key: risk
+name: Risk register
+status: approved  # approved as is by Josh 2026-12-03 (phase 9)
+probability:
+  1: Rare. Not expected before the milestone.
+  2: Unlikely. Could happen, with no sign it will.
+  3: Possible. About as likely as not.
+  4: Likely. Expected unless the company acts.
+  5: Almost certain. Already happening or no plan to prevent it.
+impact:
+  1: Negligible. No effect on the milestone the round or deal depends on.
+  2: Minor. Small delay or cost, absorbed in the current plan.
+  3: Moderate. Delay of about a quarter, or a cost that needs a budget change.
+  4: Major. Misses the milestone the round or deal depends on.
+  5: Severe. Threatens the company's or the deal's viability.
+thresholds: {medium: 5, high: 10, critical: 17}

@@ -1,0 +1,92 @@
+# Dimension 4: Team. Coverage matrix: the capabilities the next milestone needs, against
+# the people who hold them. The dimension level is the weakest capability.
+key: team
+name: Team
+status: approved
+review: {batch: 4, status: approved}  # approved as drafted by Josh 2026-12-03
+scale:
+  min: 1
+  max: 3
+scored_per: capability
+coverage:
+  - key: covered
+    level: 3
+    definition: At least one person has done this before, to the standard the milestone needs, and the work continues if one person leaves (a second person, documentation, or a contract that hands the knowledge back).
+  - key: thin
+    level: 2
+    definition: One person only, however expert; a part-time advisor or a contractor who keeps the knowledge; or someone doing it for the first time at this scale.
+  - key: gap
+    level: 1
+    definition: No one on the team or under contract has this capability.
+# Starting list; the reader adds, removes, and renames capabilities to fit the company
+# and the milestone the next round or deal must buy.
+suggested_capabilities:
+  - Core science or technology invention
+  - Systems engineering and architecture
+  - Optical, mechanical, or electrical design
+  - Firmware and embedded software
+  - Application and data software
+  - Assay, chemistry, or materials development
+  - Process and manufacturing engineering
+  - Supply chain and sourcing
+  - Quality and test
+  - Clinical or analytical validation
+  - Data analysis and algorithms
+  - Regulatory and compliance
+  - Product management and customer discovery
+  - Field application and service
+key_person_dependence: Flag any capability where one person holds critical knowledge that is not documented.
+# Caveats and assumptions shown to the reader beside this dimension (Josh, 2026-12-03).
+caveats:
+  - Team is scored against the capabilities the next milestone needs, not an ideal organization chart. Add, remove, or rename capabilities to fit the company.
+  - A capability held by one person is thin, however expert that person is.
+  - Contractors and advisors count as thin unless the work and the knowledge come back to the company.
+  - With three levels, each step is large; in the weakest-link comparison one step on this scale outweighs one TRL step.
+  - Key-person dependence is flagged separately and proposes a risk; it does not change the coverage score.
+
+# ---------------------------------------------------------------- phase 4, batch 4 (approved 2026-12-03)
+interview:
+  - q: What must the team deliver by the next milestone, and who owns each part?
+    strong: The milestone broken into capabilities, each with a named owner who has the time to do it.
+    red_flag: The founders own everything, or owners are named for work they have no time for.
+  - q: Who on the team has done this before, at this scale?
+    strong: A specific prior delivery (a product shipped, a process transferred, an assay validated) at the scale the milestone needs.
+    red_flag: Experience near the work rather than of it, such as time at a large company in the field without building the thing itself.
+  - q: If your lead on the weakest capability left tomorrow, what would happen?
+    strong: A second person, documentation, or cross-training already in place, and retention terms for the lead.
+    red_flag: '"They will not leave," or no answer.'
+  - q: Which capabilities will you hire, and when, against when the work starts?
+    strong: A hiring plan dated against the milestones, funded in the round, with candidates already in view for the critical roles.
+    red_flag: Key hires planned after the work they would do has started, or not in the budget.
+  - q: Which work sits with contractors or advisors, and what comes back to the company?
+    strong: Scoped contracts with deliverables, documentation handed over, and IP assigned to the company.
+    red_flag: A critical design, process, or code base held by a contractor with no assignment and no documentation.
+  - q: How are technical decisions made and reviewed?
+    strong: Design reviews with the right people in the room, and decisions written down with their reasons.
+    red_flag: One founder decides alone, and nothing is written down.
+  - q: Tell me about a technical disagreement on the team and how it was settled.
+    strong: A concrete example, settled with data or a test.
+    red_flag: No disagreements ever, or an open conflict between founders.
+  - q: (Ask someone other than the founders.) Explain the weakest critical element and the plan to fix it.
+    strong: A clear answer that matches the founders' account.
+    red_flag: Cannot explain it, or tells a different story from the founders.
+
+red_flags:
+  - pattern: The founders cover every capability on paper.
+    why: Coverage claimed by the busiest people in the company is usually thin in practice.
+  - pattern: A critical capability held by an advisor who gives a few hours a month.
+    why: Advice is not delivery; the work still needs an owner.
+  - pattern: Experience at a large company presented as experience building from scratch.
+    why: Running an established function and building one from nothing are different skills.
+  - pattern: Critical design, process, or code held by a contractor with no assignment or documentation.
+    why: The company may not own the work and cannot continue it without that contractor.
+  - pattern: Key hires planned after the milestone that needs them.
+    why: The milestone slips by at least the time it takes to hire and ramp.
+  - pattern: High turnover in a critical function.
+    why: Knowledge leaves with each departure, and turnover often signals a deeper problem.
+  - pattern: People below the founders cannot explain the technology, or contradict the founders.
+    why: Either knowledge is concentrated in the founders or the story given to outsiders is not the one inside.
+  - pattern: No one has taken a product through the next stage before.
+    why: First-time execution of a stage costs time the plan rarely allows for.
+  - pattern: A key person with no retention terms going into an acquisition.
+    why: The capability the acquirer is paying for can walk out after closing.
