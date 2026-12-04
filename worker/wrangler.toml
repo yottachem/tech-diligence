@@ -16,8 +16,8 @@ workers_dev = true
 enabled = false
 
 [vars]
-# Pages allowed to call the Worker (comma-separated, exact origins). Add the public site's origin at launch.
-ALLOWED_ORIGINS = "http://localhost:8790"
+# Pages allowed to call the Worker (comma-separated, exact origins). Public site added at launch 2026-12-03.
+ALLOWED_ORIGINS = "http://localhost:8790, https://yottachem.github.io"
 
 # Per-client limit (by IP): 20 lookups a minute. Cloudflare Workers rate limiting binding.
 [[ratelimits]]
